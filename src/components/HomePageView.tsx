@@ -6,7 +6,6 @@ import Portfolio from '@/components/Portfolio';
 import Testimonials from '@/components/Testimonials';
 import BlogTeaser from '@/components/BlogTeaser';
 import HomeFaq from '@/components/HomeFaq';
-import FounderShowcase from '@/components/FounderShowcase';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import { translations, type Language } from '@/lib/i18n';
@@ -43,7 +42,6 @@ export default function HomePageView({ lang }: { lang: Language }) {
         <Testimonials />
         <BlogTeaser />
         <HomeFaq lang={lang} />
-        <FounderShowcase />
         <Contact />
       </main>
       <Footer />

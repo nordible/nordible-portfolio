@@ -1,5 +1,6 @@
 'use client';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Mail, 
   Phone, 
@@ -15,9 +16,46 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { contactConfig } from '../config/contact';
 
 export default function Contact() {
-  const { t } = useLanguage();
+  const { t, getPath } = useLanguage();
+  const navigate = useNavigate();
   const c = t.contact;
   const ce = t.contactExtra;
+
+  const clickCountRef = useRef(0);
+  const clickTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const mottos = t.hero.rotatingTitles || [
+    'Solve Bigger Problems',
+    'Always talk to customers',
+    'Build for the Long Term',
+    'Always Have Fun',
+    'Think 10 steps ahead',
+  ];
+
+  const handleFounderClick = () => {
+    clickCountRef.current += 1;
+    if (clickTimerRef.current) {
+      clearTimeout(clickTimerRef.current);
+    }
+
+    if (clickCountRef.current >= 3) {
+      clickCountRef.current = 0;
+      navigate(getPath('/founder'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      clickTimerRef.current = setTimeout(() => {
+        clickCountRef.current = 0;
+      }, 1200);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (clickTimerRef.current) {
+        clearTimeout(clickTimerRef.current);
+      }
+    };
+  }, []);
 
   const whatsappUrl = contactConfig.whatsapp.chatUrl;
 
@@ -26,18 +64,109 @@ export default function Contact() {
       <div id="consultation" className="absolute top-0 pointer-events-none scroll-mt-20" />
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Clean, authentic Direct Contact Header */}
-        <div className="text-center mb-10 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/80 dark:bg-blue-900/30 text-nordible-blue dark:text-blue-300 text-xs font-bold font-heading mb-4">
-            <Mail className="h-3.5 w-3.5" />
-            <span>{ce.badge}</span>
+        {/* Direct Contact Header + Founder Cutout */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-12">
+          <div className="lg:col-span-7 text-center lg:text-left">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/80 dark:bg-blue-900/30 text-nordible-blue dark:text-blue-300 text-xs font-bold font-heading mb-4">
+              <Mail className="h-3.5 w-3.5" />
+              <span>{ce.badge}</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-nordible-dark dark:text-white tracking-tight font-heading">
+              <span>{c.title} <span className="text-nordible-blue">{c.titleHighlight}</span></span>
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto lg:mx-0">
+              {c.subtitle}
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-nordible-dark dark:text-white tracking-tight font-heading">
-            <span>{c.title} <span className="text-nordible-blue">{c.titleHighlight}</span></span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            {c.subtitle}
-          </p>
+
+          <div className="lg:col-span-5 relative flex justify-center items-center">
+            <div
+              className="relative w-full max-w-xs sm:max-w-sm flex flex-col items-center select-none cursor-default group"
+              onClick={handleFounderClick}
+            >
+              {/* Soft background depth glow */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-blue-400/20 dark:bg-blue-600/15 blur-3xl rounded-full pointer-events-none" />
+
+              {/* Animated Company Mottos Behind Founder Cutout */}
+              <div
+                className="absolute inset-x-[-60px] sm:inset-x-[-90px] top-4 bottom-4 z-0 flex flex-col justify-between py-2 overflow-hidden pointer-events-none select-none opacity-45 dark:opacity-35"
+                style={{
+                  maskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
+                  WebkitMaskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
+                }}
+                aria-hidden="true"
+              >
+                <div className="animate-behind-left whitespace-nowrap flex items-center gap-4 text-[9px] sm:text-[10px] font-bold font-heading tracking-[0.18em] uppercase text-nordible-blue/40 dark:text-blue-300/35">
+                  {Array.from({ length: 8 }).map((_, idx) => (
+                    <span key={`ct-m1-${idx}`} className="inline-flex items-center gap-4">
+                      <span>{mottos[0]}</span>
+                      <span className="text-nordible-orange text-[8px] select-none">✦</span>
+                    </span>
+                  ))}
+                </div>
+
+                <div className="animate-behind-right whitespace-nowrap flex items-center gap-4 text-[9px] sm:text-[10px] font-bold font-heading tracking-[0.18em] uppercase text-nordible-dark/30 dark:text-gray-300/25">
+                  {Array.from({ length: 8 }).map((_, idx) => (
+                    <span key={`ct-m2-${idx}`} className="inline-flex items-center gap-4">
+                      <span>{mottos[1]}</span>
+                      <span className="text-nordible-blue text-[8px] select-none">✦</span>
+                    </span>
+                  ))}
+                </div>
+
+                <div
+                  className="animate-behind-left whitespace-nowrap flex items-center gap-4 text-[9px] sm:text-[10px] font-bold font-heading tracking-[0.18em] uppercase text-nordible-blue/40 dark:text-blue-300/35"
+                  style={{ animationDuration: '30s' }}
+                >
+                  {Array.from({ length: 8 }).map((_, idx) => (
+                    <span key={`ct-m3-${idx}`} className="inline-flex items-center gap-4">
+                      <span>{mottos[2]}</span>
+                      <span className="text-nordible-orange text-[8px] select-none">✦</span>
+                    </span>
+                  ))}
+                </div>
+
+                <div
+                  className="animate-behind-right whitespace-nowrap flex items-center gap-4 text-[9px] sm:text-[10px] font-bold font-heading tracking-[0.18em] uppercase text-nordible-dark/30 dark:text-gray-300/25"
+                  style={{ animationDuration: '34s' }}
+                >
+                  {Array.from({ length: 8 }).map((_, idx) => (
+                    <span key={`ct-m4-${idx}`} className="inline-flex items-center gap-4">
+                      <span>{mottos[3]}</span>
+                      <span className="text-nordible-blue text-[8px] select-none">✦</span>
+                    </span>
+                  ))}
+                </div>
+
+                {mottos[4] && (
+                  <div
+                    className="animate-behind-left whitespace-nowrap flex items-center gap-4 text-[9px] sm:text-[10px] font-bold font-heading tracking-[0.18em] uppercase text-nordible-blue/40 dark:text-blue-300/35"
+                    style={{ animationDuration: '38s' }}
+                  >
+                    {Array.from({ length: 8 }).map((_, idx) => (
+                      <span key={`ct-m5-${idx}`} className="inline-flex items-center gap-4">
+                        <span>{mottos[4]}</span>
+                        <span className="text-nordible-orange text-[8px] select-none">✦</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Cutout Portrait */}
+              <div className="relative z-10 flex justify-center select-none">
+                <img
+                  src="/images/founder-transparent.webp"
+                  alt={`${t.hero.founderName} - ${t.hero.founderRole}`}
+                  width={780}
+                  height={932}
+                  className="max-h-[260px] sm:max-h-[300px] lg:max-h-[340px] w-auto object-contain drop-shadow-xl select-none"
+                  loading="lazy"
+                  draggable={false}
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Direct Channels: 3-column row */}
