@@ -15,9 +15,9 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { contactConfig } from '../config/contact';
 
 export default function Contact() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const c = t.contact;
-  const isDe = language === 'de';
+  const ce = t.contactExtra;
 
   const whatsappUrl = contactConfig.whatsapp.chatUrl;
 
@@ -30,7 +30,7 @@ export default function Contact() {
         <div className="text-center mb-10 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/80 dark:bg-blue-900/30 text-nordible-blue dark:text-blue-300 text-xs font-bold font-heading mb-4">
             <Mail className="h-3.5 w-3.5" />
-            <span>{isDe ? 'Direktkontakt' : 'Direct Contact'}</span>
+            <span>{ce.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-nordible-dark dark:text-white tracking-tight font-heading">
             <span>{c.title} <span className="text-nordible-blue">{c.titleHighlight}</span></span>
@@ -57,7 +57,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-nordible-dark dark:text-white font-heading">
-                    {isDe ? contactConfig.whatsapp.aiTitleDe : contactConfig.whatsapp.aiTitleEn}
+                    {ce.whatsappTitle}
                   </h4>
                   <div className="text-[11px] text-gray-500 dark:text-gray-400 font-mono">
                     {contactConfig.phone.display}
@@ -65,10 +65,10 @@ export default function Contact() {
                 </div>
               </div>
               <p className="text-xs text-gray-600 dark:text-gray-300 mb-2 leading-snug">
-                {isDe ? contactConfig.whatsapp.aiDescDe : contactConfig.whatsapp.aiDescEn}
+                {ce.whatsappDesc}
               </p>
               <div className="flex items-center text-xs font-bold text-emerald-700 dark:text-emerald-400 pt-1">
-                <span>{isDe ? contactConfig.whatsapp.aiCtaDe : contactConfig.whatsapp.aiCtaEn}</span>
+                <span>{ce.whatsappCta}</span>
                 <ArrowRight className="h-3 w-3 ml-1 group-hover:translate-x-1 transition-transform" />
               </div>
             </a>
@@ -84,7 +84,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-nordible-dark dark:text-white font-heading">
-                    {isDe ? 'Telefon' : 'Phone'}
+                    {ce.phoneLabel}
                   </h4>
                   <div className="text-[11px] text-gray-500 dark:text-gray-400 font-mono">
                     {contactConfig.phone.display}
@@ -92,7 +92,7 @@ export default function Contact() {
                 </div>
               </div>
               <div className="flex items-center text-xs font-bold text-nordible-blue dark:text-blue-400 pt-1">
-                <span>{isDe ? 'Direkt anrufen' : 'Call directly'}</span>
+                <span>{ce.callDirectly}</span>
                 <ArrowRight className="h-3 w-3 ml-1 group-hover:translate-x-1 transition-transform" />
               </div>
             </a>
@@ -116,7 +116,7 @@ export default function Contact() {
                 </div>
               </div>
               <div className="flex items-center text-xs font-bold text-indigo-600 dark:text-indigo-400 pt-1">
-                <span>{isDe ? 'E-Mail senden' : 'Send email'}</span>
+                <span>{ce.sendEmail}</span>
                 <ArrowRight className="h-3 w-3 ml-1 group-hover:translate-x-1 transition-transform" />
               </div>
             </a>
@@ -130,12 +130,10 @@ export default function Contact() {
               </div>
               <div>
                 <div className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white">
-                  {isDe ? 'Digitale Visitenkarte & QR-Code' : 'Digital Business Card & QR Code'}
+                  {ce.vcardTitle}
                 </div>
                 <div className="text-[11px] sm:text-xs text-gray-600 dark:text-gray-300">
-                  {isDe 
-                    ? 'Kontaktdaten inkl. aller Social-Media-Profile mit einem Klick auf dem Smartphone speichern.'
-                    : 'Download full company & founder contact details including social profiles in 1 click.'}
+                  {ce.vcardDesc}
                 </div>
               </div>
             </div>
@@ -144,17 +142,17 @@ export default function Contact() {
                 href={contactConfig.vcardDownloadUrl}
                 download="Nordible-Technologies.vcf"
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#145BFF] hover:bg-blue-600 text-xs font-bold text-white shadow-md shadow-blue-500/20 active:scale-95 transition-all text-center"
-                title={isDe ? 'Visitenkarte direkt herunterladen' : 'Download vCard directly'}
+                title={ce.vcardDownloadTitle}
               >
                 <Download className="h-3.5 w-3.5" />
-                <span>{isDe ? 'Direkt herunterladen' : 'Download Contact'}</span>
+                <span>{ce.vcardDownloadBtn}</span>
               </a>
 
               <a
                 href="/card"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm active:scale-95 transition-all text-center"
               >
-                <span>{isDe ? 'Visitenkarte ansehen' : 'View Card & QR'}</span>
+                <span>{ce.vcardViewBtn}</span>
                 <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
               </a>
             </div>
@@ -168,17 +166,15 @@ export default function Contact() {
             <div className="lg:col-span-5 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-nordible-blue dark:text-blue-400 text-xs font-bold font-heading">
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
-                <span>{isDe ? 'Standort Frankfurt am Main' : 'Frankfurt am Main Office'}</span>
+                <span>{ce.officeBadge}</span>
               </div>
 
               <div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-nordible-dark dark:text-white font-heading tracking-tight">
-                  {isDe ? 'Besuchen Sie uns vor Ort' : 'Visit Our Office'}
+                  {ce.officeTitle}
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-                  {isDe 
-                    ? 'Persönliche Strategiegespräche und Beratung in Frankfurt am Main.' 
-                    : 'In-person strategy sessions and consultation in Frankfurt am Main.'}
+                  {ce.officeSubtitle}
                 </p>
               </div>
 
@@ -195,7 +191,7 @@ export default function Contact() {
                 {contactConfig.locations[1] && (
                   <div className="pt-2 border-t border-gray-200/60 dark:border-gray-700/60">
                     <div className="font-bold text-gray-900 dark:text-gray-100">
-                      {isDe ? 'Standort Indien' : 'India Presence'}
+                      {ce.indiaLabel}
                     </div>
                     <a
                       href={contactConfig.locations[1].mapsUrl}
@@ -208,9 +204,7 @@ export default function Contact() {
                   </div>
                 )}
                 <div className="pt-2 text-[11px] text-gray-500 dark:text-gray-400 border-t border-gray-200/60 dark:border-gray-700/60">
-                  {isDe 
-                    ? 'Termine vor Ort flexibel nach Vereinbarung.' 
-                    : 'On-site appointments flexibly scheduled by arrangement.'}
+                  {ce.appointmentsNote}
                 </div>
               </div>
 
@@ -222,7 +216,7 @@ export default function Contact() {
                   className="btn-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-bold bg-nordible-blue hover:bg-blue-600 text-white rounded-xl shadow-md shadow-blue-500/20 transition-all cursor-pointer w-full sm:w-auto"
                 >
                   <Navigation className="h-4 w-4" />
-                  <span>{isDe ? 'Route in Google Maps öffnen' : 'Open Directions in Google Maps'}</span>
+                  <span>{ce.directionsBtn}</span>
                   <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                 </a>
               </div>

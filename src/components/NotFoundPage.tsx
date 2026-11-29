@@ -15,15 +15,13 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { Mascot } from './Mascot';
 
 export default function NotFoundPage() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const nf = t.notFound;
 
   useEffect(() => {
     const originalTitle = document.title;
-    document.title = language === 'de' 
-      ? '404 - Seite nicht gefunden | Nordible Technologies' 
-      : '404 - Page Not Found | Nordible Technologies';
+    document.title = t.notFoundExtra.pageTitle;
 
     let metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
     let created = false;
@@ -46,7 +44,7 @@ export default function NotFoundPage() {
         }
       }
     };
-  }, [language]);
+  }, [t.notFoundExtra.pageTitle]);
 
   const handleNavigate = (path: string, hash?: string) => {
     navigate(path);
@@ -62,31 +60,31 @@ export default function NotFoundPage() {
   const quickLinks = [
     {
       title: nf.links.services,
-      description: language === 'de' ? 'Cloud, Web & mobile Enterprise-Lösungen' : 'Cloud-native, web & enterprise software',
+      description: t.notFoundExtra.linkDescs.services,
       icon: Layers,
       action: () => handleNavigate('/', 'services')
     },
     {
       title: nf.links.investmentModels,
-      description: language === 'de' ? 'Transparente Partnerschafts- und Preismodelle' : 'Transparent engagement & partnership tiers',
+      description: t.notFoundExtra.linkDescs.investmentModels,
       icon: TrendingUp,
       action: () => handleNavigate('/investment-models')
     },
     {
       title: nf.links.caseStudies,
-      description: language === 'de' ? 'Messbare Kundenerfolge, Architektur-Breakdowns und Ergebnisse' : 'Real-world client ROI, architecture & verifiable results',
+      description: t.notFoundExtra.linkDescs.caseStudies,
       icon: BookOpen,
       action: () => handleNavigate('/blog')
     },
     {
       title: nf.links.portfolio,
-      description: language === 'de' ? 'Ausgewählte Systeme, Plattformen und digitale Produkte' : 'Flagship platforms, custom systems & product showcase',
+      description: t.notFoundExtra.linkDescs.portfolio,
       icon: Compass,
       action: () => handleNavigate('/', 'portfolio')
     },
     {
       title: nf.links.contact,
-      description: language === 'de' ? 'Direktes Erstgespräch mit dem Gründer' : 'Direct discovery session with the founder',
+      description: t.notFoundExtra.linkDescs.contact,
       icon: Mail,
       action: () => handleNavigate('/', 'consultation')
     }
@@ -194,7 +192,7 @@ export default function NotFoundPage() {
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-nordible-blue dark:hover:text-blue-400 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{language === 'de' ? 'Zur vorherigen Seite' : 'Go back to previous page'}</span>
+            <span>{t.notFoundExtra.goBackPrev}</span>
           </button>
         </div>
       </div>

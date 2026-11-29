@@ -200,32 +200,48 @@ export const seoGrowthPostTranslations: Record<'en' | 'de', ArticleContent> = {
           'Search growth isn’t magic — it is structured entities, intent-specific landing pages, clean canonicals, and continuous measurement.',
         cards: [
           {
-            title: '1. Intent-Matched Local Architecture',
-            desc: 'Build dedicated service + location pages around exact commercial queries instead of stuffing every service onto one generic homepage.',
-            badge: 'High Intent',
-            icon: 'map',
+            title: '1. AI-Assisted Keyword Research (Clustering, Intent Mapping & Content Gap Analysis)',
+            desc: 'We map semantic topic clusters, classify commercial vs. informational search intent, and fill high-value content gaps with dedicated service and regional landing pages instead of one generic homepage.',
+            badge: 'AI Keyword Research',
+            icon: 'search',
           },
           {
-            title: '2. Zero-Error Schema.org Graphs',
-            desc: 'Deploy valid Review, Breadcrumb, and LocalBusiness JSON-LD so Google and LLM crawlers parse trust signals effortlessly.',
+            title: '2. Answer-First Content Writing (FAQ Blocks, Concise Definitions & Conversational Queries)',
+            desc: 'Every core page leads with a concise direct definition, conversational question headings, and structured FAQ blocks paired with FAQPage JSON-LD so Google and LLMs extract answers immediately.',
+            badge: 'Answer-First Writing',
+            icon: 'sparkles',
+          },
+          {
+            title: '3. Zero-Error Schema.org Graphs',
+            desc: 'Deploy valid Review, Breadcrumb, FAQPage, and LocalBusiness JSON-LD so Google and LLM crawlers parse trust signals effortlessly.',
             badge: 'Structured Data',
             icon: 'shield',
           },
           {
-            title: '3. AI Search & GEO Readiness',
-            desc: 'Pair fast pre-rendered HTML with llms.txt and clear entity summaries so Generative AI features and answer engines cite your brand.',
-            badge: 'GEO + AI',
+            title: '4. AI Search, GEO & Canonical Polish',
+            desc: 'Pair fast pre-rendered HTML with llms.txt, consolidate http/www duplicates via 301 canonicals, and refine high-impression, low-CTR titles.',
+            badge: 'GEO + Conversion UX',
             icon: 'bot',
-          },
-          {
-            title: '4. Canonical & CTR Polish',
-            desc: 'Consolidate http/www duplicates via 301 redirects and refine high-impression, low-CTR titles to turn visibility into clicks.',
-            badge: 'Conversion UX',
-            icon: 'zap',
           },
         ],
         quote:
           'Real SEO proof doesn’t need inflated vanity slides. Clean technical foundations, structured data, and intent-focused pages produce verifiable Search Console curves — across both classic Google Search and Generative AI.',
+      },
+    ],
+    tldr: 'Across three anonymized B2B IT, architecture, and luxury design accounts over 90 days at €0 paid ad spend, Nordible delivered +1,045% to +1,244% organic click growth, a 9.4 Page-1 average position, 182 valid review snippets, and 1,110+ Google Generative AI impressions by combining intent-mapped landing pages, Schema.org graphs, and canonical consolidation.',
+    faqHeading: 'What Key Questions Does This 90-Day SEO & AI Search Case Study Answer?',
+    faqs: [
+      {
+        q: 'How fast do Schema.org graphs and dedicated service pages lift Google Search Console clicks?',
+        a: 'In these 90-day client sprints, pairing structured Review, FAQPage, and LocalBusiness JSON-LD with intent-specific landing pages generated a +1,045% 28-day click surge for the B2B IT client (126 clicks, 10.5k impressions, 182 valid review snippets) with zero paid ad spend.',
+      },
+      {
+        q: 'Does technical SEO directly generate Google Generative AI impressions?',
+        a: 'Yes. Structured entity graphs, concise Answer-First summaries, and pre-rendered HTML produced over 1,110 combined Generative AI impressions across the tracked accounts—including 792 AI impressions at an average Page-1 position of 9.4 for the architecture studio.',
+      },
+      {
+        q: 'Why did fixing http, www, and https canonicals matter for the luxury design client?',
+        a: 'Even as the luxury design studio surged +1,244% in clicks (121 total) and +3,769% in impressions (3.68k), Search Console Insights showed authority split across http://, www, and root https:// variants. Enforcing a single 301 canonical consolidated all backlink equity into one authoritative URL.',
       },
     ],
     cta: {
@@ -399,32 +415,48 @@ export const seoGrowthPostTranslations: Record<'en' | 'de', ArticleContent> = {
           'Nachhaltiges Suchwachstum ist kein Zufall, sondern das Ergebnis sauberer Entitäten, zielgerichteter Seiten, klarer Canonicals und laufender Messung.',
         cards: [
           {
-            title: '1. Lokale, bedarfsorientierte Seiten',
-            desc: 'Eigene Leistungs- und Standortseiten für konkrete Suchanfragen statt alles auf einer allgemeinen Startseite zu bündeln.',
-            badge: 'Hohe Kaufabsicht',
-            icon: 'map',
+            title: '1. KI-gestützte Keyword-Recherche (Clustering, Intent-Mapping & Content-Gap-Analyse)',
+            desc: 'Wir strukturieren semantische Themen-Cluster, ordnen kommerzielle vs. informelle Suchintentionen zu und schließen Content-Gaps mit dedizierten Leistungs- und Standortseiten statt einer generischen Startseite.',
+            badge: 'KI-Keyword-Analyse',
+            icon: 'search',
           },
           {
-            title: '2. Fehlerfreie Schema.org-Graphen',
-            desc: 'Valides JSON-LD für Bewertungen, Breadcrumbs und LocalBusiness, damit Google und KI-Crawler Vertrauen direkt erkennen.',
+            title: '2. Answer-First Content Writing (FAQ-Blöcke, Kurzdefinitionen & Konversationsanfragen)',
+            desc: 'Jede Kernseite startet mit einer präzisen Kurzdefinition, natürlichen Frage-Überschriften und strukturierten FAQ-Blöcken samt FAQPage-JSON-LD, damit Google und KI-Systeme direkte Antworten sofort erfassen.',
+            badge: 'Answer-First-Texte',
+            icon: 'sparkles',
+          },
+          {
+            title: '3. Fehlerfreie Schema.org-Graphen',
+            desc: 'Valides JSON-LD für Bewertungen, Breadcrumbs, FAQPage und LocalBusiness, damit Google und KI-Crawler Vertrauen direkt erkennen.',
             badge: 'Strukturierte Daten',
             icon: 'shield',
           },
           {
-            title: '3. KI-Suche & GEO-Vorbereitung',
-            desc: 'Schnelles Pre-Rendering kombiniert mit llms.txt und klaren Leistungsprofilen, damit KI-Antworten Ihre Marke zitieren.',
-            badge: 'GEO + KI',
+            title: '4. KI-Suche, GEO & Canonical-Feinschliff',
+            desc: 'Schnelles Pre-Rendering mit llms.txt kombinieren, http/www-Duplikate per 301 zusammenführen und Titel bei hoher Impression/niedriger CTR gezielt schärfen.',
+            badge: 'GEO + Conversion-UX',
             icon: 'bot',
-          },
-          {
-            title: '4. Canonical- & CTR-Feinschliff',
-            desc: 'http/www-Duplikate per 301 zusammenführen und Titel bei hoher Impression/niedriger CTR gezielt schärfen.',
-            badge: 'Conversion-UX',
-            icon: 'zap',
           },
         ],
         quote:
           'Echte SEO-Beweise brauchen keine aufgeblähten Präsentationen. Ein sauberes technisches Fundament, strukturierte Daten und zielgerichtete Seiten liefern überprüfbare Search-Console-Kurven — in Google und in der KI-Suche.',
+      },
+    ],
+    tldr: 'Über drei anonymisierte Kundenprojekte (B2B-IT, Architektur und Luxusdesign) erzielte Nordible binnen 90 Tagen bei 0 € Werbebudget zwischen +1.045 % und +1.244 % mehr organische Klicks, eine Seite-1-Durchschnittsposition von 9,4, 182 valide Bewertungs-Snippets sowie über 1.110 Google-KI-Impressionen durch Intent-Landingpages, Schema.org-Graphen und Canonical-Bereinigung.',
+    faqHeading: 'Welche Praxisfragen klärt diese 90-Tage-SEO- & KI-Fallstudie?',
+    faqs: [
+      {
+        q: 'Wie schnell steigern Schema.org-Graphen und dedizierte Leistungsseiten die Search-Console-Klicks?',
+        a: 'In diesen 90-Tage-Sprints führte die Kombination aus validem Review-, FAQPage- und LocalBusiness-JSON-LD mit zielgerichteten Leistungsseiten beim B2B-IT-Kunden zu +1.045 % Klickwachstum in 28 Tagen (126 Klicks, 10,5 Tsd. Impressionen, 182 valide Snippets) ohne bezahlte Anzeigen.',
+      },
+      {
+        q: 'Erzeugt technisches SEO direkt Google Generative AI Impressionen?',
+        a: 'Ja. Strukturierte Entitätsgraphen, prägnante Answer-First-Zusammenfassungen und vorgerendertes HTML generierten über 1.110 kombinierte KI-Impressionen – darunter 792 KI-Impressionen bei einer durchschnittlichen Seite-1-Position von 9,4 für das Architekturbüro.',
+      },
+      {
+        q: 'Warum war die Zusammenführung von http-, www- und https-Canonicals für das Designstudio entscheidend?',
+        a: 'Obwohl das Luxusdesign-Studio um +1.244 % bei Klicks (121) und +3.769 % bei Impressionen (3,68 Tsd.) wuchs, zeigten GSC Insights zersplitterte Signale zwischen http://, www und https://. Ein konsolidierter 301-Canonical bündelte die gesamte Domain-Autorität auf eine URL.',
       },
     ],
     cta: {

@@ -1,3 +1,4 @@
+import type { Language } from '../lib/i18n';
 export interface ProjectMetric {
   label: string;
   value: string;
@@ -1331,4 +1332,17 @@ export function getProject(id: string): ProjectData | undefined {
 
 export function getProjectByCaseStudySlug(slug: string): ProjectData | undefined {
   return portfolioProjects.find((p) => p.caseStudySlug === slug);
+}
+
+export function getLocalizedMetric(metric: ProjectMetric, language: Language) {
+  if (language === 'de') {
+    return {
+      label: metric.labelDe || metric.label,
+      context: metric.contextDe || metric.context,
+    };
+  }
+  return {
+    label: metric.label,
+    context: metric.context,
+  };
 }

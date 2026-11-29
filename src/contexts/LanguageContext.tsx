@@ -8,7 +8,10 @@ import {
   translations,
   SUPPORTED_LANGUAGES,
   DEFAULT_LANGUAGE,
-  NON_DEFAULT_LANGUAGES
+  NON_DEFAULT_LANGUAGES,
+  getLocaleFromPath,
+  stripLocalePrefix,
+  getLocalizedPath
 } from '../lib/i18n';
 
 export type { Language, Translations };
@@ -25,26 +28,7 @@ const STORAGE_KEY = 'nordible_lang';
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-// Dynamically extracts language code from URL path, matching any non-default locale (e.g. /de, /fr, /es)
-const getLocaleFromPath = (pathname: string): Language => {
-  if (NON_DEFAULT_LANGUAGES.length === 0) return DEFAULT_LANGUAGE;
-  const match = pathname.match(/^\/([a-z]{2})(?:\/|$)/i);
-  if (match) {
-    const candidate = match[1].toLowerCase() as Language;
-    if (NON_DEFAULT_LANGUAGES.includes(candidate)) {
-      return candidate;
-    }
-  }
-  return DEFAULT_LANGUAGE;
-};
-
-// Strips any active locale prefix to get the canonical base route
-const stripLocalePrefix = (pathname: string): string => {
-  if (NON_DEFAULT_LANGUAGES.length === 0) return pathname;
-  const prefixRegex = new RegExp(`^\\/(${NON_DEFAULT_LANGUAGES.join('|')})(?:\\/|$)`, 'i');
-  const stripped = pathname.replace(prefixRegex, '/');
-  return stripped.startsWith('/') ? stripped : `/${stripped}`;
-};
+// Locale path utilities live in src/lib/i18n.ts
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const location = useLocation();
@@ -105,13 +89,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     navigate(`${targetPath}${location.search}${location.hash}`);
   };
 
-  const getPath = (path: string) => {
-    const cleanPath = stripLocalePrefix(path);
-    if (language === DEFAULT_LANGUAGE) {
-      return cleanPath;
-    }
-    return cleanPath === '/' ? `/${language}` : `/${language}${cleanPath}`;
-  };
+  const getPath = (path: string) => getLocalizedPath(path, language);
 
   const t = translations[language] || translations[DEFAULT_LANGUAGE];
 

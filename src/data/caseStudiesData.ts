@@ -139,6 +139,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'Nordible engineered and open-sourced a commission-free international B2B business directory (MIT license on GitHub) combining verified business profiles, Schema.org entity graphs, and zero-intermediary phone, WhatsApp, and email routing—empowering SMEs to capture 100% direct leads and AI search citations.',
+      faqHeading: 'What Does the Nordible International Business Directory Case Study Show?',
+      faqs: [
+        {
+          q: 'Why does the Nordible Business Directory charge 0% commission on client inquiries?',
+          a: 'Unlike marketplace aggregators that gate leads behind paywalls or take 15–30% commissions, Nordible routes phone, WhatsApp, and email inquiries directly to verified business owners so SMEs retain 100% of their margin.',
+        },
+        {
+          q: 'How does the directory improve visibility in ChatGPT and AI search engines?',
+          a: 'Every profile outputs structured Schema.org LocalBusiness and entity graphs paired with semantic categories and clean URLs, giving AI models verified NAP signals they can cite confidently.',
+        },
+        {
+          q: 'Can our company inspect the code or launch a custom niche directory?',
+          a: 'Yes. The core codebase is MIT-licensed on GitHub (nordible/business-directory), and Nordible builds custom white-label B2B directories and marketplace platforms with 100% IP ownership.',
+        },
+      ],
       cta: {
         badge: 'Free Directory Listing & Platform Development',
         title: 'Add Your Business to http://business-directory.nordible.co/ or Build a Custom B2B Platform',
@@ -280,6 +296,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'sparkles',
             },
           ],
+        },
+      ],
+      tldr: 'Nordible entwickelte das kostenlose, quelloffene B2B-Branchenverzeichnis (MIT-Lizenz auf GitHub) mit 0 % Provision, validen Schema.org-Entitätsgraphen und direkter Kontaktweiterleitung per Telefon, WhatsApp und E-Mail – für unverfälschte Direkt-Anfragen und bessere KI-Sichtbarkeit.',
+      faqHeading: 'Welche Fragen beantwortet die Fallstudie zum Nordible Branchenverzeichnis?',
+      faqs: [
+        {
+          q: 'Warum erhebt das Nordible Branchenverzeichnis 0 % Provision auf Kundenanfragen?',
+          a: 'Im Gegensatz zu Plattformen, die Kontakte gegen Gebühr freischalten oder 15–30 % Vermittlungsprovision verlangen, leitet Nordible Telefon-, WhatsApp- und E-Mail-Anfragen ohne Mittelsmann direkt an das gelistete Unternehmen.',
+        },
+        {
+          q: 'Wie verbessert ein Eintrag die Sichtbarkeit in ChatGPT und Google-KI-Systemen?',
+          a: 'Jedes Firmenprofil erzeugt strukturierte Schema.org-Entitätsgraphen mit konsistenten NAP-Daten, wodurch Sprachmodelle und Suchmaschinen verifizierte Unternehmensfakten eindeutig zuordnen.',
+        },
+        {
+          q: 'Können Unternehmen den Quellcode prüfen oder eigene Nischenportale beauftragen?',
+          a: 'Ja. Der vollständige Quellcode steht unter MIT-Lizenz auf GitHub bereit, und Nordible entwickelt maßgeschneiderte B2B-Verzeichnisse und Marktplatz-Plattformen mit 100 % Code-Eigentum.',
         },
       ],
       cta: {
@@ -428,6 +460,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'Nordible built a free, zero-watermark, privacy-first invoice generator (LocalStorage only, zero server database) alongside the official @nordible/invoice-mcp npm server—enabling freelancers, German SMEs (DIN 5008 / ISO 216 / GoBD), and AI agents like Claude and Cursor to generate compliant PDF invoices instantly.',
+      faqHeading: 'How Does the Free Invoice Generator & MCP Server Protect Privacy and Automate Billing?',
+      faqs: [
+        {
+          q: 'Does Nordible Free Invoice Generator store any client or invoice data on remote servers?',
+          a: 'No. All invoice drafts, line items, and company details stay 100% inside browser LocalStorage with zero server databases, ensuring full GDPR privacy and zero watermark fees.',
+        },
+        {
+          q: 'What standards does the generated PDF invoice support for German and international businesses?',
+          a: 'The PDF engine formats invoices to German DIN 5008, ISO 216 (A4), and GoBD audit expectations, supporting multi-currency tax calculations, reverse-charge notes, and custom logos.',
+        },
+        {
+          q: 'How can AI assistants create invoices via @nordible/invoice-mcp?',
+          a: 'Running npx -y @nordible/invoice-mcp equips Claude, Cursor, or compatible AI agents with structured Model Context Protocol tools to calculate taxes and generate compliant invoices locally.',
+        },
+      ],
       cta: {
         badge: 'Custom Software & AI Automation',
         title: 'Need a Custom Business Application, Web Utility, or AI Agent Integration?',
@@ -568,6 +616,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'sparkles',
             },
           ],
+        },
+      ],
+      tldr: 'Nordible entwickelte den kostenlosen, wasserzeichenfreien Rechnungsersteller ohne Server-Datenbank (100 % Browser-LocalStorage) samt offiziellem npm-Paket @nordible/invoice-mcp – damit KMU und KI-Agenten wie Claude oder Cursor normgerechte DIN-5008-/ISO-216-/GoBD-PDF-Rechnungen sofort erstellen können.',
+      faqHeading: 'Wie schützt der kostenlose Rechnungsersteller Daten und automatisiert Rechnungen per MCP?',
+      faqs: [
+        {
+          q: 'Werden Rechnungs- oder Kundendaten auf Servern von Nordible gespeichert?',
+          a: 'Nein. Alle Entwürfe, Positionen und Firmendaten verbleiben zu 100 % lokal im Browser-LocalStorage ohne zentrale Datenbank – maximaler DSGVO-Datenschutz und ohne Wasserzeichen.',
+        },
+        {
+          q: 'Welche deutschen und internationalen Rechnungsnormen unterstützt das PDF-Format?',
+          a: 'Der Generator erstellt Rechnungen nach DIN 5008, ISO 216 (A4) und GoBD-Anforderungen inklusive Mehrwertsteuer-Logik, verschiedenen Währungen und eigenem Firmenlogo.',
+        },
+        {
+          q: 'Wie nutzen KI-Assistenten den @nordible/invoice-mcp Server?',
+          a: 'Über npx -y @nordible/invoice-mcp lassen sich Claude, Cursor und andere MCP-Clients direkt anbinden, um Steuern zu berechnen und vollständige Rechnungen automatisiert auszugeben.',
         },
       ],
       cta: {
@@ -725,6 +789,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'For NextServices HSS Pvt. Ltd., Nordible architected the NextAuto healthcare RPA suite in C#, .NET, and SQL Server—automating 80% of insurance claims and eligibility verification workflows, reclaiming 40+ staff hours per week, and cutting billing errors and payer denials by 90% under strict HIPAA compliance.',
+      faqHeading: 'How Did NextAuto Automate 80% of Healthcare Claims Workflows Under HIPAA?',
+      faqs: [
+        {
+          q: 'What measurable ROI did NextAuto deliver for NextServices billing teams?',
+          a: 'NextAuto automated 80% of routine insurance eligibility checks and claims workflows, saving over 40 hours per week while reducing billing errors and payer rejections by 90%.',
+        },
+        {
+          q: 'How was HIPAA compliance maintained across automated payer portal workflows?',
+          a: 'Built on a hardened C# / .NET / SQL Server enterprise stack, NextAuto enforces encrypted credential vaults, deterministic validation rules, and immutable audit logs for every automated transaction.',
+        },
+        {
+          q: 'Can similar RPA pipelines automate non-healthcare ERP or accounting back offices?',
+          a: 'Yes. The same deterministic RPA and API orchestration patterns apply directly to German SME billing, DATEV exports, CRM-to-ERP syncs, and high-volume document triage.',
+        },
+      ],
       cta: {
         badge: 'Healthcare RPA & Claims Automation',
         title: 'Ready to Eliminate Insurance Claim Rejections and Automate Eligibility Workflows?',
@@ -873,6 +953,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'building',
             },
           ],
+        },
+      ],
+      tldr: 'Für NextServices HSS entwickelte Nordible die HIPAA-konforme RPA-Plattform NextAuto auf Basis von C#, .NET und SQL Server. Das System automatisiert 80 % der Versicherungsprüfungen und Abrechnungsabläufe, spart wöchentlich über 40 Mitarbeiterstunden ein und senkt Abrechnungsfehler um 90 %.',
+      faqHeading: 'Wie automatisierte NextAuto 80 % der Abrechnungsprozesse HIPAA-konform?',
+      faqs: [
+        {
+          q: 'Welchen messbaren Zeit- und Kostenvorteil erzielte NextAuto im Praxisbetrieb?',
+          a: 'NextAuto automatisierte 80 % der wiederkehrenden Prüf- und Abrechnungsprozesse, setzte über 40 Teamstunden pro Woche frei und reduzierte fehlerbedingte Ablehnungen um 90 %.',
+        },
+        {
+          q: 'Wie gewährleistet die Plattform strenge HIPAA- und Datenschutzanforderungen?',
+          a: 'Die C#-/.NET-/SQL-Server-Architektur nutzt verschlüsselte Zugriffsverwaltung, deterministische Datenprüfungen und lückenlose Audit-Protokolle für jede automatisierte Transaktion.',
+        },
+        {
+          q: 'Lässt sich diese RPA-Architektur auf deutsche KMU-Back-Offices übertragen?',
+          a: 'Ja. Identische Automations- und API-Muster eignen sich für Auftragsabwicklung, DATEV-Vorbereitung, CRM-ERP-Abgleiche und automatisierte Belegprüfung im Mittelstand.',
         },
       ],
       cta: {
@@ -1064,6 +1160,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'Bootstrapped with zero venture capital, co-founded real-time developer platform NerdsPal scaled to 700+ active developers with sub-100ms WebSocket messaging latency and 40% monthly cohort retention—validating high-concurrency React, Node.js, and MongoDB blueprints that were later rolled into Nordible’s enterprise IP.',
+      faqHeading: 'What Technical Architecture Powered NerdsPal’s Sub-100ms Real-Time Platform?',
+      faqs: [
+        {
+          q: 'How did NerdsPal sustain sub-100ms concurrency across 700+ active developers?',
+          a: 'Nordible engineered an event-driven Node.js and WebSocket architecture backed by MongoDB and lightweight state synchronization, delivering instantaneous Q&A matching under 100ms without heavy polling.',
+        },
+        {
+          q: 'What engagement and retention results did NerdsPal achieve without VC funding?',
+          a: 'Built entirely bootstrapped, NerdsPal grew organically to 700+ developers and maintained 40% monthly cohort retention by replacing slow forum threads with live mentor pairing.',
+        },
+        {
+          q: 'How do Nordible enterprise clients benefit from NerdsPal’s IP transition?',
+          a: 'All proven real-time WebSocket patterns, moderation microservices, and concurrency safeguards from NerdsPal now power Nordible’s custom SaaS portals and live telemetry systems with 100% client IP ownership.',
+        },
+      ],
       cta: {
         badge: 'Real-Time Enterprise Architecture',
         title: 'Planning a high-concurrency real-time platform or collaborative workflow?',
@@ -1250,6 +1362,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'Ohne externes Risikokapital aufgebaut, skalierte die Echtzeit-Entwicklerplattform NerdsPal organisch auf über 700 aktive Entwickler bei unter 100 ms WebSocket-Latenz und 40 % monatlicher Nutzerbindung – heute fließen die validierten React-, Node.js- und MongoDB-Echtzeit-Blueprints direkt in Nordibles Kundenprojekte ein.',
+      faqHeading: 'Welche Echtzeit-Architektur steckt hinter den unter 100 ms Latenz von NerdsPal?',
+      faqs: [
+        {
+          q: 'Wie erreichte NerdsPal eine Echtzeit-Latenz von unter 100 ms für 700+ Nutzer?',
+          a: 'Durch eine ereignisgesteuerte Node.js- und WebSocket-Architektur mit MongoDB, die Live-Fragen und Mentoren-Antworten ohne langsames Polling sofort synchronisierte.',
+        },
+        {
+          q: 'Welche Wachstums- und Bindungskennzahlen wurden ohne VC-Kapital erzielt?',
+          a: 'Komplett gebootstrapped erreichte NerdsPal über 700 aktive Entwickler und eine monatliche Kohorten-Bindung von 40 % durch direktes Live-Matching statt asynchroner Foren.',
+        },
+        {
+          q: 'Wie profitieren heutige Nordible-Unternehmenskunden von dieser Architektur?',
+          a: 'Die praxiserprobten WebSocket-, Moderations- und Skalierungs-Blueprints fließen heute direkt in individuelle Kundenportale und Live-Systeme mit 100 % Quellcode-Eigentum ein.',
+        },
+      ],
       cta: {
         badge: 'Enterprise-Echtzeit-Architektur',
         title: 'Planen Sie eine performante Echtzeit-Plattform oder kollaborative Workflows?',
@@ -1407,6 +1535,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'For General Electric Healthcare’s CareIntellect oncology platform in Budapest, Nordible engineered a sub-100ms multi-modal clinical timeline interface under HIPAA and GDPR audit trails—cutting clinician data preparation bottlenecks by 60% and boosting multidisciplinary care coordination by 40%.',
+      faqHeading: 'How Did CareIntellect Accelerate Oncology Care Coordination by 40%?',
+      faqs: [
+        {
+          q: 'How much clinical time did the CareIntellect oncology timeline save physicians?',
+          a: 'Consolidating fragmented lab, imaging, and pathology records into a sub-100ms interactive timeline reduced manual clinician data preparation by 60% and improved care coordination throughput by 40%.',
+        },
+        {
+          q: 'How were HIPAA and GDPR compliance maintained in hospital environments?',
+          a: 'Every clinical data view enforced role-based access, encrypted transport, and immutable audit trails with zero-disruption integration into existing hospital departments.',
+        },
+        {
+          q: 'What makes sub-100ms UI responsiveness critical in MedTech applications?',
+          a: 'During multidisciplinary tumor board reviews, instant timeline scrubbing prevents cognitive interruptions and lets oncologists compare multi-year diagnostics in real time.',
+        },
+      ],
       cta: {
         badge: 'Healthcare & Mission-Critical Systems',
         title: 'Engineering High-Performance, Compliant Software for Healthcare and MedTech',
@@ -1557,6 +1701,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'building',
             },
           ],
+        },
+      ],
+      tldr: 'Für die Onkologie-Plattform CareIntellect von General Electric Healthcare (Budapest) entwickelte Nordible eine klinische Zeitachsen-Oberfläche mit unter 100 ms Reaktionszeit und HIPAA-/DSGVO-Audit-Trails – das reduzierte Datenaufbereitungszeiten um 60 % und steigerte die Behandlungskoordination um 40 %.',
+      faqHeading: 'Wie beschleunigte CareIntellect die Onkologie-Koordination um 40 %?',
+      faqs: [
+        {
+          q: 'Wie viel Zeit sparten Onkologen durch die CareIntellect-Zeitachse?',
+          a: 'Die Bündelung verteilter Labor-, Bildgebungs- und Befunddaten in einer Sub-100ms-Timeline senkte die manuelle Vorbereitungszeit um 60 % und erhöhte die Koordinationsleistung um 40 %.',
+        },
+        {
+          q: 'Wie wurden HIPAA- und DSGVO-Vorgaben im Klinikbetrieb sichergestellt?',
+          a: 'Durch rollenbasierte Zugriffssteuerung, verschlüsselte Übertragung und lückenlose Audit-Protokolle bei unterbrechungsfreier Integration in laufende Klinikabteilungen.',
+        },
+        {
+          q: 'Warum ist eine Sub-100ms-Reaktionszeit in klinischer Software entscheidend?',
+          a: 'In interdisziplinären Tumorkonferenzen erlaubt verzögerungsfreies Navigieren den direkten Vergleich mehrjähriger Befunde ohne Arbeitsunterbrechung.',
         },
       ],
       cta: {
@@ -1716,6 +1876,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'At global fintech unicorn NIUM Inc. (Instarem.com), Nordible engineered audit-approved cross-border remittance rails and PhonePe API integrations supporting $6B+ in annual transaction volume across 160+ countries—achieving 100% PCI-DSS and central bank regulatory audit certification.',
+      faqHeading: 'How Did NIUM & Instarem Scale $6B+ in Annual Remittances With 100% PCI-DSS Compliance?',
+      faqs: [
+        {
+          q: 'What transaction scale and geographic reach did the Instarem payment architecture support?',
+          a: 'The platform processed over $6B in annual cross-border remittance volume across 160+ countries with high-concurrency payout APIs and institutional banking liquidity.',
+        },
+        {
+          q: 'How did the architecture achieve 100% PCI-DSS and central bank audit clearance?',
+          a: 'Security controls, tokenized payment flows, deterministic ledger reconciliation, and immutable logging were embedded from Day 1 to satisfy external auditors and Tier-1 banking partners.',
+        },
+        {
+          q: 'What impact did the PhonePe rail integration have on customer onboarding?',
+          a: 'Connecting direct real-time payment rails like PhonePe streamlined funding and payout settlement across major consumer corridors without adding operational latency.',
+        },
+      ],
       cta: {
         badge: 'Fintech & High-Concurrency APIs',
         title: 'Scale Your Financial Infrastructure with Resilient, Compliant Architecture',
@@ -1867,6 +2043,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'building',
             },
           ],
+        },
+      ],
+      tldr: 'Für das FinTech-Unicorn NIUM Inc. (Instarem.com) entwickelte Nordible revisionssichere Zahlungssysteme und PhonePe-API-Integrationen für über 6 Mrd. USD Jahresvolumen in 160+ Ländern – mit 100 % bestandenen PCI-DSS- und Zentralbank-Compliance-Audits.',
+      faqHeading: 'Wie skalierte Instarem über 6 Mrd. USD Volumen bei 100 % PCI-DSS-Compliance?',
+      faqs: [
+        {
+          q: 'Welches Transaktionsvolumen trug die globale Instarem-Zahlungsarchitektur?',
+          a: 'Die Infrastruktur verarbeitete über 6 Milliarden USD jährliches Auslandszahlungsvolumen in mehr als 160 Ländern über hochverfügbare Auszahlungs-APIs.',
+        },
+        {
+          q: 'Wie bestand die Plattform 100 % aller PCI-DSS- und Aufsichtsaudits?',
+          a: 'Tokenisierte Zahlungsstrecken, lückenlose Audit-Protokolle und strenge Zugriffstrennung wurden von Beginn an auf Banken- und Zentralbankprüfungen ausgelegt.',
+        },
+        {
+          q: 'Welchen Vorteil brachte die Integration der PhonePe-Zahlungsstrecke?',
+          a: 'Direkte Echtzeit-Zahlungsschienen wie PhonePe beschleunigten Transaktionen und senkten Abbruchquoten in wachstumsstarken Korridoren deutlich.',
         },
       ],
       cta: {
@@ -2025,6 +2217,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'For Vantive (formerly Baxter Kidney Care), Nordible engineered the Remote Service Tool (RST) IoT diagnostic platform across 15,000+ hospital dialysis machines—delivering 95% first-touch over-the-air resolution and cutting field technician dispatches and device downtime by 50% under FDA and ISO 13485 compliance.',
+      faqHeading: 'How Did Vantive Cut Dialysis Device Downtime and Field Dispatches by 50%?',
+      faqs: [
+        {
+          q: 'How many connected medical devices rely on the Remote Service Tool diagnostics pipeline?',
+          a: 'The IoT telemetry and remote diagnostic suite monitors and services over 15,000 hospital kidney care machines worldwide with zero-trust network segmentation.',
+        },
+        {
+          q: 'What resolution rate and OpEx savings did over-the-air (OTA) diagnostics achieve?',
+          a: 'Engineers resolved 95% of technical device issues remotely on the first touch via secure OTA diagnostics, reducing expensive on-site field dispatches and clinical downtime by 50%.',
+        },
+        {
+          q: 'How does the IoT telemetry satisfy FDA and ISO 13485 medical audits?',
+          a: 'Segmented telemetry tunnels protect hospital networks and patient privacy while recording immutable audit logs for every diagnostic check and firmware operation.',
+        },
+      ],
       cta: {
         badge: 'Healthcare & Mission-Critical Systems',
         title: 'Eliminate Field Service Costs with Enterprise IoT Telemetry',
@@ -2175,6 +2383,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'building',
             },
           ],
+        },
+      ],
+      tldr: 'Für Vantive (ehemals Baxter Kidney Care) entwickelte Nordible das Remote Service Tool (RST) für über 15.000 vernetzte Dialysegeräte – mit 95 % Erstlösungsquote per sicherer Over-the-Air-Diagnose sowie 50 % weniger Vor-Ort-Technikereinsätzen und Ausfallzeiten unter FDA- und ISO-13485-Konformität.',
+      faqHeading: 'Wie halbierte Vantive Geräteausfälle und Technikereinsätze bei 15.000+ Geräten?',
+      faqs: [
+        {
+          q: 'Wie viele Medizingeräte werden über das Remote Service Tool betreut?',
+          a: 'Die IoT-Telemetrie- und Ferndiagnoseplattform überwacht und wartet weltweit über 15.000 Dialysegeräte über Zero-Trust-isolierte Datenpfade.',
+        },
+        {
+          q: 'Welche Lösungsquote erreichte die sichere Over-the-Air-Ferndiagnose?',
+          a: '95 % der technischen Störungen werden direkt beim ersten Remote-Zugriff behoben, wodurch teure Vor-Ort-Einsätze und Ausfallzeiten in Kliniken um 50 % sanken.',
+        },
+        {
+          q: 'Wie erfüllt die IoT-Telemetrie strenge FDA- und ISO-13485-Audits?',
+          a: 'Isolierte Telemetrie-Tunnel trennen Wartungsdaten strikt von Patientendaten und protokollieren jede Diagnose- und Firmware-Aktion revisionssicher.',
         },
       ],
       cta: {
@@ -2330,6 +2554,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'For The Parent Inc. / TickleMedia’s Parents.VIP platform, Nordible engineered an automated Node.js, MySQL, Redis, AWS, and Sqitch creator engine managing 130,000+ vetted parent influencers and 35M+ monthly consumer reach—achieving 100% campaign automation and launching multi-country programs in under 48 hours without extra staff.',
+      faqHeading: 'How Did Parents.VIP Automate 130K+ Creators and 35M+ Monthly Reach With Zero Extra Headcount?',
+      faqs: [
+        {
+          q: 'What scale does the Parents.VIP creator platform automate each month?',
+          a: 'The platform orchestrates 130,000+ vetted parent influencers across 5,000+ brand campaigns, reaching 35M+ monthly consumers with 100% automated onboarding, briefing, and payout workflows.',
+        },
+        {
+          q: 'How fast can multi-country influencer campaigns launch on this architecture?',
+          a: 'Campaigns that previously took up to a month of spreadsheet coordination now launch and track performance in under 48 hours on Node.js, MySQL, Redis, and AWS.',
+        },
+        {
+          q: 'How did automation expand agency operating margins?',
+          a: 'By replacing manual briefing and reconciliation with deterministic microservices and Sqitch-versioned database pipelines, campaign volume scaled exponentially with zero added headcount.',
+        },
+      ],
       cta: {
         badge: 'Creator Tech & Automation',
         title: 'Ready to Scale Creator Marketing Operations Without Adding Headcount?',
@@ -2477,6 +2717,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'shield',
             },
           ],
+        },
+      ],
+      tldr: 'Für Parents.VIP (The Parent Inc. / TickleMedia) entwickelte Nordible eine automatisierte Creator-Plattform auf Node.js, MySQL, Redis, AWS und Sqitch für über 130.000 verifizierte Eltern-Influencer und 35 Mio.+ Monatsreichweite – mit 100 % Kampagnen-Automation und Rollouts unter 48 Stunden ohne Personalaufbau.',
+      faqHeading: 'Wie automatisierte Parents.VIP 130.000+ Creators ohne zusätzliches Personal?',
+      faqs: [
+        {
+          q: 'Welche Größenordnung steuert die Parents.VIP-Plattform automatisiert?',
+          a: 'Das System verwaltet über 130.000 geprüfte Influencer und 5.000+ Markenkampagnen mit mehr als 35 Millionen monatlicher Reichweite vollautomatisch.',
+        },
+        {
+          q: 'Wie schnell lassen sich länderübergreifende Kampagnen starten?',
+          a: 'Kampagnen, die früher rund einen Monat manuelle Abstimmung erforderten, starten dank Node.js, Redis und automatisiertem Tracking jetzt in unter 48 Stunden.',
+        },
+        {
+          q: 'Wie steigerte die Architektur die operative Marge?',
+          a: 'Automatisierte Briefings, Freigaben und Auszahlungs-Workflows erlaubten exponentielles Kampagnenwachstum bei gleichbleibendem Kernteam.',
         },
       ],
       cta: {
@@ -2636,6 +2892,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'For SmarTek21’s IntelliTek.ai (SmartBotHub), Nordible engineered an enterprise conversational AI and no-code bot builder integrated with Salesforce and Zendesk—powering 500+ live enterprise deployments, achieving 90% first-contact resolution 24/7, and slashing customer support operating expenses by 60%.',
+      faqHeading: 'How Did SmartBotHub Cut Enterprise Support Costs by 60% Across 500+ Deployments?',
+      faqs: [
+        {
+          q: 'What support cost savings and resolution rates did IntelliTek.ai / SmartBotHub achieve?',
+          a: 'Across 500+ live enterprise deployments, the conversational AI platform resolved 90% of routine inquiries on first contact 24/7 and reduced customer support OpEx by up to 60%.',
+        },
+        {
+          q: 'How does the no-code bot builder integrate with enterprise CRM and ticketing tools?',
+          a: 'Teams design multi-turn flows visually and connect directly to Salesforce, Zendesk, and internal APIs via secure webhooks, updating tickets and customer records automatically.',
+        },
+        {
+          q: 'How do human agents collaborate when complex issues need escalation?',
+          a: 'Low-confidence or high-priority conversations trigger seamless warm handoffs with full chat history and CRM context attached so agents never ask customers to repeat themselves.',
+        },
+      ],
       cta: {
         badge: 'Conversational AI & Enterprise Automation',
         title: 'Ready to Cut Customer Support OpEx by 60% with Intelligent AI Bots?',
@@ -2789,6 +3061,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'Für IntelliTek.ai / SmartBotHub (SmarTek21) entwickelte Nordible eine Enterprise-Konversations-KI samt No-Code-Bot-Builder und direkter Salesforce-/Zendesk-Integration – im produktiven Einsatz bei über 500 Unternehmenskunden mit 90 % Erstlösungsquote rund um die Uhr und 60 % geringeren Support-Betriebskosten.',
+      faqHeading: 'Wie senkte SmartBotHub Supportkosten um 60 % bei über 500 Unternehmen?',
+      faqs: [
+        {
+          q: 'Welche Lösungsquote und Kostenersparnis erzielte SmartBotHub im Enterprise-Einsatz?',
+          a: 'Bei über 500 produktiven Unternehmenskunden löste die Konversations-KI 90 % aller Standardanfragen im Erstkontakt rund um die Uhr und senkte Supportkosten um bis zu 60 %.',
+        },
+        {
+          q: 'Wie bindet der No-Code-Builder bestehende CRM- und Ticketsysteme ein?',
+          a: 'Fachabteilungen modellieren Dialogpfade visuell und verbinden Salesforce, Zendesk sowie interne REST-APIs nahtlos für automatische Ticket- und Datensatz-Updates.',
+        },
+        {
+          q: 'Wie funktioniert die Übergabe komplexer Fälle an menschliche Mitarbeiter?',
+          a: 'Bei sensiblen Anfragen erfolgt ein nahtloser Warm-Handoff inklusive vollständigem Gesprächsverlauf und CRM-Kontext an den zuständigen Spezialisten.',
+        },
+      ],
       cta: {
         badge: 'Konversations-KI & Enterprise-Automation',
         title: 'Möchten auch Sie Kundenservice-Kosten durch intelligente KI-Bots um 60 % senken?',
@@ -2895,6 +3183,18 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               badge: 'Market Dominance',
               icon: 'compass',
             },
+            {
+              title: 'AI-Assisted Keyword Research',
+              desc: 'Built semantic topic clusters, commercial vs. informational intent mapping, and content gap analysis across Mumbai luxury interiors, Vastu, turnkey contracting, and modular joinery.',
+              badge: 'Clustering & Gaps',
+              icon: 'search',
+            },
+            {
+              title: 'Answer-First Content Writing',
+              desc: 'Implemented concise quick-definition blocks, conversational question headings, and FAQ blocks with FAQPage JSON-LD schema so AI search engines extract verified answers directly.',
+              badge: 'FAQ & Definitions',
+              icon: 'zap',
+            },
           ],
         },
         {
@@ -2944,6 +3244,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'shield',
             },
           ],
+        },
+      ],
+      tldr: 'Through Generative Engine Optimization (GEO), transparent pricing architecture, and a custom turnkey estimator, Nordible positioned Mumbai architecture firm Bombay Studio #1 on ChatGPT ("First one to contact")—filtering out low-budget inquiries and attracting pre-qualified ₹80L–₹1.2Cr+ luxury 5 BHK turnkey mandates.',
+      faqHeading: 'How Did Bombay Studio Rank #1 on ChatGPT and Pre-Qualify ₹1.2Cr+ Clients?',
+      faqs: [
+        {
+          q: 'How did Bombay Studio earn the #1 ChatGPT recommendation in Mumbai?',
+          a: 'Nordible structured Bombay Studio’s architectural authority with Schema.org graphs, machine-readable llms.txt facts, and Answer-First project documentation so LLMs cite the firm first.',
+        },
+        {
+          q: 'How does the website filter out low-budget inquiries automatically?',
+          a: 'An interactive turnkey cost estimator and explicit ₹80L–₹1.2Cr+ scope benchmarks pre-qualify prospects before booking, ensuring partners speak only with high-intent luxury clients.',
+        },
+        {
+          q: 'Can this GEO + pre-qualification blueprint work for European B2B firms?',
+          a: 'Yes. The exact combination of Schema.org entity clarity, Answer-First content, and transparent project scope filters works identically for German architects, SaaS firms, and consultancies.',
         },
       ],
       cta: {
@@ -3048,6 +3364,18 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               badge: 'Marktführerschaft',
               icon: 'compass',
             },
+            {
+              title: 'KI-gestützte Keyword-Recherche',
+              desc: 'Semantisches Keyword-Clustering, Intent-Mapping und Content-Gap-Analyse über Mumbais Luxus-Interiors, Vastu, Turnkey-Bau und Modul-Schreinerei.',
+              badge: 'Clustering & Gaps',
+              icon: 'search',
+            },
+            {
+              title: 'Answer-First Content Writing',
+              desc: 'Prägnante Kurzdefinitionen, konversationsnahe Frage-Überschriften und FAQ-Blöcke mit FAQPage-JSON-LD für direkte Übernahme in KI-Antworten.',
+              badge: 'FAQs & Definitionen',
+              icon: 'zap',
+            },
           ],
         },
         {
@@ -3097,6 +3425,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'shield',
             },
           ],
+        },
+      ],
+      tldr: 'Durch Generative Engine Optimization (GEO), transparente Kalkulationslogik und ein interaktives Budget-Tool positionierte Nordible das Architekturbüro Bombay Studio auf Platz 1 bei ChatGPT („First one to contact“) – und filterte gezielt vorqualifizierte 5-BHK-Turnkey-Mandate im Segment von ₹80L bis ₹1.2Cr+.',
+      faqHeading: 'Wie erreichte Bombay Studio Platz 1 bei ChatGPT für High-Ticket-Mandate?',
+      faqs: [
+        {
+          q: 'Wie wurde Bombay Studio als #1-Empfehlung in ChatGPT positioniert?',
+          a: 'Durch saubere Schema.org-Entitätsgraphen, strukturierte llms.txt-Fakten und Answer-First-Projektdaten erkennen Sprachmodelle das Büro als erste Autorität für Luxus-Innenarchitektur in Mumbai.',
+        },
+        {
+          q: 'Wie filtert die Website unpassende Niedrigbudget-Anfragen automatisch heraus?',
+          a: 'Ein interaktiver Kostenrechner und klare Budget-Leitplanken (₹80L–₹1.2Cr+) qualifizieren Interessenten vor dem Erstgespräch vor und sparen den Partnern wertvolle Beratungszeit.',
+        },
+        {
+          q: 'Lässt sich dieses GEO- und Vorqualifizierungs-Modell auf Deutschland übertragen?',
+          a: 'Ja. Die Verbindung aus Schema.org-Autorität, Answer-First-Inhalten und transparenter Budget-Orientierung funktioniert ebenso effektiv für deutsche Architektur-, Beratungs- und B2B-Unternehmen.',
         },
       ],
       cta: {
@@ -3232,6 +3576,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'Nordible engineered Nordible Professional Email (email.nordible.co) on isolated Docker/Linux infrastructure with automated SPF, DKIM, DMARC, and TLS 1.3 authentication—delivering 5-minute domain onboarding, 100% GDPR data sovereignty without AI email scraping, and 70% OpEx savings versus $10–$25/user SaaS suites.',
+      faqHeading: 'How Does Nordible Professional Email Cut OpEx by 70% While Enforcing GDPR Sovereignty?',
+      faqs: [
+        {
+          q: 'How does Nordible Email save 70% compared to big-tech workspace suites?',
+          a: 'Companies avoid $10–$25/user/month bloatware licenses for unused apps while getting dedicated custom-domain mailboxes, webmail, and full IMAP/SMTP compatibility across Outlook, Apple Mail, and Gmail.',
+        },
+        {
+          q: 'What email security and deliverability protocols are configured automatically?',
+          a: 'Every domain receives hardened SPF, DKIM, DMARC, and TLS 1.3 transport encryption on isolated Docker/Linux containers, preventing spoofing and keeping client proposals out of spam folders.',
+        },
+        {
+          q: 'How long does it take to onboard a company domain and migrate mailboxes?',
+          a: 'Domain verification and mailbox provisioning take roughly 5 minutes, with zero-downtime migration paths from Google Workspace, Microsoft 365, or existing IMAP servers.',
+        },
+      ],
       cta: {
         badge: 'Enterprise Infrastructure & OpEx Optimization',
         title: 'Ready to Eliminate the Big-Tech Bloatware Tax on Corporate Email?',
@@ -3359,6 +3719,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'zap',
             },
           ],
+        },
+      ],
+      tldr: 'Mit Nordible Professional Email (email.nordible.co) betreibt Nordible eine isolierte Docker-/Linux-Mail-Infrastruktur mit automatischem SPF-, DKIM-, DMARC- und TLS-1.3-Schutz – für 5-Minuten-Onboarding, 100 % DSGVO-Datensouveränität ohne KI-Auswertung und 70 % geringere Betriebskosten gegenüber $10–$25/Nutzer-Suiten.',
+      faqHeading: 'Wie spart Nordible Professional Email 70 % Kosten bei voller DSGVO-Souveränität?',
+      faqs: [
+        {
+          q: 'Warum ist Nordible Professional Email bis zu 70 % günstiger als Konzern-Suiten?',
+          a: 'Unternehmen zahlen nicht länger $10–$25 pro Postfach für ungenutzte Office-Bloatware, sondern erhalten fokussierte Domain-Postfächer inklusive Webmail und voller Outlook-/Apple-Mail-/Gmail-Kompatibilität.',
+        },
+        {
+          q: 'Welche Sicherheitsstandards schützen vor Spam und Phishing?',
+          a: 'Jede Domain wird auf isolierten Docker-/Linux-Containern mit striktem SPF, DKIM, DMARC und TLS 1.3 abgesichert, damit geschäftliche Angebote zuverlässig im Posteingang landen.',
+        },
+        {
+          q: 'Wie schnell ist eine bestehende Firmendomain startklar?',
+          a: 'Die DNS-Einrichtung und Postfach-Bereitstellung dauert nur ca. 5 Minuten; bestehende E-Mails aus Google Workspace, Microsoft 365 oder IMAP lassen sich unterbrechungsfrei migrieren.',
         },
       ],
       cta: {
@@ -3494,6 +3870,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'Nordible built LinkedIn Catch-up Assistant as a Chrome Manifest V3 extension running 100% locally in the browser with human-emulated typing cadence and a strict 50-message/day safety cap—storing zero credentials externally while boosting warm B2B network re-engagement by +35% at 100% account safety.',
+      faqHeading: 'How Does LinkedIn Catch-up Assistant Boost B2B Re-Engagement by +35% Safely?',
+      faqs: [
+        {
+          q: 'Why is local Chrome Manifest V3 execution safer than cloud LinkedIn scrapers?',
+          a: 'Cloud automation tools log in from foreign datacenter IPs and store session cookies, triggering bans. LinkedIn Catch-up Assistant runs exclusively inside your local Chrome session with zero external credential storage.',
+        },
+        {
+          q: 'How does the daily cap and human-emulated cadence protect account standing?',
+          a: 'The extension enforces a strict 50/day outreach ceiling, randomized human typing pauses, and personalized context cues, generating +35% warm re-engagement without tripping spam heuristics.',
+        },
+        {
+          q: 'Can Nordible build custom browser extensions for proprietary B2B sales workflows?',
+          a: 'Yes. Nordible engineers privacy-first Manifest V3 extensions and CRM workflow automations tailored to internal sales intelligence, research, and pipeline reactivation.',
+        },
+      ],
       cta: {
         badge: 'B2B Growth & Inbound Automation',
         title: 'Ready to Turn Your LinkedIn Network into a Predictable Inbound Pipeline?',
@@ -3621,6 +4013,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
               icon: 'shield',
             },
           ],
+        },
+      ],
+      tldr: 'Nordible entwickelte den LinkedIn Catch-up Assistant als datenschutzkonforme Chrome-Manifest-V3-Erweiterung mit 100 % lokaler Ausführung, menschlich emuliertem Tipp-Rhythmus und striktem 50-Nachrichten/Tag-Limit – ohne externe Zugangsdaten-Speicherung für +35 % warme B2B-Reaktivierung bei 100 % Kontoschutz.',
+      faqHeading: 'Wie erzielt der LinkedIn Catch-up Assistant +35 % Reaktivierung bei 100 % Kontoschutz?',
+      faqs: [
+        {
+          q: 'Warum ist eine lokale Manifest-V3-Extension sicherer als Cloud-Bots?',
+          a: 'Cloud-Tools greifen über fremde Rechenzentrums-IPs auf Sitzungs-Cookies zu und riskieren Sperrungen. Die Nordible-Extension läuft ausschließlich lokal in Ihrem Browser ohne externe Passwort- oder Cookie-Speicherung.',
+        },
+        {
+          q: 'Wie schützen Tageslimit und Mensch-Emulation das LinkedIn-Profil?',
+          a: 'Ein festes Limit von maximal 50 Nachrichten pro Tag, natürliche Eingabepausen und kontextbezogene Grüße sorgen für +35 % Rücklaufquote bei bestehendem Netzwerk ohne Spam-Risiko.',
+        },
+        {
+          q: 'Entwickelt Nordible auch individuelle Browser-Extensions für B2B-Vertriebsteams?',
+          a: 'Ja. Wir entwickeln maßgeschneiderte Manifest-V3-Browser-Tools und datenschutzkonforme CRM-Automationen für Recherche, Bestandskundenpflege und Vertriebs-Pipelines.',
         },
       ],
       cta: {
@@ -3756,6 +4164,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'To solve the 90% 30-day consumer app churn cliff, Nordible co-engineered Habitualist using Elastic Habits mechanics (Mini, Plus, Elite daily tiers) on a unified React Native + Web codebase with 100% offline SQLite storage—cutting cross-platform build costs by 50% and eliminating recurring cloud database OpEx.',
+      faqHeading: 'How Did Habitualist Cut Mobile Build Costs by 50% and Solve Streak-Churn?',
+      faqs: [
+        {
+          q: 'Why do Elastic Habits (Mini, Plus, Elite) outperform rigid streak counters?',
+          a: 'Rigid streaks trigger total abandonment after one missed day. Three-tier daily goals let users log a Mini win during busy travel or illness, preserving momentum and 30- to 90-day retention.',
+        },
+        {
+          q: 'How did a unified React Native and Web architecture reduce dev cost by 50%?',
+          a: 'Sharing over 90% of business logic, state management, and design tokens enabled simultaneous Android Play Store and Web browser launches with a single engineering codebase.',
+        },
+        {
+          q: 'How does 100% offline SQLite storage eliminate cloud server costs?',
+          a: 'Storing all personal habit logs locally on the user’s device guarantees zero-knowledge privacy for consumers while scaling to unlimited users at €0 recurring cloud database fees.',
+        },
+      ],
       cta: {
         badge: 'B2C Product Architecture & Mobile Engineering',
         title: 'Planning a High-Retention Consumer App or Cross-Platform Mobile Venture?',
@@ -3885,6 +4309,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
           ],
         },
       ],
+      tldr: 'Um die 90-%-Abbruchquote nach 30 Tagen bei Consumer-Apps zu überwinden, entwickelte Nordible Habitualist nach der Elastic-Habits-Methode (Mini, Plus, Elite) auf einer einheitlichen React-Native- & Web-Codebasis mit 100 % Offline-SQLite-Speicher – für 50 % geringere Entwicklungskosten und 0 € Cloud-Datenbankkosten.',
+      faqHeading: 'Wie halbierte Habitualist Entwicklungskosten und verhinderte Streak-Churn?',
+      faqs: [
+        {
+          q: 'Warum verhindern elastische Ziele (Mini, Plus, Elite) den typischen App-Churn?',
+          a: 'Starre Streak-Zähler führen bei einem einzigen Ausfalltag oft zur Deinstallation. Dreistufige Tagesziele ermöglichen auch an stressigen Tagen einen Mini-Erfolg und halten die Motivation stabil.',
+        },
+        {
+          q: 'Wie sparte die einheitliche React-Native- & Web-Architektur 50 % Budget?',
+          a: 'Über 90 % geteilter Geschäftslogik und Design-Tokens ermöglichten den zeitgleichen Launch für Android und Browser ohne doppelte native Entwicklerteams.',
+        },
+        {
+          q: 'Wie eliminiert 100 % Offline-SQLite-Speicherung laufende Cloud-Serverkosten?',
+          a: 'Alle Gewohnheitsdaten bleiben verschlüsselt auf dem Endgerät des Nutzers – das garantiert maximale Privatsphäre und skaliert ohne steigende AWS- oder Datenbankgebühren.',
+        },
+      ],
       cta: {
         badge: 'B2C-Produktarchitektur & Mobile Engineering',
         title: 'Planen Sie eine nutzerstarke B2C-App oder ein Mobile-Startup?',
@@ -3897,6 +4337,256 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
     };
 
     return { en: enHabitualistArticle, de: deHabitualistArticle };
+  }
+
+  if (projectId === 'zerodha-sandbox') {
+    const enZerodhaSandboxArticle: ArticleContent = {
+      navHome: 'Home',
+      navBlog: 'Case Studies',
+      navCurrent: project.title,
+      share: 'Share Case Study',
+      copied: 'Link copied to clipboard',
+      badge: project.badge.en,
+      date: 'Fintech API & Trading Simulation Case Study',
+      readTime: '4 min read',
+      title: project.heroHeadline.en,
+      tldr: 'Nordible engineered the open-source Zerodha Sandbox in TypeScript to simulate 25+ Kite Connect REST trading endpoints locally and in CI/CD pipelines—accelerating fintech time-to-market by 4x with 0% live capital exposure, 24/7 test uptime, and zero broker rate-limit throttling.',
+      faqHeading: 'How Does the Zerodha Sandbox Accelerate Fintech Engineering by 4x With Zero Capital Risk?',
+      faqs: [
+        {
+          q: 'How many Zerodha Kite Connect endpoints can teams test offline in the sandbox?',
+          a: 'The simulation suite replicates 25+ core Kite Connect REST endpoints—covering order placement, portfolio holdings, live-style quotes, and order-book depth—with deterministic state machines and zero API keys required.',
+        },
+        {
+          q: 'Why does local API simulation speed up fintech time-to-market by 4x?',
+          a: 'Instead of waiting weeks for broker KYC approvals, sandbox credentials, and exchange market hours—or hitting 3 req/sec rate limits in CI/CD—developers run automated integration tests 24/7 locally and in pipelines.',
+        },
+        {
+          q: 'Is the Zerodha Sandbox open-source, and does Nordible build custom fintech sandboxes?',
+          a: 'Yes. The Zerodha Sandbox is open-sourced on GitHub (nordible/zerodha-sandbox) with a live interactive console, and Nordible architects custom financial API simulators and compliant trading backends with 100% IP ownership.',
+        },
+      ],
+      topRibbon: {
+        boldText: 'Fintech Executive:',
+        subtitle: 'Scale high-concurrency payment rails and compliant financial APIs with zero QA capital risk.',
+        buttonText: 'Schedule Strategy Call →',
+        action: 'consultation',
+      },
+      client: {
+        name: project.client,
+        industry: project.clientRole || 'Trading API Simulation Suite',
+        location: 'Open-Source Fintech Ecosystem',
+        link: project.liveUrl,
+        repoUrl: project.repoUrl,
+      },
+      introParagraphs: [
+        project.executiveSummary.en,
+        'When engineering teams build algorithmic execution engines, portfolio trackers, or robo-advisors, relying on live broker endpoints during early QA introduces severe capital liability and brittle test pipelines. Nordible designed Zerodha Sandbox to decouple software delivery velocity from exchange hours, KYC queues, and production rate caps.',
+      ],
+      objective: {
+        title: 'Engineering Mandate: Zero-Risk Financial QA & 4x Release Velocity',
+        text: 'Eliminate live trading capital exposure, broker KYC delays, and 3 req/sec rate-limit flakiness through a deterministic offline API simulation suite.',
+        points: project.businessChallenge.en,
+      },
+      metrics: project.businessResults.map((m) => ({
+        label: m.label,
+        value: m.value,
+        icon: 'trending' as const,
+      })),
+      heroImage: {
+        src: project.image,
+        alt: 'Zerodha Sandbox - Offline Fintech Trading API Simulator',
+        badge: 'Open-Source Fintech Sandbox',
+        caption: 'Deterministic TypeScript simulation console replicating 25+ Zerodha Kite Connect REST endpoints.',
+        businessBenefit: '4x faster fintech onboarding with 0% live capital risk and 24/7 CI/CD test availability',
+      },
+      sections: [
+        {
+          number: '01',
+          title: 'The Capital & Rate-Limit Bottleneck in Algorithmic Trading QA',
+          businessTakeaway: 'Testing against live broker servers exposes engineering teams to accidental margin errors, weekend maintenance blackouts, and 3 req/sec throttling.',
+          paragraphs: project.businessChallenge.en,
+          cards: [
+            {
+              title: 'Zero Capital Exposure',
+              desc: '100% paper-trade state isolation prevents accidental order fills, margin calls, and costly production bugs during development.',
+              badge: 'Risk Isolation',
+              icon: 'shield',
+            },
+            {
+              title: 'Unblocked CI/CD Pipelines',
+              desc: 'Eliminates flaky integration tests caused by 3 req/sec broker rate limits, market-hour cutoffs, and multi-week credential waits.',
+              badge: '24/7 Uptime',
+              icon: 'zap',
+            },
+          ],
+        },
+        {
+          number: '02',
+          title: 'Deterministic REST & Event Simulation in TypeScript',
+          businessTakeaway: 'A self-contained contract validator and mock state engine lets fintech teams validate edge cases on demand with zero external dependencies.',
+          paragraphs: project.strategicSolution.en,
+          cards: [
+            {
+              title: '25+ Simulated Endpoints',
+              desc: 'Replicates Kite Connect order lifecycles, holdings, margins, quotes, and order-book depth with realistic contract validation.',
+              badge: 'API Parity',
+              icon: 'bot',
+            },
+            {
+              title: 'Interactive Developer Console',
+              desc: 'Pre-configured payloads allow instant browser-based verification and rapid onboarding without waiting for broker API keys.',
+              badge: '4x Velocity',
+              icon: 'sparkles',
+            },
+          ],
+        },
+        {
+          number: '03',
+          title: 'Measurable Engineering ROI & Open-Source Transparency',
+          businessTakeaway: 'Decoupling QA from live exchanges compressed integration timelines by 4x while maintaining institutional-grade API contract fidelity.',
+          paragraphs: [
+            'By running deterministic TypeScript simulations locally and inside automated CI/CD runners, fintech teams shipped trading integrations 4x faster without risking client or proprietary capital.',
+            'The complete codebase is publicly verifiable on GitHub alongside a live browser sandbox, demonstrating Nordible’s engineering rigor across financial APIs, contract testing, and developer tooling.',
+          ],
+          quote: 'Deterministic offline simulation transforms high-risk broker integrations into predictable, 24/7 automated CI/CD engineering sprints.',
+        },
+      ],
+      cta: {
+        badge: 'Fintech & High-Concurrency APIs',
+        title: 'Building Financial APIs, Trading Tools, or Simulation Sandboxes?',
+        desc: 'Speak directly with systems architect Kabeer Shah about resilient financial backends, deterministic QA sandboxes, and compliant fintech platforms.',
+        buttonText: 'Schedule Fintech Discovery Call',
+        buttonAction: 'consultation',
+        secondaryText: 'Explore More Case Studies',
+        mobileButtonText: 'Book Fintech Call',
+      },
+    };
+
+    const deZerodhaSandboxArticle: ArticleContent = {
+      navHome: 'Startseite',
+      navBlog: 'Fallstudien',
+      navCurrent: project.title,
+      share: 'Fallstudie teilen',
+      copied: 'Link in die Zwischenablage kopiert',
+      badge: project.badge.de,
+      date: 'Fintech-API & Trading-Simulations-Fallstudie',
+      readTime: '4 Min. Lesezeit',
+      title: project.heroHeadline.de,
+      tldr: 'Nordible entwickelte die quelloffene Zerodha Sandbox in TypeScript zur Offline-Simulation von über 25 Kite-Connect-REST-Endpunkten lokal und in CI/CD-Pipelines – für 4x schnellere Fintech-Marktreife bei 0 % Kapitalrisiko, 24/7-Testverfügbarkeit und ohne Broker-Ratenlimits.',
+      faqHeading: 'Wie beschleunigt die Zerodha Sandbox Fintech-Releases um Faktor 4 bei 0 % Kapitalrisiko?',
+      faqs: [
+        {
+          q: 'Wie viele Zerodha-Kite-Connect-Endpunkte bildet die Sandbox offline ab?',
+          a: 'Die Simulationsplattform repliziert über 25 zentrale Kite-Connect-REST-Endpunkte – von Orderausführung über Depotbestände bis zu Kursdaten und Markttiefe – deterministisch und ohne echte API-Schlüssel.',
+        },
+        {
+          q: 'Warum verkürzt lokale API-Simulation die Time-to-Market im Fintech-Bereich um das 4-Fache?',
+          a: 'Entwicklerteams müssen nicht wochenlang auf KYC-Freigaben, Broker-Zugangsdaten oder Börsenöffnungszeiten warten und umgehen das 3-Req/Sek.-Limit in automatisierten CI/CD-Tests.',
+        },
+        {
+          q: 'Ist die Zerodha Sandbox Open Source und baut Nordible individuelle Fintech-Sandboxes?',
+          a: 'Ja. Der Quellcode steht öffentlich auf GitHub (nordible/zerodha-sandbox) inklusive Live-Konsole bereit; zudem entwickelt Nordible maßgeschneiderte Finanz-Simulatoren und konforme Trading-Backends mit 100 % Code-Eigentum.',
+        },
+      ],
+      topRibbon: {
+        boldText: 'Fintech-Entscheider:',
+        subtitle: 'Skalieren Sie hochperformante Zahlungs- und Trading-APIs ohne Kapitalrisiko in der QA.',
+        buttonText: 'Strategiegespräch buchen →',
+        action: 'consultation',
+      },
+      client: {
+        name: project.client,
+        industry: project.clientRole || 'Trading API Simulation Suite',
+        location: 'Open-Source-Fintech-Ökosystem',
+        link: project.liveUrl,
+        repoUrl: project.repoUrl,
+      },
+      introParagraphs: [
+        project.executiveSummary.de,
+        'Wenn Entwicklerteams algorithmische Handelssysteme, Portfolio-Tracker oder Robo-Advisor bauen, führen Tests gegen Live-Broker-Server zu direktem Haftungsrisiko und instabilen Pipelines. Nordible entwickelte die Zerodha Sandbox, um Entwicklungsgeschwindigkeit vollständig von Börsenzeiten, KYC-Wartezeiten und API-Limits zu entkoppeln.',
+      ],
+      objective: {
+        title: 'Strategischer Auftrag: Risikofreie Finanz-QA & 4x schnellere Releases',
+        text: 'Eliminierung von Kapitalverlustrisiken, Broker-Freigabeverzögerungen und 3-Req/Sek.-Ratenlimits durch eine deterministische Offline-Simulationssuite.',
+        points: project.businessChallenge.de,
+      },
+      metrics: project.businessResults.map((m) => ({
+        label: m.labelDe || m.label,
+        value: m.value,
+        icon: 'trending' as const,
+      })),
+      heroImage: {
+        src: project.image,
+        alt: 'Zerodha Sandbox - Offline-Fintech-Trading-API-Simulator',
+        badge: 'Open-Source-Fintech-Sandbox',
+        caption: 'Deterministische TypeScript-Simulationskonsole für über 25 Zerodha-Kite-Connect-REST-Endpunkte.',
+        businessBenefit: '4x schnelleres Fintech-Onboarding bei 0 % Kapitalrisiko und 24/7-CI/CD-Verfügbarkeit',
+      },
+      sections: [
+        {
+          number: '01',
+          title: 'Kapital- und Ratenlimit-Engpässe im algorithmischen Trading-QA',
+          businessTakeaway: 'Tests gegen echte Broker-Server riskieren Fehlbuchungen, scheitern an Wochenend-Wartungsfenstern und werden bei 3 Anfragen/Sekunde gedrosselt.',
+          paragraphs: project.businessChallenge.de,
+          cards: [
+            {
+              title: '0 % Kapitalrisiko',
+              desc: '100 % isolierte Paper-Trade-Zustände schließen versehentliche Live-Orders und Margin-Fehler in Entwicklung und QA aus.',
+              badge: 'Risikoisolation',
+              icon: 'shield',
+            },
+            {
+              title: 'Stabile CI/CD-Pipelines',
+              desc: 'Beseitigt instabile Tests durch Broker-Ratenlimits, starre Börsenzeiten und mehrwöchige API-Freigaben.',
+              badge: '24/7-Verfügbarkeit',
+              icon: 'zap',
+            },
+          ],
+        },
+        {
+          number: '02',
+          title: 'Deterministische REST- & Event-Simulation in TypeScript',
+          businessTakeaway: 'Eine eigenständige Validierungs- und Zustandsmaschine ermöglicht Reproduzierbarkeit aller Marktfälle ohne externe Abhängigkeiten.',
+          paragraphs: project.strategicSolution.de,
+          cards: [
+            {
+              title: '25+ simulierte Endpunkte',
+              desc: 'Bildet Order-Lebenszyklen, Depotpositionen, Margen, Kursdaten und Markttiefe exakt nach Kite-Connect-Spezifikation ab.',
+              badge: 'API-Parität',
+              icon: 'bot',
+            },
+            {
+              title: 'Interaktive Entwicklerkonsole',
+              desc: 'Vordefinierte Test-Payloads erlauben sofortige Integrationstests im Browser ohne vorherige Broker-Authentifizierung.',
+              badge: '4x Geschwindigkeit',
+              icon: 'sparkles',
+            },
+          ],
+        },
+        {
+          number: '03',
+          title: 'Messbarer Entwicklungs-ROI & Open-Source-Transparenz',
+          businessTakeaway: 'Die Entkopplung der QA von Live-Börsen verkürzte Integrationszyklen auf ein Viertel bei voller Vertragstreue der API.',
+          paragraphs: [
+            'Durch deterministische TypeScript-Simulationen lokal und in automatisierten CI/CD-Runnern brachten Fintech-Teams Handelsintegrationen viermal schneller zur Marktreife – ganz ohne Einsatz von Echtgeld.',
+            'Der vollständige Quellcode ist öffentlich auf GitHub samt Live-Demo einsehbar und belegt Nordibles Architekturkompetenz für Finanz-APIs und Entwickler-Werkzeuge.',
+          ],
+          quote: 'Deterministische Offline-Simulation verwandelt riskante Broker-Integrationen in planbare, rund um die Uhr automatisierte CI/CD-Sprints.',
+        },
+      ],
+      cta: {
+        badge: 'Fintech & Hochleistungs-APIs',
+        title: 'Entwickeln Sie Finanz-APIs, Trading-Systeme oder Test-Sandboxes?',
+        desc: 'Sprechen Sie direkt mit Systems Architect Kabeer Shah über belastbare Finanz-Backends, deterministische QA-Sandboxes und konforme Fintech-Plattformen.',
+        buttonText: 'Fintech-Strategiegespräch buchen',
+        buttonAction: 'consultation',
+        secondaryText: 'Weitere Fallstudien ansehen',
+        mobileButtonText: 'Fintech-Gespräch',
+      },
+    };
+
+    return { en: enZerodhaSandboxArticle, de: deZerodhaSandboxArticle };
   }
 
 
@@ -4120,6 +4810,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
     date: 'Updated October 2026',
     readTime: '4 min read',
     title: project.heroHeadline.en,
+    tldr: project.executiveSummary.en,
+    faqHeading: `What Key Questions Does the ${project.title} Case Study Answer?`,
+    faqs: [
+      {
+        q: `What operational challenge did ${project.client} solve in ${project.title}?`,
+        a: project.businessChallenge.en.join(' '),
+      },
+      {
+        q: `What architecture and stack powered ${project.title}?`,
+        a: project.technologyTrust.en,
+      },
+      {
+        q: `What measurable outcomes did ${project.title} deliver?`,
+        a: project.businessResults.map((r) => `${r.value} ${r.label}`).join('; ') + '.',
+      },
+    ],
     topRibbon: enTopRibbon,
     client: {
       name: project.client,
@@ -4228,6 +4934,22 @@ function createCaseStudyArticle(projectId: string): Record<Lang, ArticleContent>
     date: 'Aktualisiert Oktober 2026',
     readTime: '4 Min. Lesezeit',
     title: project.heroHeadline.de,
+    tldr: project.executiveSummary.de,
+    faqHeading: `Welche Praxisfragen klärt die Fallstudie zu ${project.title}?`,
+    faqs: [
+      {
+        q: `Welches operative Problem löste ${project.client} mit ${project.title}?`,
+        a: project.businessChallenge.de.join(' '),
+      },
+      {
+        q: `Auf welcher Architektur und Technologie basiert ${project.title}?`,
+        a: project.technologyTrust.de,
+      },
+      {
+        q: `Welche messbaren Ergebnisse lieferte ${project.title}?`,
+        a: project.businessResults.map((r) => `${r.value} (${r.labelDe || r.label})`).join('; ') + '.',
+      },
+    ],
     topRibbon: deTopRibbon,
     client: {
       name: project.client,

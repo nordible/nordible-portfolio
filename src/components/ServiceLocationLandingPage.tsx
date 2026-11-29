@@ -22,7 +22,7 @@ import {
   Workflow
 } from 'lucide-react';
 import { getCity, getSuburb, getAdjacentSuburbs, City, Suburb, localProofCardTranslations } from '../data/locations';
-import { getService, getAllServices, ServiceItem } from '../data/services';
+import { getService, getAllServices, getLocalizedService, ServiceItem } from '../data/services';
 import { useLanguage } from '../contexts/LanguageContext';
 import Header from './Header';
 import Footer from './Footer';
@@ -43,12 +43,11 @@ export default function ServiceLocationLandingPage() {
     suburb: string; 
     service: string; 
   }>();
-  const { language, getPath } = useLanguage();
+  const { language, t, getPath } = useLanguage();
+  const sl = t.serviceLocationLandingPage;
   const proofCard = localProofCardTranslations[language] || localProofCardTranslations.en;
   const navigate = useNavigate();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const isDe = language === 'de';
 
   const cityData: City | undefined = cityParam ? getCity(cityParam) : undefined;
   const suburbResult = (cityParam && suburbParam) ? getSuburb(cityParam, suburbParam) : undefined;
@@ -59,27 +58,24 @@ export default function ServiceLocationLandingPage() {
 
   const displayName = suburbData ? `${suburbData.name}, ${cityData?.name}` : '';
   const locationWithZip = suburbData ? `${suburbData.name} (${suburbData.postalCode})` : '';
-  const serviceName = isDe ? serviceData?.nameDe : serviceData?.nameEn;
+  const localizedService = serviceData ? getLocalizedService(serviceData, language) : undefined;
+  const serviceName = localizedService?.name;
 
   useEffect(() => {
-    if (isInvalid || !serviceData) return;
-    const titleText = isDe
-      ? `${serviceData.nameDe} in ${locationWithZip} | Nordible`
-      : `${serviceData.nameEn} in ${locationWithZip} | Nordible`;
+    if (isInvalid || !localizedService) return;
+    const titleText = `${localizedService.name}${sl.metaTitleIn}${locationWithZip} | Nordible`;
     
     document.title = titleText;
 
     const metaDesc = document.querySelector('meta[name="description"]');
-    const descContent = isDe
-      ? `${serviceData.nameDe} für Unternehmen in ${displayName}. ${serviceData.descriptionDe}`
-      : `${serviceData.nameEn} for businesses in ${displayName}. ${serviceData.descriptionEn}`;
+    const descContent = `${localizedService.name}${sl.metaDescFor}${displayName}. ${localizedService.description}`;
 
     if (metaDesc) {
       metaDesc.setAttribute('content', descContent);
     }
-  }, [isInvalid, serviceData, locationWithZip, displayName, isDe]);
+  }, [isInvalid, localizedService, sl, locationWithZip, displayName]);
 
-  if (isInvalid || !cityData || !suburbData || !serviceData) {
+  if (isInvalid || !cityData || !suburbData || !serviceData || !localizedService) {
     return (
       <>
         <Header />
@@ -100,9 +96,9 @@ export default function ServiceLocationLandingPage() {
     }, 100);
   };
 
-  const deliverables = isDe ? serviceData.deliverablesDe : serviceData.deliverablesEn;
-  const features = isDe ? serviceData.featuresDe : serviceData.featuresEn;
-  const faqs = isDe ? serviceData.faqsDe : serviceData.faqsEn;
+  const deliverables = localizedService.deliverables;
+  const features = localizedService.features;
+  const faqs = localizedService.faqs;
 
   return (
     <>
@@ -113,11 +109,11 @@ export default function ServiceLocationLandingPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
             <Link to={getPath('/')} className="hover:text-nordible-blue dark:hover:text-blue-400 transition-colors">
-              {isDe ? 'Startseite' : 'Home'}
+              {sl.breadcrumbHome}
             </Link>
             <span>/</span>
             <Link to={getPath('/standorte')} className="hover:text-nordible-blue dark:hover:text-blue-400 transition-colors">
-              {isDe ? 'Einzugsgebiet' : 'Areas Served'}
+              {sl.breadcrumbAreas}
             </Link>
             <span>/</span>
             <Link to={getPath(`/${cityData.slug}`)} className="hover:text-nordible-blue dark:hover:text-blue-400 transition-colors">
@@ -140,7 +136,7 @@ export default function ServiceLocationLandingPage() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/80 dark:bg-blue-900/50 text-nordible-blue dark:text-blue-300 text-xs font-bold font-heading mb-6">
               <MapPin className="h-3.5 w-3.5 text-nordible-blue dark:text-blue-400" />
               <span>
-                {displayName} · PLZ {suburbData.postalCode} · {isDe ? serviceData.badgeDe : serviceData.badgeEn}
+                {displayName} · PLZ {suburbData.postalCode} · {localizedService.badge}
               </span>
             </div>
 
@@ -154,7 +150,7 @@ export default function ServiceLocationLandingPage() {
 
             {/* Sub-headline */}
             <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mb-8 leading-relaxed">
-              {isDe ? serviceData.heroTaglineDe : serviceData.heroTaglineEn}
+              {localizedService.heroTagline}
             </p>
 
             {/* Single Focal Conversion Trigger */}
@@ -165,13 +161,13 @@ export default function ServiceLocationLandingPage() {
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-nordible-blue hover:bg-blue-600 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-blue-500/25 transition-all cursor-pointer"
               >
                 <Calendar className="h-4 w-4" />
-                <span>{isDe ? `${serviceName} anfragen` : `Inquire ${serviceName}`}</span>
+                <span>{sl.inquirePrefix}{serviceName}{sl.inquireSuffix}</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
 
               <span className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1.5 px-2">
                 <Clock className="h-3.5 w-3.5 text-nordible-blue" />
-                <span>{isDe ? 'Reaktionszeit unter 24h' : 'Response time < 24h'}</span>
+                <span>{sl.responsePill}</span>
               </span>
             </div>
 
@@ -180,24 +176,24 @@ export default function ServiceLocationLandingPage() {
               <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700/60">
                 <Clock className="h-5 w-5 text-nordible-blue dark:text-blue-400 flex-shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-gray-900 dark:text-white">24h {isDe ? 'Reaktionszeit' : 'Response'}</div>
-                  <div className="text-[11px] text-gray-500 dark:text-gray-400">{isDe ? 'Direkter Kontakt' : 'Direct sync'}</div>
+                  <div className="text-xs font-bold text-gray-900 dark:text-white">{sl.stat1Title}</div>
+                  <div className="text-[11px] text-gray-500 dark:text-gray-400">{sl.stat1Sub}</div>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700/60">
                 <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-gray-900 dark:text-white">100% {isDe ? 'Code-Eigentum' : 'Code Ownership'}</div>
-                  <div className="text-[11px] text-gray-500 dark:text-gray-400">{isDe ? 'Kein Lock-in, DSGVO' : 'Zero lock-in, GDPR'}</div>
+                  <div className="text-xs font-bold text-gray-900 dark:text-white">{sl.stat2Title}</div>
+                  <div className="text-[11px] text-gray-500 dark:text-gray-400">{sl.stat2Sub}</div>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700/60">
                 <UserCheck className="h-5 w-5 text-blue-600 dark:text-cyan-400 flex-shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-gray-900 dark:text-white">{isDe ? 'Gründergeführt' : 'Founder-Led'}</div>
-                  <div className="text-[11px] text-gray-500 dark:text-gray-400">{isDe ? 'Direkt mit Kabeer Shah' : 'Direct with founder'}</div>
+                  <div className="text-xs font-bold text-gray-900 dark:text-white">{sl.stat3Title}</div>
+                  <div className="text-[11px] text-gray-500 dark:text-gray-400">{sl.stat3Sub}</div>
                 </div>
               </div>
             </div>
@@ -207,7 +203,7 @@ export default function ServiceLocationLandingPage() {
               <div className="flex items-center gap-2 mb-4">
                 <Sparkles className="h-4 w-4 text-nordible-blue dark:text-blue-400" />
                 <span className="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
-                  {isDe ? `Was Sie in ${suburbData.name} erhalten:` : `What you receive in ${suburbData.name}:`}
+                  {sl.receivePrefix}{suburbData.name}{sl.receiveSuffix}
                 </span>
               </div>
 
@@ -238,10 +234,10 @@ export default function ServiceLocationLandingPage() {
               </div>
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
-                  {isDe ? `Warum Nordible für ${serviceName}?` : `Why Choose Nordible for ${serviceName}?`}
+                  {sl.whyChoosePrefix}{serviceName}{sl.whyChooseSuffix}
                 </h2>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                  {isDe ? `Moderne Technologie-Standards für Unternehmen in ${displayName}` : `Enterprise technology standards for businesses in ${displayName}`}
+                  {sl.enterpriseStdPrefix}{displayName}
                 </p>
               </div>
             </div>
@@ -267,17 +263,13 @@ export default function ServiceLocationLandingPage() {
             <div className="space-y-2 max-w-xl">
               <div className="text-xs font-mono uppercase tracking-wider text-nordible-blue dark:text-blue-400 font-bold flex items-center gap-1.5">
                 <Building2 className="h-3.5 w-3.5" />
-                <span>{isDe ? 'Lokale Präsenz in Frankfurt am Main' : 'Frankfurt am Main Presence'}</span>
+                <span>{sl.presenceBadge}</span>
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
-                {isDe
-                  ? `Hauptsitz in Frankfurt am Main – Kurze Wege nach ${suburbData.name}`
-                  : `Headquartered in Frankfurt am Main – Direct access to ${suburbData.name}`}
+                {sl.presenceHeadingPrefix}{suburbData.name}
               </h3>
               <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                {isDe
-                  ? 'Frankfurt am Main. Persönliche Vor-Ort-Termine, verlässliche Betreuung und direkter Austausch ohne Zwischenebenen.'
-                  : 'Frankfurt am Main. In-person meetings, reliable execution, and direct collaboration without middlemen.'}
+                {sl.presenceDesc}
               </p>
             </div>
 
@@ -287,7 +279,7 @@ export default function ServiceLocationLandingPage() {
                 onClick={goToConsultation}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-nordible-blue hover:bg-blue-600 text-white text-xs font-bold transition-all cursor-pointer shadow-md shadow-blue-500/20"
               >
-                <span>{isDe ? 'Termin anfragen' : 'Request Meeting'}</span>
+                <span>{sl.requestMeeting}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -387,10 +379,10 @@ export default function ServiceLocationLandingPage() {
             <HelpCircle className="h-5 w-5 text-nordible-blue dark:text-blue-400" />
             <div>
               <h2 className="text-xl sm:text-2xl font-black font-heading text-gray-900 dark:text-white">
-                {isDe ? `Häufig gestellte Fragen zu ${serviceName}` : `Frequently Asked Questions`}
+                {sl.faqHeadingPrefix}{serviceName}
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                {isDe ? `Wichtige Antworten zu Ablauf, Rechten und Terminen in ${suburbData.name}:` : `Key answers regarding process, timeline, and delivery in ${suburbData.name}:`}
+                {sl.faqSubPrefix}{suburbData.name}{sl.faqSubSuffix}
               </p>
             </div>
           </div>
@@ -435,15 +427,13 @@ export default function ServiceLocationLandingPage() {
           <div className="bg-gradient-to-r from-blue-50/90 via-white to-blue-50/90 dark:from-gray-800 dark:via-gray-800 dark:to-gray-800 border-2 border-nordible-blue/30 dark:border-blue-500/30 rounded-3xl p-6 sm:p-10 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
             <div className="space-y-2 max-w-xl">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-nordible-blue dark:text-blue-400">
-                {isDe ? 'Bereit für den nächsten Schritt?' : 'Ready for the next step?'}
+                {sl.ctaBadge}
               </span>
               <h2 className="text-2xl sm:text-3xl font-black font-heading text-gray-900 dark:text-white">
-                {isDe ? `Projekt in ${suburbData.name} starten` : `Start Your Project in ${suburbData.name}`}
+                {sl.startProjectPrefix}{suburbData.name}{sl.startProjectSuffix}
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-                {isDe
-                  ? 'Besprechen Sie Scope, Machbarkeit und Zeitpläne direkt mit Gründer Kabeer Shah – 100% vertraulich und unverbindlich.'
-                  : 'Discuss scope, feasibility, and timelines directly with founder Kabeer Shah – 100% confidential and obligation-free.'}
+                {sl.ctaDesc}
               </p>
             </div>
 
@@ -453,7 +443,7 @@ export default function ServiceLocationLandingPage() {
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-nordible-blue hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-blue-500/25 active:scale-95 transition-all cursor-pointer shrink-0"
             >
               <Calendar className="h-4 w-4" />
-              <span>{isDe ? 'Zum Erstgespräch →' : 'Go to Consultation →'}</span>
+              <span>{sl.ctaBtn}</span>
             </button>
           </div>
         </section>
@@ -462,9 +452,7 @@ export default function ServiceLocationLandingPage() {
         <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
           <div className="border-t border-nordible-border dark:border-gray-800 pt-8">
             <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
-              {isDe 
-                ? `Weitere Dienstleistungen in ${suburbData.name}:` 
-                : `More services in ${suburbData.name}:`}
+              {sl.moreServicesPrefix}{suburbData.name}{sl.moreServicesSuffix}
             </h4>
             <div className="flex flex-wrap gap-2">
               {otherServices.map((srv) => (
@@ -473,7 +461,7 @@ export default function ServiceLocationLandingPage() {
                   to={getPath(`/${cityData.slug}/${suburbData.slug}/${srv.slug}`)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-blue-50 dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-nordible-blue dark:hover:text-blue-400 transition-colors"
                 >
-                  <span>{isDe ? srv.nameDe : srv.nameEn}</span>
+                  <span>{getLocalizedService(srv, language).name}</span>
                 </Link>
               ))}
             </div>
@@ -485,9 +473,7 @@ export default function ServiceLocationLandingPage() {
           <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="border-t border-nordible-border dark:border-gray-800 pt-8">
               <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
-                {isDe 
-                  ? `${serviceName} in benachbarten Stadtteilen:` 
-                  : `${serviceName} in adjacent districts:`}
+                {serviceName}{sl.adjacentDistrictsSuffix}
               </h4>
               <div className="flex flex-wrap gap-2">
                 {adjacentSuburbs.map((sub) => (

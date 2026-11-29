@@ -35,12 +35,10 @@ export default function Header() {
     };
   }, []);
 
-  const isDe = language === 'de';
+  const h = t.headerExtra;
   const homePath = getPath('/');
 
-  const whatsappMessage = isDe
-    ? 'Hallo Nordible, ich interessiere mich für ein Technologie-Projekt in Frankfurt/Rhein-Main.'
-    : "Hello Nordible, I'd like to discuss a technology project in Frankfurt/Rhine-Main.";
+  const whatsappMessage = h.whatsappMessage;
   const whatsappUrl = `https://wa.me/${contactConfig.whatsapp.number}?text=${encodeURIComponent(whatsappMessage)}`;
 
   const handleNavClick = (target: string, path?: string) => {
@@ -92,7 +90,7 @@ export default function Header() {
       icon: ShieldCheck,
     },
     {
-      title: isDe ? 'Unternehmensbroschüre (PDF)' : 'Corporate Brochure (PDF)',
+      title: h.brochureTitle,
       path: '/brochure',
       icon: FileText,
     },
@@ -198,7 +196,7 @@ export default function Header() {
                 title="Switch Language / Sprache wechseln"
               >
                 <Globe className="h-3.5 w-3.5 text-nordible-blue dark:text-blue-400" />
-                <span>{language === 'en' ? 'DE' : 'EN'}</span>
+                <span>{h.switchTargetCode}</span>
               </button>
             ) : (
               <div className="relative inline-flex items-center">
@@ -227,7 +225,7 @@ export default function Header() {
                 className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-nordible-border dark:border-gray-700 bg-white dark:bg-gray-800 text-xs font-bold text-gray-700 dark:text-gray-200"
               >
                 <Globe className="h-3 w-3 text-nordible-blue" />
-                <span>{language === 'en' ? 'DE' : 'EN'}</span>
+                <span>{h.switchTargetCode}</span>
               </button>
             ) : (
               <div className="relative inline-flex items-center">
@@ -287,7 +285,7 @@ export default function Header() {
                     {/* About Links */}
                     <div className="pt-2 space-y-1">
                       <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400 px-2 block">
-                        {isDe ? 'Über Nordible' : 'About Nordible'}
+                        {h.aboutSectionLabel}
                       </span>
                       {aboutLinks.map((link) => (
                         <button
@@ -306,33 +304,33 @@ export default function Header() {
               {/* Mobile 4 Quick Actions (Call, WhatsApp, Email, Calendar) */}
               <div className="pt-3 px-4 border-t border-gray-100 dark:border-gray-800">
                 <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest block mb-2 font-mono">
-                  {isDe ? 'Direktkontakt' : 'Quick Actions'}
+                  {h.quickActionsLabel}
                 </span>
                 <div className="grid grid-cols-4 gap-2">
                   <a
                     href={contactConfig.phone.telHref}
                     className="flex flex-col items-center justify-center py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 text-gray-700 dark:text-gray-200 active:scale-95 transition-transform"
-                    aria-label={isDe ? 'Anrufen' : 'Call'}
+                    aria-label={h.callLabel}
                     title={contactConfig.phone.display}
                   >
                     <Phone className="h-4 w-4 text-nordible-blue dark:text-blue-400 mb-1" />
-                    <span className="text-[10px] font-bold uppercase">{isDe ? 'Anruf' : 'Call'}</span>
+                    <span className="text-[10px] font-bold uppercase">{h.callShort}</span>
                   </a>
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex flex-col items-center justify-center py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 active:scale-95 transition-transform"
-                    aria-label={isDe ? contactConfig.whatsapp.aiCtaDe : contactConfig.whatsapp.aiCtaEn}
-                    title={isDe ? contactConfig.whatsapp.aiDescDe : contactConfig.whatsapp.aiDescEn}
+                    aria-label={h.whatsappAiCta}
+                    title={h.whatsappAiDesc}
                   >
                     <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400 mb-1" />
-                    <span className="text-[10px] font-bold uppercase">{isDe ? 'KI-Chat' : 'AI Chat'}</span>
+                    <span className="text-[10px] font-bold uppercase">{h.aiChatShort}</span>
                   </a>
                   <a
                     href={contactConfig.email.mailToGeneral}
                     className="flex flex-col items-center justify-center py-2.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/60 text-nordible-blue dark:text-blue-300 active:scale-95 transition-transform"
-                    aria-label={isDe ? 'E-Mail' : 'Email'}
+                    aria-label={h.emailLabel}
                     title={contactConfig.email.general}
                   >
                     <Mail className="h-4 w-4 text-nordible-blue dark:text-blue-400 mb-1" />
@@ -343,11 +341,11 @@ export default function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex flex-col items-center justify-center py-2.5 rounded-xl bg-nordible-blue text-white shadow-md shadow-blue-500/20 active:scale-95 transition-transform"
-                    aria-label={isDe ? 'Termin buchen' : 'Book Call'}
-                    title={isDe ? 'Termin buchen' : 'Book Strategy Call'}
+                    aria-label={h.bookLabel}
+                    title={h.bookTooltip}
                   >
                     <Calendar className="h-4 w-4 text-white mb-1" />
-                    <span className="text-[10px] font-bold uppercase">{isDe ? 'Termin' : 'Book'}</span>
+                    <span className="text-[10px] font-bold uppercase">{h.bookShort}</span>
                   </a>
                 </div>
               </div>

@@ -13,7 +13,7 @@ interface BlogPageProps {
 }
 
 export default function BlogPage({ onBookConsultation }: BlogPageProps) {
-  const { language, getPath } = useLanguage();
+  const { language, t, getPath } = useLanguage();
   const content = blogHubTranslations[language];
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -140,7 +140,7 @@ export default function BlogPage({ onBookConsultation }: BlogPageProps) {
                     : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:text-nordible-blue dark:hover:text-blue-400 border border-nordible-border dark:border-gray-700'
                 }`}
               >
-                {content.categories?.all || (language === 'de' ? 'Alle Einblicke' : 'All Insights')} ({content.posts.length})
+                {content.categories?.all || t.blogPageExtra.allInsights} ({content.posts.length})
               </button>
               {dynamicCategories.map((cat) => {
                 const count = content.posts.filter((p) => p.category === cat).length;
@@ -178,7 +178,7 @@ export default function BlogPage({ onBookConsultation }: BlogPageProps) {
           {filteredPosts.length === 0 ? (
             <div className="p-12 text-center rounded-3xl bg-white dark:bg-gray-800/80 border border-nordible-border dark:border-gray-700 space-y-3">
               <p className="text-base font-bold text-gray-900 dark:text-gray-100 font-heading">
-                {language === 'de' ? 'Keine passenden Fallstudien gefunden' : 'No matching case studies found'}
+                {t.blogPageExtra.noResults}
               </p>
               <button
                 type="button"
@@ -188,7 +188,7 @@ export default function BlogPage({ onBookConsultation }: BlogPageProps) {
                 }}
                 className="text-xs font-bold text-nordible-blue dark:text-blue-400 hover:underline cursor-pointer"
               >
-                {language === 'de' ? 'Filter & Suche zurücksetzen' : 'Reset filters & search'}
+                {t.blogPageExtra.resetFilters}
               </button>
             </div>
           ) : (

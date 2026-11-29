@@ -11,7 +11,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { getAllServices, ServiceItem } from '../data/services';
+import { getAllServices, getLocalizedService, ServiceItem } from '../data/services';
 
 const ICON_MAP: Record<ServiceItem['iconName'], React.ComponentType<{ className?: string }>> = {
   TrendingUp,
@@ -33,7 +33,6 @@ const COLOR_MAP: Record<ServiceItem['iconName'], string> = {
 
 export default function Services() {
   const { t, language, getPath } = useLanguage();
-  const isDe = language === 'de';
   const services = getAllServices();
   const marqueeServices = [...services, ...services];
 
@@ -62,7 +61,7 @@ export default function Services() {
               const isDuplicate = index >= services.length;
               const Icon = ICON_MAP[service.iconName] || Layers;
               const color = COLOR_MAP[service.iconName] || 'bg-nordible-blue';
-              const title = isDe ? service.nameDe : service.nameEn;
+              const title = getLocalizedService(service, language).name;
 
               return (
                 <Link

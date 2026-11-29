@@ -9,8 +9,8 @@ import { contactConfig } from '../config/contact';
 export default function FloatingCTA() {
   const [showTop, setShowTop] = useState(false);
   const location = useLocation();
-  const { language } = useLanguage();
-  const isDe = language === 'de';
+  const { t } = useLanguage();
+  const fc = t.floatingCta;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,9 +34,7 @@ export default function FloatingCTA() {
     return null;
   }
 
-  const whatsappMessage = isDe
-    ? 'Hallo Nordible, ich interessiere mich für ein Technologie-Projekt in Frankfurt/Rhein-Main.'
-    : "Hello Nordible, I'd like to discuss a technology project in Frankfurt/Rhine-Main.";
+  const whatsappMessage = fc.whatsappMessage;
   const whatsappUrl = `https://wa.me/${contactConfig.whatsapp.number}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
@@ -51,12 +49,12 @@ export default function FloatingCTA() {
           <a
             href={contactConfig.phone.telHref}
             className="flex-1 flex flex-col items-center justify-center h-11 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 border border-gray-200/80 dark:border-gray-700 transition-colors active:scale-95"
-            aria-label={isDe ? 'Direkt anrufen' : 'Call directly'}
+            aria-label={fc.callDirect}
             title={contactConfig.phone.display}
           >
             <Phone className="h-4 w-4 text-nordible-blue dark:text-blue-400" />
             <span className="text-[9px] font-bold mt-0.5 uppercase tracking-wide">
-              {isDe ? 'Anruf' : 'Call'}
+              {fc.callShort}
             </span>
           </a>
 
@@ -66,12 +64,12 @@ export default function FloatingCTA() {
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 flex flex-col items-center justify-center h-11 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50 transition-colors active:scale-95"
-            aria-label={isDe ? contactConfig.whatsapp.aiCtaDe : contactConfig.whatsapp.aiCtaEn}
-            title={isDe ? contactConfig.whatsapp.aiDescDe : contactConfig.whatsapp.aiDescEn}
+            aria-label={fc.whatsappAiCta}
+            title={fc.whatsappAiDesc}
           >
             <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             <span className="text-[9px] font-bold mt-0.5 uppercase tracking-wide">
-              {isDe ? 'KI-Chat' : 'AI Chat'}
+              {fc.aiChatShort}
             </span>
           </a>
 
@@ -79,7 +77,7 @@ export default function FloatingCTA() {
           <a
             href={contactConfig.email.mailToGeneral}
             className="flex-1 flex flex-col items-center justify-center h-11 rounded-xl bg-blue-50/70 hover:bg-blue-100 dark:bg-blue-950/30 dark:hover:bg-blue-900/40 text-nordible-blue dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/50 transition-colors active:scale-95"
-            aria-label={isDe ? 'E-Mail senden' : 'Send email'}
+            aria-label={fc.sendEmail}
             title={contactConfig.email.general}
           >
             <Mail className="h-4 w-4 text-nordible-blue dark:text-blue-400" />
@@ -92,12 +90,12 @@ export default function FloatingCTA() {
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 flex flex-col items-center justify-center h-11 rounded-xl bg-nordible-blue hover:bg-nordible-dark active:scale-[0.98] text-white shadow-md shadow-blue-500/25 transition-all cursor-pointer"
-            aria-label={isDe ? 'Termin buchen' : 'Book Strategy Call'}
-            title={isDe ? 'Google Calendar Erstgespräch buchen' : 'Book strategy session via Google Calendar'}
+            aria-label={fc.bookLabel}
+            title={fc.bookTooltip}
           >
             <Calendar className="h-4 w-4 text-white" />
             <span className="text-[9px] font-bold mt-0.5 uppercase tracking-wide">
-              {isDe ? 'Termin' : 'Book'}
+              {fc.bookShort}
             </span>
           </a>
         </div>
@@ -113,8 +111,8 @@ export default function FloatingCTA() {
           <a
             href={contactConfig.phone.telHref}
             className="p-2.5 rounded-full text-gray-700 dark:text-gray-200 hover:text-nordible-blue hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-all hover:scale-105 active:scale-95"
-            title={`${isDe ? 'Anrufen' : 'Call'}: ${contactConfig.phone.display}`}
-            aria-label={isDe ? 'Direkt anrufen' : 'Call directly'}
+            title={`${fc.callTitlePrefix}: ${contactConfig.phone.display}`}
+            aria-label={fc.callDirect}
           >
             <Phone className="h-4 w-4 text-nordible-blue dark:text-blue-400" />
           </a>
@@ -125,8 +123,8 @@ export default function FloatingCTA() {
             target="_blank"
             rel="noopener noreferrer"
             className="p-2.5 rounded-full text-gray-700 dark:text-gray-200 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-all hover:scale-105 active:scale-95"
-            title={isDe ? contactConfig.whatsapp.aiDescDe : contactConfig.whatsapp.aiDescEn}
-            aria-label={isDe ? contactConfig.whatsapp.aiCtaDe : contactConfig.whatsapp.aiCtaEn}
+            title={fc.whatsappAiDesc}
+            aria-label={fc.whatsappAiCta}
           >
             <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           </a>
@@ -136,7 +134,7 @@ export default function FloatingCTA() {
             href={contactConfig.email.mailToGeneral}
             className="p-2.5 rounded-full text-gray-700 dark:text-gray-200 hover:text-nordible-blue hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-all hover:scale-105 active:scale-95"
             title={`E-Mail: ${contactConfig.email.general}`}
-            aria-label={isDe ? 'E-Mail senden' : 'Send email'}
+            aria-label={fc.sendEmail}
           >
             <Mail className="h-4 w-4 text-nordible-blue dark:text-blue-400" />
           </a>
@@ -149,8 +147,8 @@ export default function FloatingCTA() {
             target="_blank"
             rel="noopener noreferrer"
             className="p-2.5 rounded-full bg-nordible-blue hover:bg-nordible-dark text-white shadow-md shadow-blue-500/25 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
-            aria-label={isDe ? 'Termin buchen' : 'Book Strategy Call'}
-            title={isDe ? 'Google Calendar Erstgespräch buchen' : 'Book strategy session via Google Calendar'}
+            aria-label={fc.bookLabel}
+            title={fc.bookTooltip}
           >
             <Calendar className="h-4 w-4 text-white" />
           </a>

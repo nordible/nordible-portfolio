@@ -177,6 +177,11 @@ export interface ArticleCta {
   mobileButtonText?: string;
 }
 
+export interface ArticleFaqItem {
+  q: string;
+  a: string;
+}
+
 export interface ArticleContent {
   navHome: string;
   navBlog: string;
@@ -187,6 +192,9 @@ export interface ArticleContent {
   date: string;
   readTime: string;
   title: string;
+  tldr: string;
+  faqHeading?: string;
+  faqs: ArticleFaqItem[];
   client?: {
     name: string;
     location?: string;
@@ -487,6 +495,18 @@ export const shamsPostTranslations: Record<'en' | 'de', ArticleContent> = {
             desc: 'Traditional SPAs lose discoverability with AI scrapers and social preview bots that omit JavaScript. We engineered a static HTML fallback shell into the root DOM paired with route-level Schema.org JSON-LD—ensuring instant First Contentful Paint (FCP) and complete crawlability by search engines and LLM agents (ChatGPT, Perplexity) before client-side hydration.',
             badge: 'AI & Bot Ready',
             icon: 'bot'
+          },
+          {
+            title: 'AI-Assisted Keyword Research',
+            desc: 'Executed systematic keyword clustering, search intent mapping (local transactional, comparison, and research hubs), and content gap analysis across 40+ regional Frankfurt & Rhein-Main architecture queries.',
+            badge: 'Clustering & Intent',
+            icon: 'compass'
+          },
+          {
+            title: 'Answer-First Content Writing',
+            desc: 'Structured articles, comparisons, and regional landing pages with concise direct definitions, conversational query headings, and FAQ blocks backed by FAQPage JSON-LD for immediate AI and SERP extraction.',
+            badge: 'FAQ & Definitions',
+            icon: 'sparkles'
           }
         ]
       },
@@ -771,6 +791,22 @@ export const shamsPostTranslations: Record<'en' | 'de', ArticleContent> = {
         quote: 'Starting from zero digital presence, Shams Consult broke into the index at Page 7, surged to Page 3 in Frankfurt am Main within 30 days, and now commands strong Google Page 1 visibility across core commercial services with selected #1 regional rankings.'
       }
     ],
+    tldr: 'Starting from zero online visibility, Frankfurt architecture firm Shams Consult launched on Google Page 7, climbed to Page 3 in Frankfurt within 30 days, and captured #1 rankings across 7 Rhine-Main cities—delivering +490% search impressions, +317% organic clicks, +633.3% contact views, and 2 signed client mandates from 3 direct search calls.',
+    faqHeading: 'What Does the Shams Consult B2B SEO Case Study Prove?',
+    faqs: [
+      {
+        q: 'How fast did Shams Consult move from zero visibility to signed architecture mandates?',
+        a: 'With clean semantic architecture and sub-second page speed, the site entered Google on Page 7, reached Page 3 in Frankfurt within 30 days, and converted 2 out of 3 direct inbound Google calls into signed commercial contracts.',
+      },
+      {
+        q: 'Which Rhine-Main cities achieved #1 organic Google rankings without paid ads?',
+        a: 'Targeted regional service pages and LocalBusiness schema earned #1 positions across Wiesbaden, Darmstadt, Hanau, Bad Homburg, Taunus, Rödermark, and Kreis Offenbach alongside strong Page-1 presence in Frankfurt am Main.',
+      },
+      {
+        q: 'Which UX and technical factors lifted contact page views by +633.3%?',
+        a: 'Beyond +490% search impressions and +317% organic clicks, Nordible engineered a thumb-zone mobile bottom bar, zero GSC manual actions or security warnings, and verified backlinks across 54 authoritative German directories.',
+      },
+    ],
     cta: {
       title: 'Looking to establish sustainable organic search authority for your firm?',
       buttonText: 'Partner with Nordible',
@@ -864,6 +900,18 @@ export const shamsPostTranslations: Record<'en' | 'de', ArticleContent> = {
             desc: 'Klassische Single-Page-Apps scheitern oft an KI-Scrapern und Social-Bots ohne JavaScript-Engine. Unsere statische HTML-Fallback-Shell mit route-spezifischem Schema.org JSON-LD garantiert sofortigen First Contentful Paint (FCP) und vollste Auffindbarkeit für LLMs und Suchmaschinen bei voller React-Interaktivität.',
             badge: 'KI- & Bot-sicher',
             icon: 'bot'
+          },
+          {
+            title: 'KI-gestützte Keyword-Recherche',
+            desc: 'Systematisches Keyword-Clustering, Intent-Mapping (lokale Leistungs-, Vergleichs- und Forschungs-Intent) sowie Content-Gap-Analyse über mehr als 40 regionale Architektur-Suchcluster in Frankfurt & Rhein-Main.',
+            badge: 'Clustering & Intent',
+            icon: 'compass'
+          },
+          {
+            title: 'Answer-First Content Writing',
+            desc: 'Aufbau von Magazinbeiträgen, Vergleichs- und Standortseiten mit prägnanten Kurzdefinitionen, konversationsnahen Frage-Überschriften und strukturierten FAQ-Blöcken inklusive FAQPage-JSON-LD.',
+            badge: 'FAQs & Definitionen',
+            icon: 'sparkles'
           }
         ]
       },
@@ -1148,6 +1196,22 @@ export const shamsPostTranslations: Record<'en' | 'de', ArticleContent> = {
         quote: 'Ausgehend von null digitaler Präsenz stieg Shams Consult direkt auf Seite 7 ein, kletterte in Frankfurt am Main binnen 30 Tagen auf Seite 3 und verfügt heute über verlässliche Google-Seite-1-Präsenz für Kernleistungen sowie ausgewählte Spitzenpositionen (Platz 1).'
       }
     ],
+    tldr: 'Ausgehend von null digitaler Sichtbarkeit startete das Frankfurter Architekturbüro Shams Consult direkt auf Google Seite 7, kletterte binnen 30 Tagen in Frankfurt auf Seite 3 und erreichte Platz 1 in 7 Rhein-Main-Städten – mit +490 % Impressionen, +317 % Klicks, +633,3 % Kontaktseiten-Aufrufen und 2 unterschriebenen Mandaten aus 3 Google-Anrufen.',
+    faqHeading: 'Welche Fragen beantwortet die B2B-SEO-Fallstudie von Shams Consult?',
+    faqs: [
+      {
+        q: 'Wie schnell führte die neue Website von Shams Consult zu festen Mandaten?',
+        a: 'Durch saubere semantische Architektur und Subsekunden-Ladezeiten stieg die Seite direkt auf Platz 7 ein, rückte in Frankfurt binnen 30 Tagen auf Seite 3 vor und verwandelte 2 von 3 direkten Google-Anrufen in feste Auftrags-Mandate.',
+      },
+      {
+        q: 'In welchen Rhein-Main-Städten wurden Platz-1-Rankings ohne Werbeanzeigen erzielt?',
+        a: 'Dedizierte regionale Leistungsseiten und LocalBusiness-Schema erzielten Platz-1-Positionen in Wiesbaden, Darmstadt, Hanau, Bad Homburg, Taunus, Rödermark und Kreis Offenbach sowie starke Seite-1-Sichtbarkeit in Frankfurt am Main.',
+      },
+      {
+        q: 'Welche UX- und Technik-Faktoren steigerten Kontaktseiten-Aufrufe um +633,3 %?',
+        a: 'Neben +490 % Google-Impressionen und +317 % organischen Klicks sorgten eine ergonomische Mobile-Bottom-Bar in der Daumenzone, 0 GSC-Sicherheitsmängel und 54 verifizierte Backlinks aus führenden deutschen Branchenportalen für Vertrauen.',
+      },
+    ],
     cta: {
       title: 'Möchten auch Sie die organische Sichtbarkeit und digitale Autorität Ihres Unternehmens ausbauen?',
       buttonText: 'Sprechen Sie mit Nordible',
@@ -1283,6 +1347,16 @@ export const frankfurtPostTranslations: Record<'en' | 'de', ArticleContent> = {
             title: 'llms.txt Standard',
             desc: 'Deployed a standardized lightweight markdown file at /llms.txt summarizing core capabilities, Frankfurt market focus, and contact interfaces for instant ingestion by LLM scrapers.',
             icon: 'sparkles'
+          },
+          {
+            title: 'AI-Assisted Keyword Research',
+            desc: 'Applied semantic keyword clustering, buyer intent mapping, and competitor content gap analysis to structure high-intent regional, comparison, and service pages.',
+            icon: 'search'
+          },
+          {
+            title: 'Answer-First Content Writing',
+            desc: 'Authored pages with concise above-the-fold definitions, conversational question headings, and Schema-backed FAQ blocks engineered for AI answer extraction.',
+            icon: 'zap'
           }
         ]
       },
@@ -1294,6 +1368,22 @@ export const frankfurtPostTranslations: Record<'en' | 'de', ArticleContent> = {
         ],
         quote: '„Today, whether a potential customer searches via Google Maps in downtown Frankfurt or queries an AI model for a trusted local partner, our client’s business is positioned at the top of the conversation.“'
       }
+    ],
+    tldr: 'Nordible engineered a unified local SEO and Generative Engine Optimization (GEO) foundation for a Frankfurt enterprise by synchronizing German NAP directories (Gelbe Seiten, Das Örtliche, wlw), Google Business Profile and Apple Business Connect, Schema.org ProfessionalService JSON-LD, and machine-readable llms.txt—positioning the client first across both Google Maps and ChatGPT.',
+    faqHeading: 'How Do You Win Both Local Frankfurt SEO and AI Search Recommendations?',
+    faqs: [
+      {
+        q: 'Which German business directories are essential for Frankfurt local authority?',
+        a: 'Search engines and LLMs cross-verify corporate legitimacy through exact Impressum-aligned NAP data across Gelbe Seiten, Das Örtliche, Das Telefonbuch, 11880.com, Meinestadt, Cylex, and wlw (Wer liefert was), backed by Google Business Profile, Apple Business Connect, and Bing Places.',
+      },
+      {
+        q: 'How does Schema.org JSON-LD help AI models cite a regional Frankfurt company?',
+        a: 'Embedding a complete ProfessionalService graph with GeoCoordinates (50.1109, 8.6821), PostalAddress, and sameAs directory links removes entity ambiguity so AI engines confidently recommend the business in regional queries.',
+      },
+      {
+        q: 'Why combine llms.txt with explicit GPTBot and PerplexityBot access?',
+        a: 'Allowing GPTBot, PerplexityBot, and Google-Extended alongside a clean /llms.txt summary file ensures AI crawlers ingest verified service descriptions, locations, and credentials without scraping guesswork.',
+      },
     ],
     cta: {
       badge: 'Transform Your Growth',
@@ -1407,6 +1497,16 @@ export const frankfurtPostTranslations: Record<'en' | 'de', ArticleContent> = {
             title: 'llms.txt Standard',
             desc: 'Bereitstellung einer standardisierten /llms.txt Datei mit Kernkompetenzen, Frankfurt-Fokus und Kontaktwegen für die direkte LLM-Verarbeitung.',
             icon: 'sparkles'
+          },
+          {
+            title: 'KI-gestützte Keyword-Recherche',
+            desc: 'Semantisches Keyword-Clustering, Suchintention-Mapping (Intent Mapping) und Content-Gap-Analyse zum gezielten Aufbau lokaler Leistungs- und Vergleichsseiten.',
+            icon: 'search'
+          },
+          {
+            title: 'Answer-First Content Writing',
+            desc: 'Textarchitektur mit prägnanten Kurzdefinitionen, konversationsnahen Frage-Überschriften und strukturierten FAQ-Blöcken samt FAQPage-Schema für KI-Antwortsysteme.',
+            icon: 'zap'
           }
         ]
       },
@@ -1418,6 +1518,22 @@ export const frankfurtPostTranslations: Record<'en' | 'de', ArticleContent> = {
         ],
         quote: '„Ob ein potenzieller Kunde heute über Google Maps im Frankfurter Bankenviertel sucht oder ein KI-Modell nach einem vertrauenswürdigen lokalen Partner befragt: Unser Kunde wird direkt an erster Stelle empfohlen.“'
       }
+    ],
+    tldr: 'Für ein Frankfurter Unternehmen verband Nordible klassische deutsche NAP-Verzeichnisse (Gelbe Seiten, Das Örtliche, wlw), Karten-Plattformen (Google Business Profile, Apple Business Connect, Bing Places), ein valides Schema.org-ProfessionalService-Markup und maschinenlesbares llms.txt zu einer verifizierten lokalen Entität – für Spitzenpositionen auf Google Maps wie in ChatGPT und Perplexity.',
+    faqHeading: 'Wie gelingt lokale Sichtbarkeit in Frankfurt für Google & KI-Suchsysteme?',
+    faqs: [
+      {
+        q: 'Welche deutschen Branchenverzeichnisse sind für die lokale Autorität in Frankfurt entscheidend?',
+        a: 'Suchmaschinen und KI-Modelle prüfen Impressums-genaue NAP-Daten über Gelbe Seiten, Das Örtliche, Das Telefonbuch, 11880.com, Meinestadt, Cylex und wlw (Wer liefert was) in Kombination mit Google Business Profile, Apple Business Connect und Bing Places.',
+      },
+      {
+        q: 'Wie hilft Schema.org JSON-LD KI-Modellen bei regionalen Empfehlungen?',
+        a: 'Ein vollständiger ProfessionalService-Graph mit GeoCoordinates (50.1109, 8.6821), PostalAddress und sameAs-Links zu deutschen Registern beseitigt Verwechslungen und verankert das Unternehmen eindeutig in Frankfurt.',
+      },
+      {
+        q: 'Warum kombiniert man llms.txt mit der Freigabe für GPTBot und PerplexityBot?',
+        a: 'Die gezielte Freigabe für GPTBot, PerplexityBot und Google-Extended zusammen mit einer strukturierten /llms.txt-Datei liefert KI-Crawlern geprüfte Fakten zu Leistungen und Standort direkt aus erster Hand.',
+      },
     ],
     cta: {
       badge: 'Wachstum gezielt beschleunigen',
@@ -1575,6 +1691,22 @@ export const bunsPostTranslations: Record<'en' | 'de', ArticleContent> = {
         quote: 'Buns 069 demonstrates that digital delivery channels are not just a side activity. When transformed from image-less listings into high-converting visual storefronts with operational rigor, they generate over €17,250 in predictable monthly revenue with 0% wasted orders.'
       }
     ],
+    tldr: 'Frankfurt restaurant Buns 069 scaled digital delivery sales past €17,250/month across Lieferando and Uber Eats with 0% cancellations. Visual menu restructuring, bundle pricing, and delivery UX drove €10,282 (+32%, 333 orders, €30.88 AOV) on Lieferando and €6,976 (+48% in 30d; +74% October sprint at 21% conversion and €35.74 AOV) on Uber Eats.',
+    faqHeading: 'How Did Buns 069 Scale Delivery Revenue by +74% With Zero Cancellations?',
+    faqs: [
+      {
+        q: 'How much monthly delivery revenue did Buns 069 achieve across Lieferando and Uber Eats?',
+        a: 'Combined digital delivery revenue exceeded €17,250 per month across 533+ orders, anchored by €10,282 (+32%) on Lieferando and €6,976 (+48% over 30 days) on Uber Eats with an average basket above €32.50.',
+      },
+      {
+        q: 'What drove the +74% October sprint and 21% menu conversion rate on Uber Eats?',
+        a: 'Replacing text-only menu entries with high-contrast burger photography, structured combo bundles, and frictionless add-on logic lifted Uber Eats conversion to 21% and pushed average order value to €35.74 (€4,432 in 16 days).',
+      },
+      {
+        q: 'How did the kitchen maintain a 0% cancellation rate across 333 Lieferando orders?',
+        a: 'Synchronized menu availability, realistic prep-time buffers, and high-ticket bundle packaging eliminated stockouts and rider bottlenecks, keeping cancellations at 0% and protecting platform ranking algorithms.',
+      },
+    ],
     cta: {
       badge: 'Scale Your Restaurant Revenue',
       title: 'Ready to turn digital delivery into a predictable profit driver?',
@@ -1727,6 +1859,22 @@ export const bunsPostTranslations: Record<'en' | 'de', ArticleContent> = {
         ],
         quote: 'Buns 069 beweist: Lieferservices sind kein notwendiges Übel, sondern ein profitabler Wachstumsmotor. Durch die Verwandlung bildloser Textkarten in ein hochkonvertierendes visuelles Schaufenster generiert das Lokal planbar über 17.250 € Monatsumsatz bei 0 % Stornos.'
       }
+    ],
+    tldr: 'Das Frankfurter Restaurant Buns 069 steigerte seinen digitalen Lieferumsatz über Lieferando und Uber Eats auf über 17.250 € pro Monat bei 0 % Stornorate. Visuelles Speisekarten-Design und clevere Bundles erzielten 10.282 € (+32 %, 333 Bestellungen, 30,88 € Ø-Bon) auf Lieferando sowie 6.976 € (+48 %; +74 % Oktober-Sprint bei 21 % Conversion und 35,74 € Warenkorb) auf Uber Eats.',
+    faqHeading: 'Wie steigerte Buns 069 den Lieferumsatz um +74 % bei 0 % Storno?',
+    faqs: [
+      {
+        q: 'Welchen monatlichen Lieferumsatz erzielte Buns 069 auf Lieferando und Uber Eats?',
+        a: 'Das kombinierte Liefervolumen überstieg 17.250 € pro Monat bei über 533 Bestellungen – getragen von 10.282 € (+32 %) auf Lieferando und 6.976 € (+48 % in 30 Tagen) auf Uber Eats bei über 32,50 € Durchschnittswarenkorb.',
+      },
+      {
+        q: 'Was löste den +74-%-Oktober-Sprint und 21 % Conversion-Rate auf Uber Eats aus?',
+        a: 'Der Austausch bildloser Textmenüs durch hochwertige Produktfotos, optimierte Combo-Bundles und gezielte Upsells steigerte die Menü-Conversion auf 21 % und den Warenkorb auf 35,74 € (4.432 € in 16 Tagen).',
+      },
+      {
+        q: 'Wie hielt die Küche bei 333 Lieferando-Bestellungen eine Stornorate von 0 %?',
+        a: 'Abgeglichene Bestandsführung, realistische Zubereitungszeiten und effiziente Bundle-Prozesse verhinderten Ausverkäufe und Wartezeiten – 0 % Stornierungen sicherten gleichzeitig Top-Rankings im Plattform-Algorithmus.',
+      },
     ],
     cta: {
       badge: 'Gastronomie-Umsatz steigern',

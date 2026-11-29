@@ -11,8 +11,9 @@ interface WhyChooseUsPageProps {
 
 export default function WhyChooseUsPage({ onBack, onBookConsultation }: WhyChooseUsPageProps) {
   const navigate = useNavigate();
-  const { t, language, getPath } = useLanguage();
+  const { t, getPath } = useLanguage();
   const bb = t.businessBenefits;
+  const wc = t.whyChooseUsPage;
 
   const handleBack = onBack || (() => navigate(getPath('/')));
   const handleConsultation = onBookConsultation || (() => {
@@ -24,33 +25,7 @@ export default function WhyChooseUsPage({ onBack, onBookConsultation }: WhyChoos
 
   const benefitIcons = [Zap, Award, ShieldCheck, Target, CheckCircle2];
 
-  const differentiators = language === 'de' ? [
-    {
-      title: 'Direkter Gründerzugang',
-      desc: 'Keine Account Manager oder Junior-Teams. Sie arbeiten direkt mit Principal Engineers und dem Gründer zusammen.'
-    },
-    {
-      title: 'Wissenschaftsbasiertes UX',
-      desc: 'Wir gestalten Benutzeroberflächen nach kognitiven UX-Prinzipien für maximale Konversion und intuitive Bedienung.'
-    },
-    {
-      title: 'Keine technischen Schulden',
-      desc: 'Moderne Cloud-Architekturen, saubere Codebases und automatisiertes Deployment für langfristige Skalierbarkeit.'
-    }
-  ] : [
-    {
-      title: 'Direct Founder Access',
-      desc: 'No middle managers or junior handoffs. You collaborate directly with principal architects and leadership.'
-    },
-    {
-      title: 'Science-Backed UX',
-      desc: 'Cognitive interfaces engineered for user conversion, low cognitive load, and thumb-friendly ergonomics.'
-    },
-    {
-      title: 'Zero Technical Debt',
-      desc: 'Cloud-native topologies, rigorous typing, automated CI/CD, and architectures built to scale 10x.'
-    }
-  ];
+  const differentiators = wc.differentiators;
 
   return (
     <article className="min-h-screen bg-nordible-bg dark:bg-gray-900 text-gray-900 dark:text-gray-100 pt-28 pb-20">
@@ -68,7 +43,7 @@ export default function WhyChooseUsPage({ onBack, onBookConsultation }: WhyChoos
           </button>
 
           <span className="text-xs font-mono text-gray-400 dark:text-gray-500">
-            Nordible Technologies · {language === 'de' ? 'Warum Nordible' : 'Why Choose Us'}
+            Nordible Technologies · {wc.breadcrumbTag}
           </span>
         </div>
 
@@ -79,9 +54,7 @@ export default function WhyChooseUsPage({ onBack, onBookConsultation }: WhyChoos
           </h1>
 
           <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 font-medium leading-relaxed max-w-3xl">
-            {language === 'de'
-              ? 'Jedes System entwickeln wir mit höchster Umsetzungsgeschwindigkeit, voller Eigenverantwortung und kompromisslosem Vertrauen.'
-              : 'Every architecture we build is engineered around delivery velocity, complete ownership, and uncompromised trust.'}
+            {wc.subtitle}
           </p>
         </div>
 
@@ -117,7 +90,7 @@ export default function WhyChooseUsPage({ onBack, onBookConsultation }: WhyChoos
         {/* Why Nordible Differentiators */}
         <div className="space-y-6 text-left">
           <h2 className="text-xl sm:text-2xl font-extrabold text-nordible-dark dark:text-white font-heading tracking-tight">
-            {language === 'de' ? 'Der Nordible Vorteil' : 'The Nordible Advantage'}
+            {wc.advantageHeading}
           </h2>
 
           <div className="grid sm:grid-cols-3 gap-6">
@@ -145,12 +118,10 @@ export default function WhyChooseUsPage({ onBack, onBookConsultation }: WhyChoos
             </div>
             <div>
               <h3 className="text-lg sm:text-xl font-extrabold text-nordible-dark dark:text-white font-heading">
-                {language === 'de' ? 'Bereit für den nächsten Schritt?' : 'Ready for the Next Level?'}
+                {wc.calloutTitle}
               </h3>
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mt-1 max-w-xl">
-                {language === 'de'
-                  ? 'Lassen Sie uns Ihre Vision in performante, skalierbare Software mit wissenschaftsbasiertem UX verwandeln.'
-                  : 'Let us engineer your vision into high-performance, scalable software backed by science-driven UX.'}
+                {wc.calloutDesc}
               </p>
             </div>
           </div>

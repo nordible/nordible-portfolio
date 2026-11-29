@@ -30,6 +30,8 @@ import {
   Briefcase,
   Code,
   Globe,
+  HelpCircle,
+  ChevronDown,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -143,7 +145,7 @@ export default function BlogPost({ onBookConsultation, slug: propSlug }: BlogPos
     if (onBookConsultation) {
       onBookConsultation();
     } else {
-      openAuditModal(language === 'de' ? 'Architektur-Erstgespräch & Beratung' : 'Architecture Consultation');
+      openAuditModal(t.blogPostExtra.defaultConsultationTopic);
     }
   };
 
@@ -190,38 +192,8 @@ export default function BlogPost({ onBookConsultation, slug: propSlug }: BlogPos
   };
 
   
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": content.title,
-    "description": (content.introParagraphs[0] || '').slice(0, 160),
-    "author": {
-      "@type": "Organization",
-      "name": "Nordible Technologies",
-      "url": "https://nordible.co"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Nordible Technologies",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://nordible.co/images/logos/nordible-icon.png"
-      }
-    },
-    "image": `https://nordible.co${content.heroImage.src}`,
-    "datePublished": "2026-09-16",
-    "dateModified": "2026-09-16",
-    "about": [content.badge, "Nordible Case Study", "B2B Technology"]
-  };
-
   return (
     <article className="min-h-screen bg-nordible-bg dark:bg-gray-900 text-gray-900 dark:text-gray-100 pt-10 sm:pt-14 pb-24 selection:bg-nordible-blue selection:text-white">
-      {/* Dynamic Structured Data for Search & AI Engines */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
-
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Spacious Top Breadcrumb & Share Action */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-4 border-b border-nordible-border dark:border-gray-800 pb-5">
@@ -274,6 +246,20 @@ export default function BlogPost({ onBookConsultation, slug: propSlug }: BlogPos
             {content.title}
           </h1>
 
+          {/* TL;DR / Kernantwort Answer-First Summary */}
+          <div
+            aria-label={t.blogPostExtra.tldrAria}
+            className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-blue-50/90 via-white to-indigo-50/60 dark:from-blue-950/40 dark:via-gray-800/90 dark:to-indigo-950/30 border border-nordible-blue/25 dark:border-blue-800/60 shadow-sm space-y-2"
+          >
+            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-nordible-blue dark:text-blue-400">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{t.blogPostExtra.tldrBadge}</span>
+            </div>
+            <p className="text-sm sm:text-base font-medium text-nordible-dark dark:text-gray-100 leading-relaxed">
+              {content.tldr}
+            </p>
+          </div>
+
           {/* Clean Case Study Hero Visual */}
           <div className="relative rounded-3xl overflow-hidden shadow-xl shadow-blue-500/10 border border-nordible-border dark:border-gray-800 bg-gray-950 group transition-all duration-300 hover:border-nordible-blue dark:hover:border-blue-500">
             {content.client?.link ? (
@@ -282,7 +268,7 @@ export default function BlogPost({ onBookConsultation, slug: propSlug }: BlogPos
                 target="_blank"
                 rel="noopener noreferrer"
                 className="relative overflow-hidden bg-black/40 flex items-center justify-center cursor-pointer group/link block"
-                aria-label={language === 'de' ? `Live-Projekt ${content.client.name || ''} öffnen` : `Visit live ${content.client.name || 'project'}`}
+                aria-label={`${t.blogPostExtra.visitLivePrefix} ${content.client.name || t.blogPostExtra.visitLiveFallback}`}
               >
                 <img
                   src={content.heroImage.src}
@@ -292,7 +278,7 @@ export default function BlogPost({ onBookConsultation, slug: propSlug }: BlogPos
                 />
                 <div className="absolute top-4 right-4 px-3.5 py-2 rounded-xl bg-nordible-blue text-white text-xs font-bold font-mono flex items-center gap-2 shadow-lg shadow-blue-500/40 group-hover/link:bg-blue-500 transition-all active:scale-95">
                   <ExternalLink className="h-3.5 w-3.5" />
-                  <span>{language === 'de' ? 'Live-Projekt öffnen ↗' : 'Visit Live Platform ↗'}</span>
+                  <span>{t.blogPostExtra.visitLiveAction}</span>
                 </div>
               </a>
             ) : (
@@ -447,7 +433,7 @@ export default function BlogPost({ onBookConsultation, slug: propSlug }: BlogPos
                     target="_blank"
                     rel="noopener noreferrer"
                     className="relative overflow-hidden bg-black/40 flex items-center justify-center cursor-pointer group/link block"
-                    aria-label={language === 'de' ? `Live-Projekt ${content.client.name || ''} öffnen` : `Visit live ${content.client.name || 'project'}`}
+                    aria-label={`${t.blogPostExtra.visitLivePrefix} ${content.client.name || t.blogPostExtra.visitLiveFallback}`}
                   >
                     <img
                       src={section.image.src}
@@ -457,7 +443,7 @@ export default function BlogPost({ onBookConsultation, slug: propSlug }: BlogPos
                     />
                     <div className="absolute top-3.5 right-3.5 px-3 py-1.5 rounded-lg bg-nordible-blue text-white text-xs font-bold font-mono flex items-center gap-1.5 shadow-md group-hover/link:bg-blue-500 transition-all">
                       <ExternalLink className="h-3.5 w-3.5" />
-                      <span>{language === 'de' ? 'Live-Projekt ↗' : 'Visit Live ↗'}</span>
+                      <span>{t.blogPostExtra.visitLiveCompact}</span>
                     </div>
                   </a>
                 ) : (
@@ -639,9 +625,9 @@ export default function BlogPost({ onBookConsultation, slug: propSlug }: BlogPos
               <div className="text-left">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-nordible-blue dark:text-blue-400 block">
                   {content.client.repoUrl && !content.client.link
-                    ? (language === 'de' ? 'Open-Source-Quellcode' : 'Open Source Repository')
+                    ? t.blogPostExtra.openSourceOnlyLabel
                     : content.client.repoUrl && content.client.link
-                    ? (language === 'de' ? 'Offizielle Projekt- & Code-Links' : 'Official Project & Code Links')
+                    ? t.blogPostExtra.officialLinksLabel
                     : t.blogPost.exploreLiveWebsite}
                 </span>
                 <span className="text-base font-extrabold text-nordible-dark dark:text-white font-heading">
@@ -674,12 +660,47 @@ export default function BlogPost({ onBookConsultation, slug: propSlug }: BlogPos
                   aria-label={`Open Source Repository for ${content.client.name}`}
                 >
                   <Code className="h-3.5 w-3.5 text-nordible-blue dark:text-blue-400" />
-                  <span>{language === 'de' ? 'Quellcode (GitHub)' : 'GitHub Repo'}</span>
+                  <span>{t.blogPostExtra.githubRepoLabel}</span>
                   <ExternalLink className="h-3.5 w-3.5 text-nordible-blue dark:text-blue-400" />
                 </a>
               )}
             </div>
           </div>
+        )}
+
+        {/* 3-Question Conversational FAQ Block (SSR-visible via native details) */}
+        {content.faqs && content.faqs.length > 0 && (
+          <section className="space-y-5 text-left" aria-labelledby="article-faq-heading">
+            <div className="flex items-center gap-2.5 text-nordible-dark dark:text-white">
+              <HelpCircle className="h-5 w-5 text-nordible-blue dark:text-blue-400 shrink-0" />
+              <h2
+                id="article-faq-heading"
+                className="text-2xl sm:text-3xl font-extrabold font-heading tracking-tight"
+              >
+                {content.faqHeading ||
+                  (language === 'de'
+                    ? 'Welche Praxisfragen klärt diese Fallstudie?'
+                    : 'What Key Questions Does This Case Study Answer?')}
+              </h2>
+            </div>
+            <div className="space-y-3">
+              {content.faqs.map((faq, idx) => (
+                <details
+                  key={faq.q}
+                  open={idx === 0}
+                  className="group rounded-2xl bg-white dark:bg-gray-800 border border-nordible-border dark:border-gray-700 overflow-hidden shadow-sm"
+                >
+                  <summary className="w-full px-6 py-4 list-none flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-nordible-dark dark:text-white cursor-pointer [&::-webkit-details-marker]:hidden">
+                    <span>{faq.q}</span>
+                    <ChevronDown className="h-4 w-4 text-gray-500 dark:text-gray-400 shrink-0 transition-transform duration-200 group-open:rotate-180 group-open:text-nordible-blue dark:group-open:text-blue-400" />
+                  </summary>
+                  <div className="px-6 pb-5 pt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed border-t border-nordible-border/60 dark:border-gray-700/60">
+                    {faq.a}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
         )}
 
         {/* Context-Aware Core Offer Box */}
@@ -791,7 +812,7 @@ export default function BlogPost({ onBookConsultation, slug: propSlug }: BlogPos
                   rel="noopener noreferrer"
                   className="px-3.5 py-1.5 rounded-xl bg-nordible-blue hover:bg-blue-500 text-white text-xs font-bold font-mono flex items-center gap-1.5 transition-all shadow-md active:scale-95"
                 >
-                  <span>{language === 'de' ? 'Live-Projekt öffnen' : 'Open Live Project'}</span>
+                  <span>{t.blogPostExtra.openLiveProject}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}

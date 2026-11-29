@@ -22,7 +22,7 @@ interface FounderPageProps {
 
 export default function FounderPage({ onBack, onBookConsultation }: FounderPageProps) {
   const navigate = useNavigate();
-  const { t, language, getPath } = useLanguage();
+  const { t, getPath } = useLanguage();
   const f = t.founderPage;
 
   const handleBack = onBack || (() => navigate(getPath('/')));
@@ -49,7 +49,7 @@ export default function FounderPage({ onBack, onBookConsultation }: FounderPageP
           </button>
 
           <span className="text-xs font-mono text-gray-400 dark:text-gray-500">
-            Nordible Technologies · {language === 'de' ? 'Gründer-Story' : "Founder's Story"}
+            Nordible Technologies · {t.founderPageExtra.storyTag}
           </span>
         </div>
 

@@ -7,8 +7,9 @@ import { Mascot } from './Mascot';
 import { XIcon, TikTokIcon } from './SocialIcons';
 
 export default function Footer() {
-  const { t, language, getPath } = useLanguage();
+  const { t, getPath } = useLanguage();
   const f = t.footer;
+  const fe = t.footerExtra;
   const navigate = useNavigate();
   const homePath = getPath('/');
 
@@ -34,17 +35,13 @@ export default function Footer() {
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold text-[#FF9F1A]">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>{language === 'de' ? 'Individuelle Softwareentwicklung & KI' : 'Custom Software & AI Engineering'}</span>
+                <span>{fe.bannerBadge}</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight font-heading">
-                {language === 'de'
-                  ? 'Benötigen Sie automatisierte Systeme oder maßgeschneiderte Software?'
-                  : 'Need automated systems, AI agents, or custom web apps?'}
+                {fe.bannerTitle}
               </h2>
               <p className="text-sm text-blue-100/80 max-w-2xl">
-                {language === 'de'
-                  ? 'Nordible Technologies entwickelt hochperformante Webanwendungen, Cloud-Infrastrukturen und KI-Lösungen für zukunftsorientierte Unternehmen.'
-                  : 'Nordible Technologies engineers enterprise-grade web applications, autonomous AI agents, and cloud platforms for ambitious teams.'}
+                {fe.bannerDesc}
               </p>
             </div>
           </div>
@@ -61,7 +58,7 @@ export default function Footer() {
               }}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#145BFF] hover:bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-all hover:scale-105 active:scale-95 cursor-pointer"
             >
-              <span>{language === 'de' ? 'Kostenloses Erstgespräch' : 'Book Free Strategy Call'}</span>
+              <span>{fe.bannerCta}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
@@ -90,7 +87,7 @@ export default function Footer() {
                 href={contactConfig.address.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={language === 'de' ? 'In Google Maps öffnen' : 'Open in Google Maps'}
+                title={fe.mapsGermanyTitle}
                 className="flex items-center space-x-3 group cursor-pointer"
               >
                 <div className="p-1.5 bg-white/5 rounded-lg group-hover:bg-nordible-blue transition-colors">
@@ -105,7 +102,7 @@ export default function Footer() {
                   href={contactConfig.locations[1].mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={language === 'de' ? 'Standort Indien in Google Maps öffnen' : 'Open India office in Google Maps'}
+                  title={fe.mapsIndiaTitle}
                   className="flex items-center space-x-3 group cursor-pointer"
                 >
                   <div className="p-1.5 bg-white/5 rounded-lg group-hover:bg-nordible-blue transition-colors">
@@ -116,11 +113,7 @@ export default function Footer() {
                   </span>
                 </a>
               )}
-              <p className="text-blue-100/50 text-[11px] pt-1">
-                {language === 'de' 
-                  ? 'Persönliche Termine vor Ort in Frankfurt, Rhein-Main und deutschlandweit nach Vereinbarung.' 
-                  : 'On-site appointments in Frankfurt, Rhine-Main, and across Germany by arrangement.'}
-              </p>
+              <p className="text-blue-100/50 text-[11px] pt-1">{fe.appointmentsNote}</p>
 
               <div className="pt-1">
                 <Link
@@ -128,7 +121,7 @@ export default function Footer() {
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-nordible-blue text-blue-200 hover:text-white text-xs font-medium transition-colors group"
                 >
                   <UserCheck className="h-3.5 w-3.5 text-blue-400 group-hover:text-white transition-colors shrink-0" />
-                  <span>{language === 'de' ? 'Digitale Visitenkarte (vCard)' : 'Digital Business Card (vCard)'}</span>
+                  <span>{fe.vcardLink}</span>
                 </Link>
               </div>
             </div>
@@ -154,13 +147,13 @@ export default function Footer() {
           <div>
             <h3 className="text-[11px] font-bold text-blue-300 mb-4 uppercase tracking-widest">{f.expertiseTitle}</h3>
             <ul className="space-y-2.5 text-xs font-medium">
-              <li><Link to={getPath('/services/web-app-entwicklung')} className="text-blue-100/60 hover:text-white transition-colors">{language === 'de' ? 'Technologielösungen & Apps' : 'Technology Solutions & Apps'}</Link></li>
-              <li><Link to={getPath('/services/videobearbeitung-content')} className="text-blue-100/60 hover:text-white transition-colors">{language === 'de' ? 'Videobearbeitung & Produktion' : 'Video Editing & Production'}</Link></li>
-              <li><Link to={getPath('/services/ki-agenten-automation')} className="text-blue-100/60 hover:text-white transition-colors">{language === 'de' ? 'KI-Agenten-Implementierung' : 'AI Agent Implementation'}</Link></li>
-              <li><Link to={getPath('/services/digital-marketing-seo')} className="text-blue-100/60 hover:text-white transition-colors">{language === 'de' ? 'Digitales Marketing & Social Media' : 'Digital Marketing & Social Media'}</Link></li>
-              <li><Link to={getPath('/services/business-systems-automation')} className="text-blue-100/60 hover:text-white transition-colors">{language === 'de' ? 'Geschäftsprozess-Automatisierung' : 'Business Systems & Automation'}</Link></li>
+              <li><Link to={getPath('/services/web-app-entwicklung')} className="text-blue-100/60 hover:text-white transition-colors">{fe.expertiseLinks.webApp}</Link></li>
+              <li><Link to={getPath('/services/videobearbeitung-content')} className="text-blue-100/60 hover:text-white transition-colors">{fe.expertiseLinks.video}</Link></li>
+              <li><Link to={getPath('/services/ki-agenten-automation')} className="text-blue-100/60 hover:text-white transition-colors">{fe.expertiseLinks.aiAgents}</Link></li>
+              <li><Link to={getPath('/services/digital-marketing-seo')} className="text-blue-100/60 hover:text-white transition-colors">{fe.expertiseLinks.marketing}</Link></li>
+              <li><Link to={getPath('/services/business-systems-automation')} className="text-blue-100/60 hover:text-white transition-colors">{fe.expertiseLinks.automation}</Link></li>
               <li><Link to={getPath('/services/business-it-email')} className="text-blue-100/60 hover:text-white transition-colors">Business Email & Setup</Link></li>
-              <li><Link to={`${homePath}#portfolio`} className="text-blue-100/60 hover:text-white transition-colors">{language === 'de' ? 'Projekt-Portfolio' : 'Product Portfolio'}</Link></li>
+              <li><Link to={`${homePath}#portfolio`} className="text-blue-100/60 hover:text-white transition-colors">{fe.expertiseLinks.portfolio}</Link></li>
               <li>
                 <Link 
                   to={getPath('/blog')} 
@@ -174,17 +167,17 @@ export default function Footer() {
             {/* Tools */}
             <div className="mt-6 pt-6 border-t border-white/10">
               <h3 className="text-[11px] font-bold text-blue-300 mb-3 uppercase tracking-widest">
-                {language === 'de' ? 'Tools' : 'Tools'}
+                {fe.toolsHeading}
               </h3>
               <ul className="space-y-2.5 text-xs font-medium">
                 <li>
                   <Link 
                     to={getPath('/qr-code-generator')} 
-                    title={language === 'de' ? 'Kostenloser QR-Code-Generator' : 'Free QR Code Generator'}
+                    title={fe.tools.qrTitle}
                     className="text-blue-100/90 hover:text-white transition-colors text-left inline-flex items-center gap-2 group"
                   >
                     <QrCode className="h-3.5 w-3.5 text-blue-400 group-hover:text-white transition-colors shrink-0" />
-                    <span>{language === 'de' ? 'Kostenloser QR-Code-Generator' : 'Free QR Code Generator'}</span>
+                    <span>{fe.tools.qrTitle}</span>
                   </Link>
                 </li>
                 <li>
@@ -192,14 +185,12 @@ export default function Footer() {
                     href="https://free-invoice-generator.nordible.co/" 
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={language === 'de' ? 'Kostenloser Rechnungsersteller für Menschen und Agenten' : 'Free invoice generator for humans and agents'}
+                    title={fe.tools.invoiceTitle}
                     className="text-blue-100/90 hover:text-white transition-colors text-left inline-flex items-center gap-2 group"
                   >
                     <FileText className="h-3.5 w-3.5 text-blue-400 group-hover:text-white transition-colors shrink-0" />
                     <span>
-                      {language === 'de' 
-                        ? 'Kostenloser Rechnungsersteller für Menschen und Agenten' 
-                        : 'Free Invoice Generator for Humans and Agents'}
+                      {fe.tools.invoiceTitle}
                     </span>
                   </a>
                 </li>
@@ -208,14 +199,12 @@ export default function Footer() {
                     href="https://biz.nordible.co/" 
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={language === 'de' ? 'Kostenloses B2B-Firmenverzeichnis für Menschen und Agenten' : 'Free B2B directory for humans and agents'}
+                    title={fe.tools.directoryTitle}
                     className="text-blue-100/90 hover:text-white transition-colors text-left inline-flex items-center gap-2 group"
                   >
                     <Building2 className="h-3.5 w-3.5 text-blue-400 group-hover:text-white transition-colors shrink-0" />
                     <span>
-                      {language === 'de' 
-                        ? 'Kostenloses B2B-Firmenverzeichnis für Menschen und Agenten' 
-                        : 'Free B2B Directory for Humans and Agents'}
+                      {fe.tools.directoryTitle}
                     </span>
                   </a>
                 </li>
@@ -224,14 +213,12 @@ export default function Footer() {
                     href="https://nfc-cards.nordible.co/" 
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={language === 'de' ? 'Smarte Google-Bewertungskarten & NFC-Tischaufsteller' : 'Smart Google Review Cards & NFC Table Displays'}
+                    title={fe.tools.nfcTitle}
                     className="text-blue-100/90 hover:text-white transition-colors text-left inline-flex items-center gap-2 group"
                   >
                     <CreditCard className="h-3.5 w-3.5 text-blue-400 group-hover:text-white transition-colors shrink-0" />
                     <span>
-                      {language === 'de' 
-                        ? 'NFC Google-Bewertungskarten & Aufsteller' 
-                        : 'NFC Google Review Cards & Displays'}
+                      {fe.tools.nfcLabel}
                     </span>
                   </a>
                 </li>
@@ -247,7 +234,7 @@ export default function Footer() {
                   to={getPath('/company-profile')} 
                   className="text-blue-100/60 hover:text-white transition-colors text-left inline-block"
                 >
-                  {language === 'de' ? 'Unternehmensprofil' : 'Company Profile'}
+                  {fe.companyLinks.companyProfile}
                 </Link>
               </li>
               <li>
@@ -255,7 +242,7 @@ export default function Footer() {
                   to={getPath('/why-choose-us')} 
                   className="text-blue-100/60 hover:text-white transition-colors text-left inline-block"
                 >
-                  {language === 'de' ? 'Warum Nordible' : 'Why Choose Us'}
+                  {fe.companyLinks.whyChooseUs}
                 </Link>
               </li>
               <li>
@@ -263,7 +250,7 @@ export default function Footer() {
                   to={getPath('/standorte')} 
                   className="text-blue-100/60 hover:text-white transition-colors text-left inline-block"
                 >
-                  {language === 'de' ? 'Einzugsgebiet (Frankfurt & Rhein-Main)' : 'Areas Served (Frankfurt & Rhine-Main)'}
+                  {fe.companyLinks.areasServed}
                 </Link>
               </li>
               <li>
@@ -271,7 +258,7 @@ export default function Footer() {
                   to={getPath('/investment-models')} 
                   className="text-blue-100/60 hover:text-white transition-colors text-left inline-block"
                 >
-                  {language === 'de' ? 'Wie wir zusammenarbeiten' : 'How We Work Together'}
+                  {fe.companyLinks.howWeWork}
                 </Link>
               </li>
               <li>
@@ -279,7 +266,7 @@ export default function Footer() {
                   to={getPath('/brochure')} 
                   className="text-blue-100/60 hover:text-white transition-colors text-left inline-block"
                 >
-                  {language === 'de' ? 'Unternehmensbroschüre (PDF)' : 'Corporate Brochure (PDF)'}
+                  {fe.companyLinks.brochurePdf}
                 </Link>
               </li>
               <li><Link to={`${homePath}#contact`} className="text-blue-100/60 hover:text-white transition-colors">{f.contactUs}</Link></li>
@@ -401,9 +388,9 @@ export default function Footer() {
             </span>
             <span className="text-white/20 hidden sm:inline">·</span>
             <div className="flex items-center space-x-1.5">
-              <span>{language === 'de' ? 'Mit' : 'Made with'}</span>
+              <span>{fe.madeWithPrefix}</span>
               <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500 animate-pulse" />
-              <span>{language === 'de' ? 'in Deutschland gemacht' : 'in Germany'}</span>
+              <span>{fe.madeWithSuffix}</span>
             </div>
             <span className="font-mono text-[11px] sm:text-xs text-blue-100/40 tracking-wider">
               v{process.env.NEXT_PUBLIC_APP_VERSION || '1.0.0'}

@@ -8,7 +8,6 @@ import { portfolioProjects } from '../data/portfolioProjects';
 
 export default function Portfolio() {
   const { t, language, getPath } = useLanguage();
-  const isDe = language === 'de';
   const [imageErrors, setImageErrors] = useState<Set<string>>(new Set());
 
   const marqueeProjects = [...portfolioProjects, ...portfolioProjects];
@@ -38,7 +37,7 @@ export default function Portfolio() {
           >
             {marqueeProjects.map((project, index) => {
               const isDuplicate = index >= portfolioProjects.length;
-              const caseStudyTitle = isDe ? project.heroHeadline.de : project.heroHeadline.en;
+              const caseStudyTitle = project.heroHeadline[language];
               const hasLogo = Boolean(project.logo) && !imageErrors.has(project.id);
 
               return (
@@ -84,7 +83,7 @@ export default function Portfolio() {
 
                   {/* Case Study Link */}
                   <div className="pt-3 border-t border-nordible-border dark:border-gray-800 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-nordible-blue dark:text-blue-400">
-                    <span>{isDe ? 'Fallstudie ansehen' : 'Read Case Study'}</span>
+                    <span>{t.portfolioExtra.readCaseStudy}</span>
                     <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </Link>
@@ -99,7 +98,7 @@ export default function Portfolio() {
             to={getPath('/blog')}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-nordible-blue hover:bg-blue-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all group"
           >
-            <span>{isDe ? 'Alle Fallstudien im Überblick' : 'Explore All Case Studies'}</span>
+            <span>{t.portfolioExtra.exploreAllCaseStudies}</span>
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>

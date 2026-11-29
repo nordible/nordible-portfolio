@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_APP_VERSION: appVersion,
   },
+  htmlLimitedBots: /.*/,
   trailingSlash: false,
   images: {
     unoptimized: true,

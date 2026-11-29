@@ -6,12 +6,12 @@ import { getAllCities } from '../data/locations';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export default function AreasServedPage() {
-  const { language, getPath } = useLanguage();
+  const { t, getPath } = useLanguage();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const cities = getAllCities();
 
-  const isDe = language === 'de';
+  const as = t.areasServedPage;
 
   // Filter cities and suburbs based on search input
   const filteredCities = cities.map((city) => {
@@ -51,31 +51,18 @@ export default function AreasServedPage() {
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 border border-blue-200/60 dark:border-blue-800 text-nordible-blue dark:text-blue-300 text-xs font-bold font-heading">
               <Compass className="h-3.5 w-3.5" />
-              <span>{isDe ? 'Einzugsgebiet & Standorte' : 'Areas Served & Locations'}</span>
+              <span>{as.badge}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-gray-900 dark:text-white">
-              {isDe ? (
-                <>
-                  Frankfurt am Main &{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-nordible-blue to-blue-600 dark:from-blue-400 dark:to-cyan-300">
-                    Rhein-Main-Gebiet
-                  </span>
-                </>
-              ) : (
-                <>
-                  Frankfurt am Main &{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-nordible-blue to-blue-600 dark:from-blue-400 dark:to-cyan-300">
-                    Rhine-Main Region
-                  </span>
-                </>
-              )}
+              {as.titleMain}{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-nordible-blue to-blue-600 dark:from-blue-400 dark:to-cyan-300">
+                {as.titleHighlight}
+              </span>
             </h1>
 
             <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-              {isDe
-                ? 'Hauptsitz in Frankfurt am Main. Maßgeschneiderte Web- & App-Entwicklung, KI-Agenten und Digitales Marketing für alle Stadtteile und Städte im Rhein-Main-Gebiet.'
-                : 'Headquartered in Frankfurt am Main. Tailored web & app development, AI agents, and digital growth for all districts and cities across the Rhine-Main region.'}
+              {as.subtitle}
             </p>
 
             {/* Instant Filter Search Bar */}
@@ -86,7 +73,7 @@ export default function AreasServedPage() {
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder={isDe ? 'Stadtteil, Stadt oder PLZ suchen (z.B. Bornheim, 60385)...' : 'Search suburb, city, or postal code...'}
+                  placeholder={as.searchPlaceholder}
                   className="w-full pl-10 pr-4 py-3 rounded-2xl border border-nordible-border dark:border-gray-700 bg-white dark:bg-gray-800 text-xs sm:text-sm text-gray-900 dark:text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-nordible-blue"
                 />
               </div>
@@ -108,7 +95,7 @@ export default function AreasServedPage() {
                       {frankfurt.name}
                     </h2>
                     <span className="text-xs text-gray-500 dark:text-gray-400">
-                      {frankfurt.suburbs.length} {isDe ? 'Stadtteile erfasst' : 'Districts covered'} · {isDe ? 'Hauptstandort' : 'Primary Hub'}
+                      {frankfurt.suburbs.length} {as.districtsCovered} · {as.primaryHub}
                     </span>
                   </div>
                 </div>
@@ -117,7 +104,7 @@ export default function AreasServedPage() {
                   to={getPath(`/${frankfurt.slug}`)}
                   className="inline-flex items-center gap-1 text-xs font-bold text-nordible-blue dark:text-blue-400 hover:underline"
                 >
-                  <span>{isDe ? 'Zur Frankfurt-Übersicht' : 'View Frankfurt Overview'}</span>
+                  <span>{as.viewFrankfurt}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -151,12 +138,10 @@ export default function AreasServedPage() {
           <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
             <div className="mb-6">
               <h2 className="text-xl sm:text-2xl font-black font-heading text-gray-900 dark:text-white">
-                {isDe ? 'Städte im Rhein-Main-Gebiet' : 'Cities Across the Rhine-Main Region'}
+                {as.citiesHeading}
               </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                {isDe
-                  ? 'Verlässliche Vor-Ort-Betreuung und Remote-Entwicklung im gesamten Rhein-Main-Gebiet:'
-                  : 'On-site presence and remote execution across the entire Rhine-Main area:'}
+                {as.citiesSubtitle}
               </p>
             </div>
 
@@ -174,7 +159,7 @@ export default function AreasServedPage() {
                           {city.name}
                         </h3>
                         <span className="text-[10px] font-mono text-gray-400">
-                          {city.suburbs.length} {isDe ? 'Stadtteile' : 'Districts'} · {city.state}
+                          {city.suburbs.length} {as.districtsUnit} · {city.state}
                         </span>
                       </div>
                     </div>
@@ -211,15 +196,13 @@ export default function AreasServedPage() {
           <div className="bg-gradient-to-r from-blue-50/80 via-white to-blue-50/80 dark:from-gray-800 dark:via-gray-800 dark:to-gray-800 border border-nordible-border dark:border-gray-700 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
             <div>
               <div className="text-xs font-mono uppercase tracking-wider text-nordible-blue dark:text-blue-400 font-bold mb-1">
-                📍 {isDe ? 'Ihr Standort nicht dabei?' : 'Your location not listed?'}
+                📍 {as.notListedBadge}
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
-                {isDe ? 'Wir betreuen Kunden im gesamten DACH-Raum' : 'We serve clients across Germany and Europe'}
+                {as.dachHeading}
               </h3>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                {isDe
-                  ? 'Sprechen Sie direkt mit Gründer Kabeer Shah über Ihr digitales Vorhaben.'
-                  : 'Consult directly with founder Kabeer Shah regarding your tech roadmap.'}
+                {as.dachDesc}
               </p>
             </div>
 
@@ -230,7 +213,7 @@ export default function AreasServedPage() {
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-nordible-blue hover:bg-blue-600 text-white text-xs font-bold shadow-md shadow-blue-500/20 active:scale-95 transition-all cursor-pointer"
               >
                 <Calendar className="h-4 w-4" />
-                <span>{isDe ? 'Zum Erstgespräch →' : 'Go to Consultation →'}</span>
+                <span>{as.goToConsultation}</span>
               </button>
             </div>
           </div>

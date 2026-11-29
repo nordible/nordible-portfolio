@@ -34,8 +34,8 @@ import { contactConfig } from '../config/contact';
 type QrType = 'url' | 'vcard' | 'wifi' | 'text' | 'email';
 
 export default function QrCodeGeneratorPage() {
-  const { language } = useLanguage();
-  const isDe = language === 'de';
+  const { t } = useLanguage();
+  const qr = t.qrCodeGeneratorPage;
 
   // QR Code State
   const [qrType, setQrType] = useState<QrType>('url');
@@ -155,7 +155,7 @@ export default function QrCodeGeneratorPage() {
   const handleLeadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!leadEmail.trim() || !leadName.trim()) {
-      setSubmissionError(isDe ? 'Bitte füllen Sie Name und E-Mail aus.' : 'Please provide your name and email.');
+      setSubmissionError(qr.nameEmailRequiredError);
       return;
     }
 
@@ -200,7 +200,7 @@ export default function QrCodeGeneratorPage() {
       triggerSvgDownload();
     } catch (error) {
       console.error('Lead submission failed:', error);
-      setSubmissionError(isDe ? 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.' : 'An error occurred. Please try again.');
+      setSubmissionError(qr.genericError);
     } finally {
       setIsSubmittingLead(false);
     }
@@ -229,40 +229,32 @@ export default function QrCodeGeneratorPage() {
           <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/80 dark:bg-blue-900/40 text-nordible-blue dark:text-blue-400 text-xs font-bold font-heading mb-5 border border-blue-200 dark:border-blue-800/60 shadow-sm">
               <QrCode className="h-4 w-4" />
-              <span>{isDe ? '100% Kostenlos • Dauerhaft Gültig • Keine Werbung' : '100% Free • Permanent • Zero Ads'}</span>
+              <span>{qr.heroBadge}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-950 dark:text-white font-heading max-w-3xl mx-auto leading-tight">
-              {isDe ? (
-                <>
-                  Professioneller <span className="text-nordible-blue dark:text-blue-400">QR-Code Generator</span> für Unternehmen
-                </>
-              ) : (
-                <>
-                  Professional <span className="text-nordible-blue dark:text-blue-400">QR Code Generator</span> for Businesses
-                </>
-              )}
+              {qr.heroTitleBefore}{' '}
+              <span className="text-nordible-blue dark:text-blue-400">{qr.heroTitleHighlight}</span>{' '}
+              {qr.heroTitleAfter}
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
-              {isDe 
-                ? 'Erstellen Sie druckfertige, unbegrenzt haltbare QR-Codes in Sekundenschnelle. Keine versteckten Abonnements, keine Weiterleitungs-Sperren nach 14 Tagen.' 
-                : 'Generate print-ready, permanent QR codes in seconds. Zero hidden subscriptions, no expiration traps after 14 days.'}
+              {qr.heroSubtitle}
             </p>
 
             {/* Psychological Trust Reversal Pills */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-gray-700 dark:text-gray-300">
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-xs">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span>{isDe ? 'Dauerhaft gültig (Statisch)' : 'Permanently valid (Static)'}</span>
+                <span>{qr.pillStatic}</span>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-xs">
                 <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0" />
-                <span>{isDe ? '100% DSGVO-konform' : '100% GDPR compliant'}</span>
+                <span>{qr.pillGdpr}</span>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-xs">
                 <Printer className="h-4 w-4 text-indigo-600 shrink-0" />
-                <span>{isDe ? 'Druckfertiges SVG & PNG' : 'Print-ready SVG & PNG'}</span>
+                <span>{qr.pillPrintReady}</span>
               </div>
             </div>
           </div>
@@ -285,7 +277,7 @@ export default function QrCodeGeneratorPage() {
                   }`}
                 >
                   <Globe className="h-4 w-4" />
-                  <span>{isDe ? 'Website / URL' : 'Website / URL'}</span>
+                  <span>{qr.tabUrl}</span>
                 </button>
 
                 <button
@@ -298,7 +290,7 @@ export default function QrCodeGeneratorPage() {
                   }`}
                 >
                   <User className="h-4 w-4" />
-                  <span>{isDe ? 'Visitenkarte (vCard)' : 'Contact (vCard)'}</span>
+                  <span>{qr.tabVcard}</span>
                 </button>
 
                 <button
@@ -311,7 +303,7 @@ export default function QrCodeGeneratorPage() {
                   }`}
                 >
                   <Wifi className="h-4 w-4" />
-                  <span>{isDe ? 'WLAN / Wi-Fi' : 'Wi-Fi'}</span>
+                  <span>{qr.tabWifi}</span>
                 </button>
 
                 <button
@@ -324,7 +316,7 @@ export default function QrCodeGeneratorPage() {
                   }`}
                 >
                   <Mail className="h-4 w-4" />
-                  <span>{isDe ? 'E-Mail' : 'Email'}</span>
+                  <span>{qr.tabEmail}</span>
                 </button>
 
                 <button
@@ -337,7 +329,7 @@ export default function QrCodeGeneratorPage() {
                   }`}
                 >
                   <FileText className="h-4 w-4" />
-                  <span>{isDe ? 'Freitext' : 'Plain Text'}</span>
+                  <span>{qr.tabText}</span>
                 </button>
               </div>
             </div>
@@ -350,12 +342,10 @@ export default function QrCodeGeneratorPage() {
                 <div>
                   <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
                     <Sliders className="h-5 w-5 text-nordible-blue" />
-                    <span>{isDe ? 'Inhalt & Daten eingeben' : 'Enter QR Code Content'}</span>
+                    <span>{qr.contentHeading}</span>
                   </h3>
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    {isDe 
-                      ? 'Der QR-Code wird sofort in Echtzeit aktualisiert.' 
-                      : 'The QR code generates and updates in real-time.'}
+                    {qr.contentSubtitle}
                   </p>
                 </div>
 
@@ -363,7 +353,7 @@ export default function QrCodeGeneratorPage() {
                 {qrType === 'url' && (
                   <div className="space-y-3">
                     <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                      {isDe ? 'Ziel-Webadresse (URL)' : 'Target Website URL'}
+                      {qr.targetUrlLabel}
                     </label>
                     <div className="relative rounded-xl shadow-xs">
                       <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
@@ -378,7 +368,7 @@ export default function QrCodeGeneratorPage() {
                       />
                     </div>
                     <p className="text-[11px] text-gray-500 dark:text-gray-400">
-                      {isDe ? 'Tipp: Verlinken Sie direkt auf Ihre wichtigste Landingpage oder Ihr Buchungstool.' : 'Tip: Link directly to your booking calendar or high-converting landing page.'}
+                      {qr.urlTip}
                     </p>
                   </div>
                 )}
@@ -389,7 +379,7 @@ export default function QrCodeGeneratorPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                          {isDe ? 'Vollständiger Name' : 'Full Name'}
+                          {qr.fullNameLabel}
                         </label>
                         <input
                           type="text"
@@ -401,7 +391,7 @@ export default function QrCodeGeneratorPage() {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                          {isDe ? 'Unternehmen / Firma' : 'Company / Organization'}
+                          {qr.companyLabel}
                         </label>
                         <input
                           type="text"
@@ -415,7 +405,7 @@ export default function QrCodeGeneratorPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                          {isDe ? 'Telefonnummer' : 'Phone Number'}
+                          {qr.phoneLabel}
                         </label>
                         <input
                           type="tel"
@@ -427,7 +417,7 @@ export default function QrCodeGeneratorPage() {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                          {isDe ? 'E-Mail Adresse' : 'Email Address'}
+                          {qr.emailAddressLabel}
                         </label>
                         <input
                           type="email"
@@ -446,7 +436,7 @@ export default function QrCodeGeneratorPage() {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                        {isDe ? 'Netzwerkname (SSID)' : 'Network Name (SSID)'}
+                        {qr.ssidLabel}
                       </label>
                       <input
                         type="text"
@@ -459,7 +449,7 @@ export default function QrCodeGeneratorPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                          {isDe ? 'WLAN Passwort' : 'Password'}
+                          {qr.wifiPasswordLabel}
                         </label>
                         <input
                           type="password"
@@ -471,7 +461,7 @@ export default function QrCodeGeneratorPage() {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                          {isDe ? 'Verschlüsselung' : 'Encryption'}
+                          {qr.encryptionLabel}
                         </label>
                         <select
                           value={wifiEncryption}
@@ -480,7 +470,7 @@ export default function QrCodeGeneratorPage() {
                         >
                           <option value="WPA">WPA / WPA2 / WPA3 (Standard)</option>
                           <option value="WEP">WEP</option>
-                          <option value="nopass">{isDe ? 'Keine (Offen)' : 'None (Open)'}</option>
+                          <option value="nopass">{qr.encryptionOpen}</option>
                         </select>
                       </div>
                     </div>
@@ -492,7 +482,7 @@ export default function QrCodeGeneratorPage() {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                        {isDe ? 'Empfänger E-Mail' : 'Recipient Email'}
+                        {qr.recipientEmailLabel}
                       </label>
                       <input
                         type="email"
@@ -504,7 +494,7 @@ export default function QrCodeGeneratorPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                        {isDe ? 'Betreffzeile' : 'Subject'}
+                        {qr.subjectLabel}
                       </label>
                       <input
                         type="text"
@@ -516,7 +506,7 @@ export default function QrCodeGeneratorPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                        {isDe ? 'Vorausgefüllte Nachricht' : 'Pre-filled Body'}
+                        {qr.bodyLabel}
                       </label>
                       <textarea
                         rows={2}
@@ -533,13 +523,13 @@ export default function QrCodeGeneratorPage() {
                 {qrType === 'text' && (
                   <div className="space-y-3">
                     <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                      {isDe ? 'Beliebiger Text' : 'Plain Text'}
+                      {qr.plainTextLabel}
                     </label>
                     <textarea
                       rows={4}
                       value={textInput}
                       onChange={(e) => setTextInput(e.target.value)}
-                      placeholder={isDe ? 'Geben Sie hier Ihren Text oder Notizen ein...' : 'Enter any text or notes here...'}
+                      placeholder={qr.plainTextPlaceholder}
                       className="block w-full p-3.5 text-sm bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 dark:text-white"
                     />
                   </div>
@@ -549,13 +539,13 @@ export default function QrCodeGeneratorPage() {
                 <div className="pt-4 border-t border-gray-200 dark:border-gray-700 space-y-4">
                   <h4 className="text-sm font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
                     <Layers className="h-4 w-4 text-nordible-blue" />
-                    <span>{isDe ? 'Farbe & Fehlerkorrektur anpassen' : 'Customize Colors & Precision'}</span>
+                    <span>{qr.customizeHeading}</span>
                   </h4>
 
                   {/* Color presets */}
                   <div>
                     <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">
-                      {isDe ? 'QR-Code Farbe' : 'QR Code Foreground Color'}
+                      {qr.fgColorLabel}
                     </label>
                     <div className="flex items-center gap-2.5 flex-wrap">
                       {colorPresets.map((preset) => (
@@ -576,7 +566,7 @@ export default function QrCodeGeneratorPage() {
                           value={fgColor}
                           onChange={(e) => setFgColor(e.target.value)}
                           className="w-8 h-8 rounded-lg cursor-pointer bg-transparent border-0 p-0"
-                          title={isDe ? 'Eigene Farbe wählen' : 'Pick custom color'}
+                          title={qr.pickCustomColorTitle}
                         />
                         <span className="text-xs font-mono text-gray-500 uppercase">{fgColor}</span>
                       </div>
@@ -586,14 +576,14 @@ export default function QrCodeGeneratorPage() {
                   {/* Error Correction Selection */}
                   <div>
                     <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">
-                      {isDe ? 'Fehlerkorrektur-Level' : 'Error Correction Level'}
+                      {qr.errorCorrectionLabel}
                     </label>
                     <div className="grid grid-cols-4 gap-2">
                       {[
-                        { id: 'L', label: '7% (L)', desc: isDe ? 'Gering' : 'Low' },
-                        { id: 'M', label: '15% (M)', desc: isDe ? 'Standard' : 'Medium' },
-                        { id: 'Q', label: '25% (Q)', desc: isDe ? 'Hoch' : 'Quartile' },
-                        { id: 'H', label: '30% (H)', desc: isDe ? 'Druck' : 'High' },
+                        { id: 'L', label: '7% (L)', desc: qr.eclLow },
+                        { id: 'M', label: '15% (M)', desc: qr.eclMedium },
+                        { id: 'Q', label: '25% (Q)', desc: qr.eclQuartile },
+                        { id: 'H', label: '30% (H)', desc: qr.eclHigh },
                       ].map((lvl) => (
                         <button
                           key={lvl.id}
@@ -621,7 +611,7 @@ export default function QrCodeGeneratorPage() {
                 <div className="w-full text-center space-y-3">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>{isDe ? 'Echtzeit-Vorschau aktiv' : 'Live Preview Active'}</span>
+                    <span>{qr.livePreviewActive}</span>
                   </div>
 
                   {/* QR Image Box */}
@@ -641,7 +631,7 @@ export default function QrCodeGeneratorPage() {
                   </div>
                   
                   <p className="text-[11px] text-gray-500 dark:text-gray-400">
-                    {isDe ? 'Scannen Sie mit Ihrer Smartphone-Kamera zur Sofortprüfung.' : 'Scan with your smartphone camera to test.'}
+                    {qr.scanTestHint}
                   </p>
                 </div>
 
@@ -658,7 +648,7 @@ export default function QrCodeGeneratorPage() {
                     className="w-full py-4 px-5 rounded-xl font-extrabold text-sm sm:text-base bg-nordible-blue hover:bg-blue-600 active:scale-[0.99] text-white shadow-xl shadow-blue-500/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer group"
                   >
                     <Download className="h-5 w-5 text-blue-200 group-hover:translate-y-0.5 transition-transform" />
-                    <span>{isDe ? 'Vektor (SVG) & Druckpaket laden' : 'Get Vector (SVG) & Print Pack'}</span>
+                    <span>{qr.downloadSvgBtn}</span>
                     <Sparkles className="h-4 w-4 text-amber-300" />
                   </button>
 
@@ -669,12 +659,12 @@ export default function QrCodeGeneratorPage() {
                     className="w-full py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 border border-gray-300 dark:border-gray-600 shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Download className="h-4 w-4 text-gray-500" />
-                    <span>{isDe ? 'Standard PNG herunterladen (Sofort)' : 'Download Standard PNG (Instant)'}</span>
+                    <span>{qr.downloadPngBtn}</span>
                   </button>
 
                   <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-500 dark:text-gray-400 text-center pt-1">
                     <Lock className="h-3 w-3 text-emerald-500 shrink-0" />
-                    <span>{isDe ? '100% kostenfrei & ohne Registrierungszwang' : '100% free & no account needed'}</span>
+                    <span>{qr.freeNoAccountNote}</span>
                   </div>
                 </div>
 
@@ -688,14 +678,10 @@ export default function QrCodeGeneratorPage() {
         <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24">
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white font-heading">
-              {isDe 
-                ? 'Schluss mit der Abo-Falle bei QR-Code-Generatoren' 
-                : 'Say Goodbye to QR Code Subscription Traps'}
+              {qr.whyTitle}
             </h2>
             <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              {isDe
-                ? 'Viele Anbieter locken mit "kostenlos", schalten die Codes jedoch nach 14 Tagen ab, es sei denn, Sie zahlen monatlich hohe Gebühren. Bei Nordible bleibt Ihr QR-Code dauerhaft aktiv.'
-                : 'Most online generators secretly deactivate your QR codes after 14 days unless you pay a monthly fee. With Nordible, your static QR codes remain active forever.'}
+              {qr.whySubtitle}
             </p>
           </div>
 
@@ -704,24 +690,24 @@ export default function QrCodeGeneratorPage() {
             <div className="p-6 sm:p-8 rounded-2xl bg-red-50/60 dark:bg-red-950/20 border border-red-200 dark:border-red-900/40 space-y-4">
               <div className="flex items-center gap-2 text-red-600 dark:text-red-400 font-bold font-heading text-lg">
                 <X className="h-5 w-5" />
-                <span>{isDe ? 'Typische QR-Generatoren im Netz' : 'Typical Online QR Generators'}</span>
+                <span>{qr.typicalHeading}</span>
               </div>
               <ul className="space-y-3 text-sm text-gray-700 dark:text-gray-300">
                 <li className="flex items-start gap-2">
                   <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
-                  <span>{isDe ? 'QR-Code wird nach 14 Tagen Testphase ungültig' : 'QR code breaks after a 14-day free trial'}</span>
+                  <span>{qr.typicalPoints[0]}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
-                  <span>{isDe ? 'Versteckte Abo-Kosten (oft 20 € – 50 €/Monat)' : 'Hidden monthly subscriptions (€20 – €50/month)'}</span>
+                  <span>{qr.typicalPoints[1]}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
-                  <span>{isDe ? 'Lästiges Werbe-Banner vor der Weiterleitung' : 'Annoying interstitial ads before redirecting'}</span>
+                  <span>{qr.typicalPoints[2]}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
-                  <span>{isDe ? 'Server im Ausland ohne DSGVO-Sicherheit' : 'Non-compliant overseas servers'}</span>
+                  <span>{qr.typicalPoints[3]}</span>
                 </li>
               </ul>
             </div>
@@ -730,24 +716,24 @@ export default function QrCodeGeneratorPage() {
             <div className="p-6 sm:p-8 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border-2 border-nordible-blue/40 space-y-4 shadow-lg">
               <div className="flex items-center gap-2 text-nordible-blue dark:text-blue-400 font-bold font-heading text-lg">
                 <CheckCircle2 className="h-5 w-5" />
-                <span>{isDe ? 'Nordible QR-Code Lösung' : 'Nordible QR Solution'}</span>
+                <span>{qr.nordibleHeading}</span>
               </div>
               <ul className="space-y-3 text-sm text-gray-800 dark:text-gray-200 font-medium">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>{isDe ? '100% statisch & dauerhaft gültig – kein Verfallsdatum' : '100% static & permanently valid – no expiration'}</span>
+                  <span>{qr.nordiblePoints[0]}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>{isDe ? 'Direkte Ziel-URL ohne Zwischenschaltung oder Werbung' : 'Direct destination URL with zero intermediate ads'}</span>
+                  <span>{qr.nordiblePoints[1]}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>{isDe ? 'Verlustfreie Vektordateien (SVG) für Plakat- & Posterdruck' : 'Lossless vector (SVG) exports for banners and prints'}</span>
+                  <span>{qr.nordiblePoints[2]}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>{isDe ? 'Entwickelt von einer deutschen IT-Agentur (100% DSGVO)' : 'Engineered by a German software consultancy (GDPR)'}</span>
+                  <span>{qr.nordiblePoints[3]}</span>
                 </li>
               </ul>
             </div>
@@ -762,17 +748,13 @@ export default function QrCodeGeneratorPage() {
             <div className="relative max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/30 text-blue-200 text-xs font-bold font-heading mb-4">
                 <Zap className="h-4 w-4" />
-                <span>{isDe ? 'Für wachsende Unternehmen & Marketing-Teams' : 'For Growing Brands & Marketing Teams'}</span>
+                <span>{qr.upsellBadge}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight font-heading">
-                {isDe 
-                  ? 'Benötigen Sie dynamische QR-Codes mit Scan-Analytics?' 
-                  : 'Need Dynamic QR Codes with Real-Time Analytics?'}
+                {qr.upsellTitle}
               </h2>
               <p className="mt-4 text-sm sm:text-base text-gray-300 leading-relaxed">
-                {isDe
-                  ? 'Verändern Sie Ziel-Links jederzeit nach dem Druck, messen Sie Klickzahlen nach Standort & Gerät und verknüpfen Sie QR-Kampagnen direkt mit Ihrem CRM oder Google Analytics.'
-                  : 'Change destination URLs anytime after printing, track scans by city and device, and connect QR campaigns directly to your CRM.'}
+                {qr.upsellDesc}
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
@@ -783,7 +765,7 @@ export default function QrCodeGeneratorPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-nordible-blue hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-blue-500/30 transition-all cursor-pointer"
                 >
                   <Calendar className="h-4 w-4" />
-                  <span>{isDe ? 'Individuelle Lösung anfragen' : 'Request Custom Solution'}</span>
+                  <span>{qr.upsellCta}</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
 
@@ -796,7 +778,7 @@ export default function QrCodeGeneratorPage() {
                   }}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition-all cursor-pointer"
                 >
-                  <span>{isDe ? 'Infomaterial & Preiskatalog anfordern' : 'Request Pricing & Info Deck'}</span>
+                  <span>{qr.upsellDeckBtn}</span>
                 </button>
               </div>
             </div>
@@ -807,31 +789,12 @@ export default function QrCodeGeneratorPage() {
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24">
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white font-heading">
-              {isDe ? 'Häufig gestellte Fragen (FAQ)' : 'Frequently Asked Questions'}
+              {qr.faqHeading}
             </h2>
           </div>
 
           <div className="space-y-4">
-            {[
-              {
-                q: isDe ? 'Können diese QR-Codes ablaufen?' : 'Can these QR codes expire?',
-                a: isDe 
-                  ? 'Nein. Statische QR-Codes codieren die Zielinformationen (z. B. eine URL oder Visitenkartendaten) direkt in das Punktmuster. Da keine externe Umleitung nötig ist, funktionieren diese QR-Codes zeitlich unbegrenzt.' 
-                  : 'No. Static QR codes encode data directly into the pixel pattern. Since no redirect server is involved, they work indefinitely.'
-              },
-              {
-                q: isDe ? 'Wann benötige ich SVG statt PNG?' : 'When should I use SVG instead of PNG?',
-                a: isDe 
-                  ? 'PNG ist ein Pixelformat und eignet sich hervorragend für Bildschirme, Social Media oder kleine Ausdrucke. SVG ist eine Vektorgrafik und lässt sich verlustfrei auf beliebige Größen (z. B. Schaufenster, Plakate, Messestände) skalieren.' 
-                  : 'PNG is ideal for digital screens. SVG is a vector format that scales infinitely without pixelation, which is essential for professional print shops.'
-              },
-              {
-                q: isDe ? 'Ist der Service wirklich zu 100% kostenlos?' : 'Is this service truly 100% free?',
-                a: isDe 
-                  ? 'Ja! Wir stellen diesen QR-Code-Generator kostenfrei für Unternehmen und Freiberufler zur Verfügung, um faire, transparente digitale Werkzeuge ohne Abofallen zu fördern.' 
-                  : 'Yes! We provide this generator completely free to empower businesses with reliable tools without subscription traps.'
-              }
-            ].map((faq, i) => (
+            {qr.faqs.map((faq, i) => (
               <div key={i} className="p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-xs">
                 <h3 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-2">
                   <HelpCircle className="h-4 w-4 text-nordible-blue shrink-0" />
@@ -867,17 +830,15 @@ export default function QrCodeGeneratorPage() {
               <div>
                 <div className="flex items-center gap-2 text-nordible-blue dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-2">
                   <Printer className="h-4 w-4" />
-                  <span>{isDe ? 'Druckfertiges Vektorpaket' : 'Print-Ready Vector Pack'}</span>
+                  <span>{qr.modalBadge}</span>
                 </div>
 
                 <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white font-heading">
-                  {isDe ? 'SVG-Vektordatei & Guide anfordern' : 'Download SVG & Optimization Guide'}
+                  {qr.modalTitle}
                 </h3>
 
                 <p className="mt-2 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-                  {isDe 
-                    ? 'Erhalten Sie sofort den verlustfreien SVG-Download für professionelle Druckereien sowie Best Practices für maximale Scan-Raten.' 
-                    : 'Get your lossless vector SVG download for commercial printing along with best practices to maximize scan conversion.'}
+                  {qr.modalDesc}
                 </p>
 
                 {submissionError && (
@@ -889,7 +850,7 @@ export default function QrCodeGeneratorPage() {
                 <form onSubmit={handleLeadSubmit} className="mt-5 space-y-4">
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                      {isDe ? 'Ihr Name *' : 'Your Name *'}
+                      {qr.modalNameLabel}
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
@@ -908,7 +869,7 @@ export default function QrCodeGeneratorPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                      {isDe ? 'Geschäftliche E-Mail *' : 'Business Email *'}
+                      {qr.modalEmailLabel}
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
@@ -928,7 +889,7 @@ export default function QrCodeGeneratorPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                        {isDe ? 'Telefon / WhatsApp' : 'Phone (Optional)'}
+                        {qr.modalPhoneLabel}
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
@@ -946,7 +907,7 @@ export default function QrCodeGeneratorPage() {
 
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                        {isDe ? 'Unternehmen' : 'Company'}
+                        {qr.modalCompanyLabel}
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
@@ -965,19 +926,16 @@ export default function QrCodeGeneratorPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
-                      {isDe ? 'Geplanter Einsatzzweck' : 'Intended Use Case'}
+                      {qr.modalUseCaseLabel}
                     </label>
                     <select
                       value={leadUseCase}
                       onChange={(e) => setLeadUseCase(e.target.value)}
                       className="w-full px-3.5 py-2.5 text-sm bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 dark:text-white"
                     >
-                      <option value="Flyer & Printwerbung">Flyer & Printwerbung</option>
-                      <option value="Plakate, Roll-ups & Messe">Plakate, Roll-ups & Messe</option>
-                      <option value="Visitenkarte & Networking">Visitenkarte & Networking</option>
-                      <option value="Gastronomie & Speisekarte">Gastronomie & Speisekarte</option>
-                      <option value="Produktverpackung">Produktverpackung</option>
-                      <option value="Dynamische QR-Codes & Analytics">Dynamische QR-Codes & Analytics</option>
+                      {qr.useCaseOptions.map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
                     </select>
                   </div>
 
@@ -990,12 +948,12 @@ export default function QrCodeGeneratorPage() {
                       {isSubmittingLead ? (
                         <>
                           <RefreshCw className="h-4 w-4 animate-spin" />
-                          <span>{isDe ? 'Wird übertragen...' : 'Processing...'}</span>
+                          <span>{qr.submittingBtn}</span>
                         </>
                       ) : (
                         <>
                           <Download className="h-4 w-4" />
-                          <span>{isDe ? 'Jetzt SVG-Download starten' : 'Download SVG Now'}</span>
+                          <span>{qr.submitSvgBtn}</span>
                         </>
                       )}
                     </button>
@@ -1003,7 +961,7 @@ export default function QrCodeGeneratorPage() {
 
                   <p className="text-[11px] text-gray-500 dark:text-gray-400 text-center flex items-center justify-center gap-1.5 pt-1">
                     <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
-                    <span>{isDe ? '100% DSGVO-konform. Kein Spam. Abmeldung jederzeit.' : '100% GDPR compliant. Zero spam.'}</span>
+                    <span>{qr.modalPrivacyNote}</span>
                   </p>
                 </form>
               </div>
@@ -1014,19 +972,15 @@ export default function QrCodeGeneratorPage() {
                   <CheckCircle2 className="h-10 w-10" />
                 </div>
                 <h3 className="text-xl font-extrabold text-gray-900 dark:text-white font-heading">
-                  {isDe ? 'Download erfolgreich gestartet!' : 'Download Started Successfully!'}
+                  {qr.successTitle}
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-300 max-w-sm mx-auto">
-                  {isDe 
-                    ? 'Ihre hochauflösende Vektordatei (SVG) wurde heruntergeladen. Wir haben Ihnen zusätzlich eine Bestätigung per E-Mail gesendet.' 
-                    : 'Your high-resolution SVG file was downloaded. We have also sent a confirmation to your email.'}
+                  {qr.successDesc}
                 </p>
 
                 <div className="pt-4 border-t border-gray-200 dark:border-gray-700 space-y-3">
                   <p className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-                    {isDe 
-                      ? 'Möchten Sie erfahren, wie Sie mit modernen Web-Apps und Lead-Funnels mehr Kunden gewinnen?' 
-                      : 'Interested in turning web traffic and QR scans into high-value clients?'}
+                    {qr.successUpsellPrompt}
                   </p>
                   <a
                     href={contactConfig.bookingUrl}
@@ -1035,7 +989,7 @@ export default function QrCodeGeneratorPage() {
                     className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-nordible-blue hover:bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/20 transition-all cursor-pointer"
                   >
                     <Calendar className="h-4 w-4" />
-                    <span>{isDe ? 'Kostenfreies Strategiegespräch buchen' : 'Book Free Strategy Call'}</span>
+                    <span>{qr.successStrategyCta}</span>
                   </a>
                 </div>
               </div>

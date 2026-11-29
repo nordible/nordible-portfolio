@@ -47,7 +47,7 @@ export default function StepQuestionnaire({
   preferredGoal = '',
   onSuccess
 }: StepQuestionnaireProps) {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
 
   const schema = useMemo(
     () => getQuestionnaireConfig(sourceContext, language, slug),
@@ -93,11 +93,11 @@ export default function StepQuestionnaire({
     for (const field of schema.fields) {
       const val = (formData[field.id] || '').trim();
       if (field.required && !val) {
-        errors[field.id] = field.validationError || (language === 'de' ? 'Dieses Feld ist erforderlich.' : 'This field is required.');
+        errors[field.id] = field.validationError || t.stepQuestionnaire.requiredFieldError;
       } else if (field.type === 'email' && val) {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
         if (!emailRegex.test(val)) {
-          errors[field.id] = language === 'de' ? 'Bitte prüfen Sie das E-Mail-Format.' : 'Please enter a valid email address.';
+          errors[field.id] = t.stepQuestionnaire.invalidEmailError;
         }
       }
     }
@@ -118,7 +118,7 @@ export default function StepQuestionnaire({
     setIsSubmitting(true);
     setSubmitError(null);
 
-    const brochureAsset = language === 'de' ? contactConfig.brochureAssets.de : contactConfig.brochureAssets.en;
+    const brochureAsset = contactConfig.brochureAssets[language];
 
     // 1. Instant File Download if configured (Lead Magnet pattern)
     if (schema.success.isBrochureDownload && schema.success.downloadUrl) {
@@ -128,11 +128,7 @@ export default function StepQuestionnaire({
       );
       if (!downloaded) {
         setIsSubmitting(false);
-        setSubmitError(
-          language === 'de'
-            ? 'Die PDF-Datei konnte gerade nicht heruntergeladen werden. Bitte öffnen Sie alternativ die Web-Version.'
-            : 'Could not download the PDF right now. Please try the interactive web version below.'
-        );
+        setSubmitError(t.brochurePage.downloadError);
         return;
       }
     }
@@ -179,22 +175,14 @@ export default function StepQuestionnaire({
         setIsSubmitted(true);
         if (onSuccess) onSuccess();
       } else {
-        setSubmitError(
-          language === 'de'
-            ? 'Beim Versenden ist ein Fehler aufgetreten. Bitte schreiben Sie uns direkt an mail@nordible.co.'
-            : 'Could not send message. Please write directly to mail@nordible.co.'
-        );
+        setSubmitError(t.stepQuestionnaire.sendError);
       }
     } catch {
       if (schema.dispatch.isLeadMagnet) {
         setIsSubmitted(true);
         if (onSuccess) onSuccess();
       } else {
-        setSubmitError(
-          language === 'de'
-            ? 'Beim Versenden ist ein Fehler aufgetreten. Bitte schreiben Sie uns direkt an mail@nordible.co.'
-            : 'Could not send message. Please write directly to mail@nordible.co.'
-        );
+        setSubmitError(t.stepQuestionnaire.sendError);
       }
     } finally {
       setIsSubmitting(false);
@@ -234,7 +222,7 @@ export default function StepQuestionnaire({
               type="button"
               onClick={onClose}
               className="p-2 -mr-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center active:scale-95"
-              aria-label={language === 'de' ? 'Fenster schließen' : 'Close modal'}
+              aria-label={t.stepQuestionnaire.closeModalAria}
             >
               <X className="h-5 w-5" />
             </button>

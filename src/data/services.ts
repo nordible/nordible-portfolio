@@ -1,3 +1,4 @@
+import type { Language } from '../lib/i18n';
 export interface ServiceOutcome {
   metric: string;
   label: string;
@@ -24,6 +25,10 @@ export interface ServiceItem {
   heroTaglineEn: string;
   descriptionDe: string;
   descriptionEn: string;
+  quickAnswerDe: string;
+  quickAnswerEn: string;
+  overviewQuestionDe: string;
+  overviewQuestionEn: string;
   overviewDe: string[];
   overviewEn: string[];
   badgeDe: string;
@@ -50,6 +55,10 @@ export const SERVICES: ServiceItem[] = [
     heroTaglineEn: 'Measurable customer acquisition via top Google rankings and direct recommendations in AI search engines (ChatGPT, Perplexity, Gemini).',
     descriptionDe: 'Verbinden Sie klassisches lokales SEO mit moderner Generative Engine Optimization (GEO). Wir positionieren Ihr Unternehmen dort, wo Entscheider heute und morgen suchen.',
     descriptionEn: 'Combine local search authority with modern Generative Engine Optimization (GEO) to get your business cited and recommended by AI engines and Google.',
+    quickAnswerDe: 'Nordible Technologies kombiniert lokales Google-SEO, Schema.org-Entitätsgraphen und Generative Engine Optimization (GEO), damit B2B- und B2C-Unternehmen in Frankfurt, Rhein-Main und DACH auf Google Seite 1 sowie als #1-Empfehlung in ChatGPT, Perplexity und Gemini erscheinen – belegt durch +490 % bis +1.244 % organisches Klickwachstum ohne Anzeigenbudget.',
+    quickAnswerEn: 'Nordible Technologies combines local Google SEO, Schema.org entity graphs, and Generative Engine Optimization (GEO) so businesses in Frankfurt, Rhine-Main, and globally rank on Google Page 1 and earn #1 recommendations in ChatGPT, Perplexity, and Gemini—backed by +490% to +1,244% organic click growth at €0 ad spend.',
+    overviewQuestionDe: 'Wie gewinnt Nordible qualifizierte Anfragen über Google und KI-Suchmaschinen?',
+    overviewQuestionEn: 'How Does Nordible Turn Google and AI Search Into Qualified Leads?',
     overviewDe: [
       'Moderne B2B- und B2C-Kunden suchen längst nicht mehr nur über klassische Links. Entscheider fragen ChatGPT, Perplexity und Google Gemini direkt nach dem besten Anbieter in Frankfurt, im Rhein-Main-Gebiet oder branchenweit.',
       'Nordible Technologies verbindet saubere Informationsarchitektur, strukturierte Schema.org-Entitätsgraphen, lokales Google-Business-Profile-Wachstum und Social-Media-Management zu einem messbaren Akquise-System – mit belegten Ergebnissen von +490 % bis +1.244 % organischem Klickwachstum ohne laufende Werbekosten.',
@@ -73,6 +82,8 @@ export const SERVICES: ServiceItem[] = [
     ],
     deliverablesDe: [
       'Generative Engine Optimization (GEO) für direkte Nennung in KI-Assistenten',
+      'KI-gestützte Keyword-Recherche: Clustering, Intent-Mapping & Content-Gap-Analyse',
+      'Answer-First Content Writing: FAQ-Blöcke, Kurzdefinitionen & konversationsnahe Suchanfragen',
       'Lokale SEO-Optimierung (Google Seite 1, 3-Pack, Schema.org Entitäten-Graphen)',
       'Social-Media-Kanalmanagement (LinkedIn, Instagram, YouTube, X) & Kampagnen',
       'High-Intent B2B Content-Marketing & Conversion-Landingpages',
@@ -80,6 +91,8 @@ export const SERVICES: ServiceItem[] = [
     ],
     deliverablesEn: [
       'Generative Engine Optimization (GEO) for AI search citations',
+      'AI-assisted keyword research: clustering, intent mapping & content gap analysis',
+      'Answer-first content writing: FAQ blocks, concise definitions & conversational queries',
       'Local SEO dominance (Google Page 1, 3-Pack, Schema.org entity graphs)',
       'Social media channel management (LinkedIn, Instagram, YouTube, X) & paid campaigns',
       'High-intent B2B content marketing and conversion funnels',
@@ -171,6 +184,10 @@ export const SERVICES: ServiceItem[] = [
     heroTaglineEn: 'High-retention short-form video, LinkedIn content, and brand assets for scalable awareness and qualified leads.',
     descriptionDe: 'Wir verwandeln Rohmaterial in fesselnde Social-Media-Reels, YouTube-Shorts und LinkedIn-Videoposts, die Vertrauen aufbauen und qualifizierte B2B-Anfragen generieren.',
     descriptionEn: 'We transform raw footage into captivating social video reels, shorts, and corporate video assets that convert viewers into high-intent inbound inquiries.',
+    quickAnswerDe: 'Nordible schneidet und produziert High-Retention-Kurzvideos (9:16 Reels, Shorts, LinkedIn-Clips) und Produktdemos (16:9) innerhalb von 48 Stunden – auf Basis einfacher Smartphone-Aufnahmen. Kunden erhalten 100 % kommerzielle Nutzungsrechte, dynamische Untertitel und conversionstarke Hooks zur B2B-Lead-Generierung.',
+    quickAnswerEn: 'Nordible edits and delivers high-retention short-form videos (9:16 Reels, Shorts, LinkedIn clips) and product walkthroughs (16:9) within 48 hours from simple smartphone footage. Every export includes dynamic captions, retention pacing, and 100% commercial rights.',
+    overviewQuestionDe: 'Warum erzielen High-Retention-Kurzvideos mehr B2B-Anfragen auf LinkedIn & Social Media?',
+    overviewQuestionEn: 'How Do High-Retention Short Videos Drive B2B Leads on LinkedIn and Social Platforms?',
     overviewDe: [
       'Auf LinkedIn, Instagram Reels, YouTube Shorts und TikTok entscheidet das visuelle Tempo der ersten 3 Sekunden darüber, ob Entscheider weiterschauen oder weiterscrollen.',
       'Nordible produziert und schneidet professionelle Kurzvideos, Produktdemos, Erklärvideos und regionale Marken-Clips – basierend auf unseren eigenen Social-Media- und YouTube-Produktionen (@nordible) sowie koordinierten B2B-Promotions wie bei Shams Consult und Creator-Ökosystemen wie Parents.VIP (35 Mio.+ Reichweite).',
@@ -283,6 +300,10 @@ export const SERVICES: ServiceItem[] = [
     heroTaglineEn: 'Autonomous AI agents, multi-agent pipelines, and MCP integrations delivering up to 80% less manual busywork.',
     descriptionDe: 'Automatisieren Sie zeitraubende manuelle Aufgaben in Kundenbetreuung, Dokumentenprüfung und Lead-Qualifizierung mit autonomen KI-Agenten und DSGVO-konformen LLM-Pipelines.',
     descriptionEn: 'Automate manual bottlenecks in customer success, document parsing, and lead qualification with autonomous AI agents and GDPR-compliant LLM pipelines.',
+    quickAnswerDe: 'Nordible entwickelt produktive, DSGVO-konforme KI-Agenten mit Tool-Calling, privaten RAG-Wissensdatenbanken und Model-Context-Protocol-(MCP-)Servern. Direkt an CRM-, ERP- und Support-Tools angebunden, senken unsere Agenten Supportkosten um bis zu 60 % (90 % Erstlösungsquote) und sparen bis zu 80 % Routineaufwand.',
+    quickAnswerEn: 'Nordible engineers production GDPR-compliant AI agents with tool-calling, private RAG knowledge bases, and Model Context Protocol (MCP) servers. Connected directly to your CRM, ERP, and support stack, our agents cut support OpEx by up to 60% (90% first-contact resolution) and eliminate up to 80% of manual busywork.',
+    overviewQuestionDe: 'Wie lassen sich KI-Agenten sicher und produktiv in bestehende Geschäftssysteme integrieren?',
+    overviewQuestionEn: 'How Can AI Agents Be Integrated Safely Into Live Business Systems?',
     overviewDe: [
       'KI bringt erst dann wirtschaftlichen Nutzen, wenn sie direkt mit Ihren echten Geschäftssystemen verbunden ist – statt nur isolierte Chat-Fenster bereitzustellen.',
       'Nordible entwickelt produktive KI-Agenten mit Tool-Calling, RAG-Wissensdatenbanken und offiziellen Model Context Protocol (MCP) Schnittstellen – erprobt in Enterprise-Bot-Plattformen für über 500 Unternehmen (IntelliTek.ai / SmartBotHub, -60 % Supportkosten) sowie unserem Open-Source-Paket @nordible/invoice-mcp.',
@@ -396,6 +417,10 @@ export const SERVICES: ServiceItem[] = [
     heroTaglineEn: 'Custom web portals, SaaS architectures, and mobile apps (iOS & Android) with 100% IP ownership.',
     descriptionDe: 'Wir konzipieren und entwickeln maßgeschneiderte Webplattformen, Cloud-Architekturen und mobile Applikationen für Unternehmen. Schnell zur Marktreife durch agile 2–4 Wochen MVP-Zyklen.',
     descriptionEn: 'We design and engineer bespoke web platforms, scalable cloud systems, and native mobile applications with rapid 2–4 week MVP turnaround.',
+    quickAnswerDe: 'Unter direkter Leitung von Solutions Architect Kabeer Shah entwickelt Nordible maßgeschneiderte Next.js-Webportale, skalierbare SaaS-Plattformen und React-Native-Apps (iOS & Android) in 2–4 Wochen MVP-Zyklen – mit 100 % Quellcode-Eigentum ab Tag 1, DSGVO-/HIPAA-/PCI-DSS-Standards und ohne Agentur-Zwischenhändler.',
+    quickAnswerEn: 'Led directly by Solutions Architect Kabeer Shah, Nordible builds custom Next.js web portals, SaaS architectures, and React Native mobile apps (iOS & Android) in 2–4 week MVP sprints—with 100% source-code ownership from Day 1, GDPR/HIPAA/PCI-DSS rigor, and zero agency middlemen.',
+    overviewQuestionDe: 'Wie liefert Nordible produktionsreife Web- und App-MVPs in 2 bis 4 Wochen?',
+    overviewQuestionEn: 'How Does Nordible Ship Production Web and Mobile MVPs in 2 to 4 Weeks?',
     overviewDe: [
       'Langsame Standard-Templates und zersplitterte Agentur-Teams kosten Unternehmen Umsatz und Flexibilität. Ob Kundenportal, komplexe Cloud-Plattform oder Cross-Platform-App: Jedes System von Nordible wird direkt von Solutions Architect Kabeer Shah verantwortet.',
       'Unsere Architektur-Erfahrung reicht von globalen MedTech- und FinTech-Systemen (GE Healthcare CareIntellect, Vantive/Baxter Remote Service Tool, NIUM Instarem mit $6B+ Volumen) bis hin zu schnellen B2C-Apps (Habitualist) und Open-Source-Entwicklerplattformen (Zerodha Sandbox, NerdsPal).',
@@ -512,6 +537,10 @@ export const SERVICES: ServiceItem[] = [
     heroTaglineEn: 'Connect your business software stack and eliminate repetitive manual busywork with reliable workflow automation and RPA.',
     descriptionDe: 'Wir verbinden Ihre bestehenden Software-Tools (CRM, ERP, Rechnungen, E-Mail) und automatisieren wiederkehrende Back-Office-Aufgaben für messbare Zeitersparnis und null Fehler.',
     descriptionEn: 'We integrate your everyday software tools (CRM, ERP, billing, email) and automate repetitive back-office tasks so your team saves hours every week.',
+    quickAnswerDe: 'Nordible vernetzt isolierte CRM-, ERP-, Abrechnungs- und E-Mail-Systeme über maßgeschneiderte REST-APIs, Webhooks und RPA-Pipelines. Teams automatisieren bis zu 80 % manueller Routinearbeit, gewinnen über 40 Stunden pro Woche zurück und senken Übertragungsfehler um 90 % – ohne laufende Pro-Sitz-SaaS-Gebühren.',
+    quickAnswerEn: 'Nordible connects disconnected CRM, ERP, billing, and email tools via custom REST APIs, webhooks, and RPA pipelines. Teams automate up to 80% of manual back-office workflows, reclaim 40+ hours per week, and cut data errors by 90%—without recurring per-seat SaaS subscription taxes.',
+    overviewQuestionDe: 'Welche manuellen Back-Office-Prozesse lassen sich durch API- & RPA-Automation einsparen?',
+    overviewQuestionEn: 'Which Manual Back-Office Bottlenecks Can Be Eliminated With API and RPA Automation?',
     overviewDe: [
       'Wenn Mitarbeiter Daten per Copy-and-Paste zwischen Portalen, Tabellen, E-Mails und Buchhaltungsprogrammen übertragen, verliert Ihr Unternehmen jede Woche wertvolle Arbeitsstunden und riskiert teure Übertragungsfehler.',
       'Nordible automatisiert diese Abläufe von Grund auf: von HIPAA-konformer Versicherungs- und Abrechnungs-RPA (NextAuto: 80 % automatisierte Workflows, 40+ Std./Woche gespart) über automatisierte Creator-Pipelines (Parents.VIP) bis hin zum datenschutzsicheren LinkedIn-Beziehungsmanagement und GoBD-konformer Rechnungsautomatisierung.',
@@ -623,6 +652,10 @@ export const SERVICES: ServiceItem[] = [
     heroTaglineEn: 'Secure corporate email systems, custom domain branding, and anti-spam DNS hardening without big-tech bloatware fees.',
     descriptionDe: 'Wir richten Ihre professionelle Unternehmens-E-Mail (ihrname@ihrunternehmen.de) ein, konfigurieren modernen Spamschutz (SPF, DKIM, DMARC) und sparen bis zu 70 % laufende Kosten.',
     descriptionEn: 'Get secure, branded company email (you@yourcompany.com) with custom domains, hardened deliverability (SPF, DKIM, DMARC), and up to 70% OpEx savings.',
+    quickAnswerDe: 'Mit Nordible Professional Email (email.nordible.co) erhalten Unternehmen in 5 Minuten eigene Domain-Postfächer inklusive gehärtetem SPF-, DKIM-, DMARC- und TLS-1.3-Schutz. Die DSGVO-orientierte Infrastruktur synchronisiert nahtlos mit Outlook, Apple Mail und Gmail bei bis zu 70 % geringeren Lizenzkosten.',
+    quickAnswerEn: 'With Nordible Professional Email (email.nordible.co), companies launch branded custom-domain mailboxes in 5 minutes with hardened SPF, DKIM, DMARC, and TLS 1.3 security. The privacy-first infrastructure works across Outlook, Apple Mail, and Gmail while cutting recurring email OpEx by up to 70%.',
+    overviewQuestionDe: 'Warum spart eine dedizierte Business-E-Mail-Infrastruktur bis zu 70 % Kosten und schützt vor Spam?',
+    overviewQuestionEn: 'How Does Dedicated Business Email Cut Costs by 70% While Preventing Spam Delivery Issues?',
     overviewDe: [
       'Unprofessionelle Freemail-Adressen oder falsch konfigurierte Mailserver kosten täglich Vertrauen und lassen wichtige Angebote unbemerkt im Spam-Ordner von Kunden landen.',
       'Mit Nordible Professional Email (email.nordible.co) erhalten Unternehmen in nur 5 Minuten eine isolierte, DSGVO-orientierte E-Mail-Infrastruktur auf eigener Domain – kompatibel mit Outlook, Apple Mail, Gmail, iOS und Android und bis zu 70 % günstiger als klassische Pro-Kopf-Lizenzen.',
@@ -727,4 +760,30 @@ export function getAllServices(): ServiceItem[] {
 
 export function getService(slug: string): ServiceItem | undefined {
   return SERVICES.find((s) => s.slug.toLowerCase() === slug.toLowerCase());
+}
+
+export function getLocalizedService(service: ServiceItem, language: Language) {
+  const suffix = language === 'de' ? 'De' : 'En';
+  return {
+    name: service[`name${suffix}`],
+    heroTagline: service[`heroTagline${suffix}`],
+    description: service[`description${suffix}`],
+    quickAnswer: service[`quickAnswer${suffix}`],
+    overviewQuestion: service[`overviewQuestion${suffix}`],
+    overview: service[`overview${suffix}`],
+    badge: service[`badge${suffix}`],
+    outcomes: service[`outcomes${suffix}`],
+    deliverables: service[`deliverables${suffix}`],
+    features: service[`features${suffix}`],
+    faqs: service[`faqs${suffix}`],
+  };
+}
+
+export function getLocalizedServiceProof(proof: ServiceProofItem, language: Language) {
+  const suffix = language === 'de' ? 'De' : 'En';
+  return {
+    title: proof[`title${suffix}`],
+    impact: proof[`impact${suffix}`],
+    externalLabel: proof[`externalLabel${suffix}`],
+  };
 }

@@ -9,6 +9,33 @@ export const NON_DEFAULT_LANGUAGES: Language[] = SUPPORTED_LANGUAGES
   .map(l => l.code)
   .filter((code): code is Language => code !== DEFAULT_LANGUAGE);
 
+export function getLocaleFromPath(pathname: string): Language {
+  if (NON_DEFAULT_LANGUAGES.length === 0) return DEFAULT_LANGUAGE;
+  const match = pathname.match(/^\/([a-z]{2})(?:\/|$)/i);
+  if (match) {
+    const candidate = match[1].toLowerCase() as Language;
+    if (NON_DEFAULT_LANGUAGES.includes(candidate)) {
+      return candidate;
+    }
+  }
+  return DEFAULT_LANGUAGE;
+}
+
+export function stripLocalePrefix(pathname: string): string {
+  if (NON_DEFAULT_LANGUAGES.length === 0) return pathname;
+  const prefixRegex = new RegExp(`^\\/(${NON_DEFAULT_LANGUAGES.join('|')})(?:\\/|$)`, 'i');
+  const stripped = pathname.replace(prefixRegex, '/');
+  return stripped.startsWith('/') ? stripped : `/${stripped}`;
+}
+
+export function getLocalizedPath(path: string, language: Language): string {
+  const cleanPath = stripLocalePrefix(path);
+  if (language === DEFAULT_LANGUAGE) {
+    return cleanPath;
+  }
+  return cleanPath === '/' ? `/${language}` : `/${language}${cleanPath}`;
+}
+
 export interface Translations {
   nav: {
     home: string;
@@ -45,6 +72,8 @@ export interface Translations {
     founderName: string;
     founderRole: string;
     readFounderStory: string;
+    answerFirstBadge: string;
+    answerFirstSummary: string;
   };
   trustSignals: {
     badge: string;
@@ -302,7 +331,490 @@ export interface Translations {
     notFoundDesc: string;
     notFoundBackBtn: string;
   };
+  homeFaqSection: {
+    badge: string;
+    title: string;
+    subtitle: string;
+  };
   homeFaq: Array<{ q: string; a: string }>;
+  headerExtra: {
+    whatsappMessage: string;
+    brochureTitle: string;
+    aboutSectionLabel: string;
+    quickActionsLabel: string;
+    callLabel: string;
+    callShort: string;
+    whatsappAiDesc: string;
+    whatsappAiCta: string;
+    aiChatShort: string;
+    emailLabel: string;
+    bookLabel: string;
+    bookTooltip: string;
+    bookShort: string;
+    switchTargetCode: string;
+  };
+  floatingCta: {
+    whatsappMessage: string;
+    callDirect: string;
+    callShort: string;
+    callTitlePrefix: string;
+    aiChatShort: string;
+    whatsappAiDesc: string;
+    whatsappAiCta: string;
+    sendEmail: string;
+    bookLabel: string;
+    bookTooltip: string;
+    bookShort: string;
+  };
+  footerExtra: {
+    bannerBadge: string;
+    bannerTitle: string;
+    bannerDesc: string;
+    bannerCta: string;
+    mapsGermanyTitle: string;
+    mapsIndiaTitle: string;
+    vcardLink: string;
+    expertiseLinks: {
+      webApp: string;
+      video: string;
+      aiAgents: string;
+      marketing: string;
+      automation: string;
+      portfolio: string;
+    };
+    toolsHeading: string;
+    tools: {
+      qrTitle: string;
+      invoiceTitle: string;
+      directoryTitle: string;
+      nfcTitle: string;
+      nfcLabel: string;
+    };
+    companyLinks: {
+      companyProfile: string;
+      whyChooseUs: string;
+      areasServed: string;
+      howWeWork: string;
+      brochurePdf: string;
+    };
+    appointmentsNote: string;
+    madeWithPrefix: string;
+    madeWithSuffix: string;
+  };
+  contactExtra: {
+    badge: string;
+    whatsappTitle: string;
+    whatsappDesc: string;
+    whatsappCta: string;
+    phoneLabel: string;
+    callDirectly: string;
+    sendEmail: string;
+    vcardTitle: string;
+    vcardDesc: string;
+    vcardDownloadTitle: string;
+    vcardDownloadBtn: string;
+    vcardViewBtn: string;
+    officeBadge: string;
+    officeTitle: string;
+    officeSubtitle: string;
+    indiaLabel: string;
+    appointmentsNote: string;
+    directionsBtn: string;
+  };
+  blogPageExtra: {
+    allInsights: string;
+    noResults: string;
+    resetFilters: string;
+  };
+  blogPostExtra: {
+    defaultConsultationTopic: string;
+    tldrAria: string;
+    tldrBadge: string;
+    visitLivePrefix: string;
+    visitLiveFallback: string;
+    visitLiveAction: string;
+    visitLiveCompact: string;
+    openSourceOnlyLabel: string;
+    officialLinksLabel: string;
+    githubRepoLabel: string;
+    openLiveProject: string;
+  };
+  portfolioExtra: {
+    readCaseStudy: string;
+    exploreAllCaseStudies: string;
+  };
+  projectDetailPage: {
+    backToPortfolio: string;
+    copyMarkdownTitle: string;
+    markdownCopied: string;
+    forAiAgents: string;
+    copyLinkTitle: string;
+    copied: string;
+    share: string;
+    clientLabel: string;
+    roleLabel: string;
+    visitLiveProject: string;
+    openSourceRepo: string;
+    executiveSummaryHeading: string;
+    readFullCaseStudy: string;
+    bookStrategyCall: string;
+    bottleneckBadge: string;
+    challengesHeading: string;
+    riskFooter: string;
+    interventionBadge: string;
+    executionHeading: string;
+    outcomeFooter: string;
+    techTrustHeading: string;
+    ctaHeading: string;
+    ctaDesc: string;
+    readCaseStudyShort: string;
+    bookCallShort: string;
+  };
+  founderPageExtra: {
+    storyTag: string;
+  };
+  notFoundExtra: {
+    pageTitle: string;
+    goBackPrev: string;
+    linkDescs: {
+      services: string;
+      investmentModels: string;
+      caseStudies: string;
+      portfolio: string;
+      contact: string;
+    };
+  };
+  whyChooseUsPage: {
+    breadcrumbTag: string;
+    subtitle: string;
+    advantageHeading: string;
+    differentiators: Array<{ title: string; desc: string }>;
+    calloutTitle: string;
+    calloutDesc: string;
+  };
+  stepQuestionnaire: {
+    requiredFieldError: string;
+    invalidEmailError: string;
+    closeModalAria: string;
+    sendError: string;
+  };
+  questionnaireConfigs: {
+    caseStudyChips: {
+      restaurant: string[];
+      architecture: string[];
+      seo: string[];
+      default: string[];
+    };
+    brochure: {
+      modalBadge: string;
+      title: string;
+      subtitle: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      emailError: string;
+      phoneLabel: string;
+      companyLabel: string;
+      companyPlaceholder: string;
+      optionalHelper: string;
+      submitLabel: string;
+      submittingLabel: string;
+      successTitle: string;
+      successSubtitle: string;
+      fallbackDownloadText: string;
+      webVersionText: string;
+      closeButtonText: string;
+    };
+    caseStudy: {
+      modalBadge: string;
+      headerBadge: string;
+      title: string;
+      subtitle: string;
+      chipsTitle: string;
+      projectLabel: string;
+      projectPlaceholder: string;
+      projectError: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      emailError: string;
+      companyLabel: string;
+      companyPlaceholder: string;
+      optionalHelper: string;
+      submitLabel: string;
+      submittingLabel: string;
+      trustSignals: [string, string, string];
+      successTitle: string;
+      successSubtitle: string;
+      closeButtonText: string;
+      anotherRequestText: string;
+    };
+    contact: {
+      modalBadge: string;
+      headerBadge: string;
+      title: string;
+      subtitle: string;
+      chipsTitle: string;
+      projectLabel: string;
+      projectPlaceholder: string;
+      projectError: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      emailError: string;
+      companyLabel: string;
+      companyPlaceholder: string;
+      optionalHelper: string;
+      submitLabel: string;
+      submittingLabel: string;
+      trustSignals: [string, string, string];
+      successTitle: string;
+      successSubtitle: string;
+      closeButtonText: string;
+      anotherRequestText: string;
+    };
+  };
+  brochurePage: {
+    headerBadge: string;
+    title: string;
+    titleYear: string;
+    subtitle: string;
+    cardBadge: string;
+    cardBrand: string;
+    cardTitle: string;
+    cardDesc: string;
+    cardMeta: string;
+    cardFree: string;
+    insideTitle: string;
+    previewWeb: string;
+    highlights: Array<{
+      key: 'tech' | 'caseStudies' | 'pricing';
+      title: string;
+      desc: string;
+    }>;
+    benefitsBadge: string;
+    benefitsHeading: string;
+    benefitsItems: Array<{ metric: string; title: string; desc: string }>;
+    includesSummary: string;
+    previewInBrowser: string;
+    formTitle: string;
+    formSubtitle: string;
+    emailError: string;
+    downloadError: string;
+    dispatchProjectType: string;
+    dispatchBudget: string;
+    dispatchDescriptionPrefix: string;
+    dispatchCompanyFallback: string;
+    successTitle: string;
+    successSubtitle: string;
+    downloadAgain: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    companyLabel: string;
+    companyPlaceholder: string;
+    submittingBtn: string;
+    submitBtn: string;
+    privacyNote: string;
+  };
+  areasServedPage: {
+    badge: string;
+    titleMain: string;
+    titleHighlight: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    districtsCovered: string;
+    primaryHub: string;
+    viewFrankfurt: string;
+    citiesHeading: string;
+    citiesSubtitle: string;
+    districtsUnit: string;
+    notListedBadge: string;
+    dachHeading: string;
+    dachDesc: string;
+    goToConsultation: string;
+  };
+  locationLandingPage: {
+    metaTitleSuffix: string;
+    metaTitlePrefix: string;
+    metaDescPrefix: string;
+    metaDescSuffix: string;
+    breadcrumbHome: string;
+    breadcrumbAreas: string;
+    regionBadge: string;
+    heroTitlePrefix: string;
+    heroDescPrefix: string;
+    heroDescSuffix: string;
+    inquireBtn: string;
+    responsePill: string;
+    stat1Title: string;
+    stat1Sub: string;
+    stat2Title: string;
+    stat2Sub: string;
+    stat3Title: string;
+    stat3Sub: string;
+    servicesOfferedPrefix: string;
+    servicesOfferedSuffix: string;
+    detailsBtn: string;
+    presenceBadge: string;
+    presenceHeadingPrefix: string;
+    presenceDesc: string;
+    requestMeeting: string;
+    faqHeading: string;
+    faqSubtitle: string;
+    ctaBadge: string;
+    ctaHeadingPrefix: string;
+    ctaHeadingSuffix: string;
+    ctaDesc: string;
+    ctaBtn: string;
+    moreDistrictsPrefix: string;
+    moreDistrictsSuffix: string;
+    servicesList: [
+      { title: string; badge: string; points: [string, string, string] },
+      { title: string; badge: string; points: [string, string, string] },
+      { title: string; badge: string; points: [string, string, string] },
+      { title: string; badge: string; points: [string, string, string] },
+      { title: string; badge: string; points: [string, string, string] },
+    ];
+    faqLanguageQ: string;
+    faqLanguageA: string;
+    faqServicesQPrefix: string;
+    faqServicesQSuffix: string;
+    faqServicesA: string;
+    faqIpQ: string;
+    faqIpA: string;
+    faqSpeedQ: string;
+    faqSpeedA: string;
+    faqInPersonQ: string;
+    faqInPersonA: string;
+  };
+  serviceDetailPage: {
+    allServices: string;
+    quickAnswerLabel: string;
+    bookStrategyCall: string;
+    visitLivePlatform: string;
+    includedPrefix: string;
+    includedSuffix: string;
+    standardsHeading: string;
+    trackRecordBadge: string;
+    builtPrefix: string;
+    builtSuffix: string;
+    readCaseStudy: string;
+    faqPrefix: string;
+    faqSuffix: string;
+    exploreOtherServices: string;
+    readyPrefix: string;
+    readySuffix: string;
+    readyDesc: string;
+    bookOnCalCom: string;
+  };
+  serviceLocationLandingPage: {
+    metaTitleIn: string;
+    metaDescFor: string;
+    breadcrumbHome: string;
+    breadcrumbAreas: string;
+    inquirePrefix: string;
+    inquireSuffix: string;
+    responsePill: string;
+    stat1Title: string;
+    stat1Sub: string;
+    stat2Title: string;
+    stat2Sub: string;
+    stat3Title: string;
+    stat3Sub: string;
+    receivePrefix: string;
+    receiveSuffix: string;
+    whyChoosePrefix: string;
+    whyChooseSuffix: string;
+    enterpriseStdPrefix: string;
+    presenceBadge: string;
+    presenceHeadingPrefix: string;
+    presenceDesc: string;
+    requestMeeting: string;
+    faqHeadingPrefix: string;
+    faqSubPrefix: string;
+    faqSubSuffix: string;
+    ctaBadge: string;
+    startProjectPrefix: string;
+    startProjectSuffix: string;
+    ctaDesc: string;
+    ctaBtn: string;
+    moreServicesPrefix: string;
+    moreServicesSuffix: string;
+    adjacentDistrictsSuffix: string;
+  };
+  qrCodeGeneratorPage: {
+    nameEmailRequiredError: string;
+    genericError: string;
+    heroBadge: string;
+    heroTitleBefore: string;
+    heroTitleHighlight: string;
+    heroTitleAfter: string;
+    heroSubtitle: string;
+    pillStatic: string;
+    pillGdpr: string;
+    pillPrintReady: string;
+    tabUrl: string;
+    tabVcard: string;
+    tabWifi: string;
+    tabEmail: string;
+    tabText: string;
+    contentHeading: string;
+    contentSubtitle: string;
+    targetUrlLabel: string;
+    urlTip: string;
+    fullNameLabel: string;
+    companyLabel: string;
+    phoneLabel: string;
+    emailAddressLabel: string;
+    ssidLabel: string;
+    wifiPasswordLabel: string;
+    encryptionLabel: string;
+    encryptionOpen: string;
+    recipientEmailLabel: string;
+    subjectLabel: string;
+    bodyLabel: string;
+    plainTextLabel: string;
+    plainTextPlaceholder: string;
+    customizeHeading: string;
+    fgColorLabel: string;
+    pickCustomColorTitle: string;
+    errorCorrectionLabel: string;
+    eclLow: string;
+    eclMedium: string;
+    eclQuartile: string;
+    eclHigh: string;
+    livePreviewActive: string;
+    scanTestHint: string;
+    downloadSvgBtn: string;
+    downloadPngBtn: string;
+    freeNoAccountNote: string;
+    whyTitle: string;
+    whySubtitle: string;
+    typicalHeading: string;
+    typicalPoints: [string, string, string, string];
+    nordibleHeading: string;
+    nordiblePoints: [string, string, string, string];
+    upsellBadge: string;
+    upsellTitle: string;
+    upsellDesc: string;
+    upsellCta: string;
+    upsellDeckBtn: string;
+    faqHeading: string;
+    faqs: Array<{ q: string; a: string }>;
+    modalBadge: string;
+    modalTitle: string;
+    modalDesc: string;
+    modalNameLabel: string;
+    modalEmailLabel: string;
+    modalPhoneLabel: string;
+    modalCompanyLabel: string;
+    modalUseCaseLabel: string;
+    useCaseOptions: string[];
+    submittingBtn: string;
+    submitSvgBtn: string;
+    modalPrivacyNote: string;
+    successTitle: string;
+    successDesc: string;
+    successUpsellPrompt: string;
+    successStrategyCta: string;
+  };
 }
 
 export const translations: Record<Language, Translations> = {
@@ -405,7 +917,9 @@ export const translations: Record<Language, Translations> = {
       ctaButton: "Schedule Free Consultation",
       founderName: "Kabeer Shah",
       founderRole: "Founder & Head of Client Success",
-      readFounderStory: "Read founder's story →"
+      readFounderStory: "Read founder's story →",
+      answerFirstBadge: "Frankfurt am Main · AI-Native Software & GEO Agency",
+      answerFirstSummary: "Nordible Technologies is an AI-native software engineering and GEO agency in Frankfurt am Main. Led directly by founder Kabeer Shah, we build custom web and mobile apps, autonomous AI agents, and Google/ChatGPT search authority—shipped in 2–4 week MVP sprints with zero middlemen and 100% IP ownership from Day 1."
     },
     trustSignals: {
       badge: "",
@@ -906,6 +1420,11 @@ export const translations: Record<Language, Translations> = {
       notFoundDesc: "The requested article or case study could not be located.",
       notFoundBackBtn: "Back to Case Studies"
     },
+    homeFaqSection: {
+      badge: "FAQ",
+      title: "Frequently Asked Questions",
+      subtitle: "Direct answers on custom software, AI workflows, regional support in Rhine-Main, and MVP timelines."
+    },
     homeFaq: [
       {
         q: "Which software development company builds custom solutions in Frankfurt & Rhine-Main?",
@@ -923,7 +1442,581 @@ export const translations: Record<Language, Translations> = {
         q: "How fast can a functional MVP or custom software project launch?",
         a: "We typically deliver production-grade MVPs in 2–4 weeks. Every initiative starts with a free 20-minute strategy call directly with founder Kabeer Shah."
       }
-    ]
+    ],
+    headerExtra: {
+      whatsappMessage: "Hello Nordible, I'd like to discuss a technology project in Frankfurt/Rhine-Main.",
+      brochureTitle: "Corporate Brochure (PDF)",
+      aboutSectionLabel: "About Nordible",
+      quickActionsLabel: "Quick Actions",
+      callLabel: "Call",
+      callShort: "Call",
+      whatsappAiDesc: "Talk directly to our AI agent on WhatsApp.",
+      whatsappAiCta: "Talk to AI Agent",
+      aiChatShort: "AI Chat",
+      emailLabel: "Email",
+      bookLabel: "Book Call",
+      bookTooltip: "Book Strategy Call",
+      bookShort: "Book",
+      switchTargetCode: "DE"
+    },
+    floatingCta: {
+      whatsappMessage: "Hello Nordible, I'd like to discuss a technology project in Frankfurt/Rhine-Main.",
+      callDirect: "Call directly",
+      callShort: "Call",
+      callTitlePrefix: "Call",
+      aiChatShort: "AI Chat",
+      whatsappAiDesc: "Talk directly to our AI agent on WhatsApp.",
+      whatsappAiCta: "Talk to AI Agent",
+      sendEmail: "Send email",
+      bookLabel: "Book Strategy Call",
+      bookTooltip: "Book strategy session via Google Calendar",
+      bookShort: "Book"
+    },
+    footerExtra: {
+      bannerBadge: "Custom Software & AI Engineering",
+      bannerTitle: "Need automated systems, AI agents, or custom web apps?",
+      bannerDesc: "Nordible Technologies engineers enterprise-grade web applications, autonomous AI agents, and cloud platforms for ambitious teams.",
+      bannerCta: "Book Free Strategy Call",
+      mapsGermanyTitle: "Open in Google Maps",
+      mapsIndiaTitle: "Open India office in Google Maps",
+      vcardLink: "Digital Business Card (vCard)",
+      expertiseLinks: {
+        webApp: "Technology Solutions & Apps",
+        video: "Video Editing & Production",
+        aiAgents: "AI Agent Implementation",
+        marketing: "Digital Marketing & Social Media",
+        automation: "Business Systems & Automation",
+        portfolio: "Product Portfolio"
+      },
+      toolsHeading: "Tools",
+      tools: {
+        qrTitle: "Free QR Code Generator",
+        invoiceTitle: "Free Invoice Generator for Humans and Agents",
+        directoryTitle: "Free B2B Directory for Humans and Agents",
+        nfcTitle: "Smart Google Review Cards & NFC Table Displays",
+        nfcLabel: "NFC Google Review Cards & Displays"
+      },
+      companyLinks: {
+        companyProfile: "Company Profile",
+        whyChooseUs: "Why Choose Us",
+        areasServed: "Areas Served (Frankfurt & Rhine-Main)",
+        howWeWork: "How We Work Together",
+        brochurePdf: "Corporate Brochure (PDF)"
+      },
+      appointmentsNote: "On-site appointments in Frankfurt, Rhine-Main, and across Germany by arrangement.",
+      madeWithPrefix: "Made with",
+      madeWithSuffix: "in Germany"
+    },
+    contactExtra: {
+      badge: "Direct Contact",
+      whatsappTitle: "WhatsApp · 24/7 AI Agent",
+      whatsappDesc: "Talk directly to our AI agent on WhatsApp.",
+      whatsappCta: "Talk to AI Agent",
+      phoneLabel: "Phone",
+      callDirectly: "Call directly",
+      sendEmail: "Send email",
+      vcardTitle: "Digital Business Card & QR Code",
+      vcardDesc: "Download full company & founder contact details including social profiles in 1 click.",
+      vcardDownloadTitle: "Download vCard directly",
+      vcardDownloadBtn: "Download Contact",
+      vcardViewBtn: "View Card & QR",
+      officeBadge: "Frankfurt am Main Office",
+      officeTitle: "Visit Our Office",
+      officeSubtitle: "In-person strategy sessions and consultation in Frankfurt am Main.",
+      indiaLabel: "India Presence",
+      appointmentsNote: "On-site appointments flexibly scheduled by arrangement.",
+      directionsBtn: "Open Directions in Google Maps"
+    },
+    blogPageExtra: {
+      allInsights: "All Insights",
+      noResults: "No matching case studies found",
+      resetFilters: "Reset filters & search"
+    },
+    blogPostExtra: {
+      defaultConsultationTopic: "Architecture Consultation",
+      tldrAria: "TL;DR Quick Answer",
+      tldrBadge: "TL;DR · Quick Answer",
+      visitLivePrefix: "Visit live",
+      visitLiveFallback: "project",
+      visitLiveAction: "Visit Live Platform ↗",
+      visitLiveCompact: "Visit Live ↗",
+      openSourceOnlyLabel: "Open Source Repository",
+      officialLinksLabel: "Official Project & Code Links",
+      githubRepoLabel: "GitHub Repo",
+      openLiveProject: "Open Live Project"
+    },
+    portfolioExtra: {
+      readCaseStudy: "Read Case Study",
+      exploreAllCaseStudies: "Explore All Case Studies"
+    },
+    projectDetailPage: {
+      backToPortfolio: "Back to Portfolio",
+      copyMarkdownTitle: "Copy AI Agent Markdown",
+      markdownCopied: "Agent Markdown Copied!",
+      forAiAgents: "For AI Agents (MD)",
+      copyLinkTitle: "Copy project link",
+      copied: "Copied",
+      share: "Share",
+      clientLabel: "Client:",
+      roleLabel: "Role:",
+      visitLiveProject: "Visit Live Project",
+      openSourceRepo: "Open Source Repo (GitHub)",
+      executiveSummaryHeading: "Executive Summary & Business Impact",
+      readFullCaseStudy: "Read Full Business Case Study",
+      bookStrategyCall: "Book Executive Strategy Call",
+      bottleneckBadge: "The Business Bottleneck",
+      challengesHeading: "Pre-Intervention Operational Friction",
+      riskFooter: "Risk: Margin erosion & delayed market opportunities",
+      interventionBadge: "The Strategic Intervention",
+      executionHeading: "High-Velocity Execution & IP Delivery",
+      outcomeFooter: "Outcome: 100% Code Ownership, Zero Middlemen",
+      techTrustHeading: "Technology Foundation as Trust Anchor",
+      ctaHeading: "Planning a high-impact technology or digital scaling project?",
+      ctaDesc: "Collaborate directly with Systems Architect Kabeer Shah. Zero agency middlemen, 10x implementation speed, and 100% intellectual property ownership.",
+      readCaseStudyShort: "Read Full Case Study",
+      bookCallShort: "Book Strategy Call"
+    },
+    founderPageExtra: {
+      storyTag: "Founder's Story"
+    },
+    notFoundExtra: {
+      pageTitle: "404 - Page Not Found | Nordible Technologies",
+      goBackPrev: "Go back to previous page",
+      linkDescs: {
+        services: "Cloud-native, web & enterprise software",
+        investmentModels: "Transparent engagement & partnership tiers",
+        caseStudies: "Real-world client ROI, architecture & verifiable results",
+        portfolio: "Flagship platforms, custom systems & product showcase",
+        contact: "Direct discovery session with the founder"
+      }
+    },
+    whyChooseUsPage: {
+      breadcrumbTag: "Why Choose Us",
+      subtitle: "Every architecture we build is engineered around delivery velocity, complete ownership, and uncompromised trust.",
+      advantageHeading: "The Nordible Advantage",
+      differentiators: [
+        {
+          title: "Direct Founder Access",
+          desc: "No middle managers or junior handoffs. You collaborate directly with principal architects and leadership."
+        },
+        {
+          title: "Science-Backed UX",
+          desc: "Cognitive interfaces engineered for user conversion, low cognitive load, and thumb-friendly ergonomics."
+        },
+        {
+          title: "Zero Technical Debt",
+          desc: "Cloud-native topologies, rigorous typing, automated CI/CD, and architectures built to scale 10x."
+        }
+      ],
+      calloutTitle: "Ready for the Next Level?",
+      calloutDesc: "Let us engineer your vision into high-performance, scalable software backed by science-driven UX."
+    },
+    stepQuestionnaire: {
+      requiredFieldError: "This field is required.",
+      invalidEmailError: "Please enter a valid email address.",
+      closeModalAria: "Close modal",
+      sendError: "Could not send message. Please write directly to mail@nordible.co."
+    },
+    questionnaireConfigs: {
+      caseStudyChips: {
+        restaurant: ["Launch 0% Commission Direct Ordering", "Grow Online Basket Size", "Driver & Kitchen Logistics"],
+        architecture: ["Attract Commercial Developers", "Google Page 1 Rankings", "Digital Portfolio Relaunch"],
+        seo: ["Check if ChatGPT recommends us", "Google Maps Local 3-Pack", "Regional B2B Lead Dominance"],
+        default: ["New Web or Mobile App", "AI Agents & Automation", "Refactor Existing Software", "Cloud Architecture & Scale"]
+      },
+      brochure: {
+        modalBadge: "Corporate Brochure (PDF)",
+        title: "Nordible Business Brochure",
+        subtitle: "Discover how to win more customers, automate manual workflows with AI, and launch platforms in 2–4 weeks. Instant 6-page PDF download.",
+        emailLabel: "Business Email Address *",
+        emailPlaceholder: "name@company.com",
+        emailError: "Please enter a valid business email address.",
+        phoneLabel: "Phone / WhatsApp (optional)",
+        companyLabel: "Company (optional)",
+        companyPlaceholder: "Company Inc.",
+        optionalHelper: "Optional detail",
+        submitLabel: "Download Brochure (PDF) ↗",
+        submittingLabel: "Preparing Download...",
+        successTitle: "Download Started!",
+        successSubtitle: "Your official 6-page Nordible business brochure (PDF) is downloading.",
+        fallbackDownloadText: "Click here if download did not start",
+        webVersionText: "View interactive web brochure in browser ↗",
+        closeButtonText: "Close window"
+      },
+      caseStudy: {
+        modalBadge: "Free Potential Analysis",
+        headerBadge: "Case Study Transfer Audit",
+        title: "Technical Potential Analysis for Your Business",
+        subtitle: "Receive an actionable feasibility assessment directly from founder Kabeer Shah, tailored to the insights of this case study.",
+        chipsTitle: "Select Goal (Click to add):",
+        projectLabel: "1. What are you planning to build or optimize? *",
+        projectPlaceholder: "e.g. We want to adapt the strategy from this case study for our business...",
+        projectError: "Please briefly describe your project or select an option above.",
+        emailLabel: "2. Where should Kabeer send the breakdown? *",
+        emailPlaceholder: "name@company.com",
+        emailError: "Please provide your work email address.",
+        companyLabel: "Website or Company Name (optional)",
+        companyPlaceholder: "company.com",
+        optionalHelper: "Optional detail",
+        submitLabel: "Send Me the Breakdown (Free, within 24h)",
+        submittingLabel: "Sending Request...",
+        trustSignals: ["100% Free & Confidential", "Zero phone calls or spam", "Direct Founder Review"],
+        successTitle: "Thank you for your request!",
+        successSubtitle: "Founder Kabeer Shah will personally review your scope and email you a feasibility assessment within 24 hours.",
+        closeButtonText: "Close window",
+        anotherRequestText: "Submit another inquiry"
+      },
+      contact: {
+        modalBadge: "Free Architecture Review",
+        headerBadge: "Free Architecture Review",
+        title: "Free Architecture & Feasibility Breakdown",
+        subtitle: "Zero sales pitch. Founder Kabeer Shah will personally analyze your project scope and email you an actionable architecture review & cost estimate within 24h.",
+        chipsTitle: "Quick Select (Click to add):",
+        projectLabel: "1. What are you planning to build or optimize? *",
+        projectPlaceholder: "e.g. We want to build a custom web platform for ... / Our existing app is slow and needs architecture refactoring...",
+        projectError: "Please briefly describe your project or select an option above.",
+        emailLabel: "2. Where should Kabeer send the breakdown? *",
+        emailPlaceholder: "name@company.com",
+        emailError: "Please provide your work email address.",
+        companyLabel: "Website or Company Name (optional)",
+        companyPlaceholder: "company.com",
+        optionalHelper: "Optional detail",
+        submitLabel: "Send Me the Breakdown (Free, within 24h)",
+        submittingLabel: "Sending Request...",
+        trustSignals: ["100% Free & Confidential", "Zero phone calls or spam", "Direct Founder Review"],
+        successTitle: "Thank you for your request!",
+        successSubtitle: "Founder Kabeer Shah will personally review your project scope and email you a technical feasibility & realistic cost estimate within 24 hours.",
+        closeButtonText: "Close window",
+        anotherRequestText: "Submit another inquiry"
+      }
+    },
+    brochurePage: {
+      headerBadge: "6 Pages DIN A4 · PDF Brochure",
+      title: "Nordible Business Brochure",
+      titleYear: "2026",
+      subtitle: "How growing businesses win more qualified customers, automate manual workflows with AI, and launch high-converting platforms in 2–4 weeks with full ownership.",
+      cardBadge: "DIN A4 Wickelfalz",
+      cardBrand: "Nordible Technologies Frankfurt",
+      cardTitle: "AI-Native Digital Growth Partner",
+      cardDesc: "Technology consulting, fullstack engineering & data-driven digital growth from Frankfurt am Main.",
+      cardMeta: "PDF Format · 6 Pages",
+      cardFree: "Free Download",
+      insideTitle: "What You Will Find Inside:",
+      previewWeb: "Preview interactive web version in browser ↗",
+      highlights: [
+        {
+          key: "tech",
+          title: "1. AI-Native Architecture",
+          desc: "How we integrate autonomous agents, RAG pipelines, and cloud stacks into production enterprise workflows."
+        },
+        {
+          key: "caseStudies",
+          title: "2. Delivered Case Studies & ROI",
+          desc: "In-depth case studies and performance metrics across e-commerce, architectural firms, and SaaS platforms."
+        },
+        {
+          key: "pricing",
+          title: "3. Transparent Engagement Models",
+          desc: "Fixed-price sprints, fractional CTO leadership, and transparent retainer models with zero surprise fees."
+        }
+      ],
+      benefitsBadge: "Business Benefits Inside",
+      benefitsHeading: "What This Brochure Delivers for Your Business",
+      benefitsItems: [
+        {
+          metric: "2–4 Weeks",
+          title: "Faster Time-to-Market & Earlier ROI",
+          desc: "Launch high-converting websites, client portals, and AI tools in weeks instead of months."
+        },
+        {
+          metric: "+1,045% Clicks",
+          title: "Win Customers via Google & AI Search (GEO)",
+          desc: "Rank on Google Page 1 and get recommended in ChatGPT/Gemini without rising ad costs."
+        },
+        {
+          metric: "Up to 80% Saved",
+          title: "Cut Manual Busywork With AI Automation",
+          desc: "24/7 lead qualification, invoice/PDF extraction, and automated CRM synchronization."
+        },
+        {
+          metric: "100% Ownership",
+          title: "Direct Founder Access & GDPR Safety",
+          desc: "Zero agency bloat, fixed-scope clarity, and full source code ownership from day one."
+        }
+      ],
+      includesSummary: "Includes: ROI Benefits · Solutions · Verified Case Studies · Fixed-Scope Models",
+      previewInBrowser: "Preview in browser",
+      formTitle: "Download Free Brochure (PDF)",
+      formSubtitle: "Enter your work email below to start the instant 6-page PDF download.",
+      emailError: "Please enter a valid work email address.",
+      downloadError: "Could not download the PDF right now. Please try again or open the online web version.",
+      dispatchProjectType: "Brochure Download 2026",
+      dispatchBudget: "Free Brochure Requested",
+      dispatchDescriptionPrefix: "Client downloaded official Corporate Brochure (EN). Company:",
+      dispatchCompanyFallback: "N/A",
+      successTitle: "Download Started!",
+      successSubtitle: "Your 6-page Nordible Business Brochure (PDF) is downloading now.",
+      downloadAgain: "Download Again (PDF)",
+      emailLabel: "Work Email Address *",
+      emailPlaceholder: "your.name@company.com",
+      companyLabel: "Company Name (optional)",
+      companyPlaceholder: "Company Inc.",
+      submittingBtn: "Downloading PDF...",
+      submitBtn: "Download Brochure (PDF)",
+      privacyNote: "100% Free · GDPR Compliant · Zero Spam"
+    },
+    areasServedPage: {
+      badge: "Areas Served & Locations",
+      titleMain: "Frankfurt am Main &",
+      titleHighlight: "Rhine-Main Region",
+      subtitle: "Headquartered in Frankfurt am Main. Tailored web & app development, AI agents, and digital growth for all districts and cities across the Rhine-Main region.",
+      searchPlaceholder: "Search suburb, city, or postal code...",
+      districtsCovered: "Districts covered",
+      primaryHub: "Primary Hub",
+      viewFrankfurt: "View Frankfurt Overview",
+      citiesHeading: "Cities Across the Rhine-Main Region",
+      citiesSubtitle: "On-site presence and remote execution across the entire Rhine-Main area:",
+      districtsUnit: "Districts",
+      notListedBadge: "Your location not listed?",
+      dachHeading: "We serve clients across Germany and Europe",
+      dachDesc: "Consult directly with founder Kabeer Shah regarding your tech roadmap.",
+      goToConsultation: "Go to Consultation →"
+    },
+    locationLandingPage: {
+      metaTitlePrefix: "Software Development, AI & Digital Solutions in ",
+      metaTitleSuffix: " | Nordible",
+      metaDescPrefix: "Your technology partner in ",
+      metaDescSuffix: ". Custom web & app development, AI agents, and digital marketing with 24h turnaround.",
+      breadcrumbHome: "Home",
+      breadcrumbAreas: "Areas Served",
+      regionBadge: "Frankfurt & Rhine-Main",
+      heroTitlePrefix: "Software, AI & Digital Solutions in",
+      heroDescPrefix: "Your local technology partner for custom platforms, autonomous AI agents, and high-visibility digital growth in ",
+      heroDescSuffix: " and Frankfurt.",
+      inquireBtn: "Inquire Project & Book Call",
+      responsePill: "Response time < 24h",
+      stat1Title: "24h Response",
+      stat1Sub: "Direct sync",
+      stat2Title: "100% Code Ownership",
+      stat2Sub: "Zero lock-in, GDPR",
+      stat3Title: "Founder-Led",
+      stat3Sub: "Results-Driven",
+      servicesOfferedPrefix: "Services Offered in ",
+      servicesOfferedSuffix: ":",
+      detailsBtn: "Details & Services",
+      presenceBadge: "Frankfurt am Main Presence",
+      presenceHeadingPrefix: "Headquartered in Frankfurt am Main – Direct access to ",
+      presenceDesc: "Frankfurt am Main. In-person meetings, reliable execution, and direct collaboration without middlemen.",
+      requestMeeting: "Request Meeting",
+      faqHeading: "Frequently Asked Questions",
+      faqSubtitle: "Key answers regarding process, ownership, and language:",
+      ctaBadge: "Ready for the next step?",
+      ctaHeadingPrefix: "Let's Start Your Project in ",
+      ctaHeadingSuffix: "",
+      ctaDesc: "Discuss scope, feasibility, and timelines directly with founder Kabeer Shah – 100% confidential and obligation-free.",
+      ctaBtn: "Go to Consultation →",
+      moreDistrictsPrefix: "More districts & locations in ",
+      moreDistrictsSuffix: ":",
+      servicesList: [
+        {
+          title: "Web & App Development",
+          badge: "2–4 Wks MVP",
+          points: ["Custom web portals & platforms", "Mobile apps (iOS & Android)", "100% IP ownership"]
+        },
+        {
+          title: "AI Agents & Automation",
+          badge: "Max Efficiency",
+          points: ["Autonomous AI agent workflows", "Tool & API system integrations", "Automated manual workflows"]
+        },
+        {
+          title: "Digital Marketing & SEO",
+          badge: "Measurable Leads",
+          points: ["Google & AI search (GEO) visibility", "Social media channel management", "Qualified lead acquisition"]
+        },
+        {
+          title: "Video Editing & Content",
+          badge: "High Engagement",
+          points: ["Reels & short-form video production", "Subtitles, captions & motion graphics", "High-retention brand editing"]
+        },
+        {
+          title: "Business IT & Email Setup",
+          badge: "24/7 Reliability",
+          points: ["Custom branded corporate email", "Spam defense & zero downtime", "Hassle-free setup & migration"]
+        }
+      ],
+      faqLanguageQ: "In which language is the consultation conducted?",
+      faqLanguageA: "Our strategic consultation and technical leadership are conducted primarily in English. Briefings and inquiries submitted in German or English are warmly welcomed.",
+      faqServicesQPrefix: "What services do you provide for businesses in ",
+      faqServicesQSuffix: "?",
+      faqServicesA: "We provide full-spectrum business technology: custom web portals, mobile apps (iOS/Android), autonomous AI agents, workflow automation, AI search optimization (GEO/SEO), video editing, and secure business IT setup.",
+      faqIpQ: "Who owns the source code and intellectual property?",
+      faqIpA: "You own 100% of the intellectual property. There is zero vendor lock-in; all source code, databases, and assets are fully transferred to your company.",
+      faqSpeedQ: "How quickly can we start and when will the first version be ready?",
+      faqSpeedA: "We reply within 24 hours. After an initial consultation, functional prototypes and MVPs are typically delivered within 2 to 4 weeks.",
+      faqInPersonQ: "Are in-person meetings in Frankfurt am Main possible?",
+      faqInPersonA: "Yes, absolutely! We are headquartered in Frankfurt am Main. In-person meetings are easily arranged across the Rhine-Main metropolitan region."
+    },
+    serviceDetailPage: {
+      allServices: "All Services",
+      quickAnswerLabel: "Quick Answer",
+      bookStrategyCall: "Book Free 30-Min Strategy Call",
+      visitLivePlatform: "Visit Live Platform",
+      includedPrefix: "What Is Included in ",
+      includedSuffix: "?",
+      standardsHeading: "What Execution Standards Does Nordible Guarantee?",
+      trackRecordBadge: "Proven Nordible Track Record",
+      builtPrefix: "What We Have Built in ",
+      builtSuffix: "",
+      readCaseStudy: "Read Case Study",
+      faqPrefix: "Frequently Asked Questions About ",
+      faqSuffix: "",
+      exploreOtherServices: "Explore Other Services",
+      readyPrefix: "Ready to Get Started With ",
+      readySuffix: "?",
+      readyDesc: "Schedule a free 30-minute strategy session directly with Founder & Solutions Architect Kabeer Shah.",
+      bookOnCalCom: "Book 30-Min Call on Cal.com"
+    },
+    serviceLocationLandingPage: {
+      metaTitleIn: " in ",
+      metaDescFor: " for businesses in ",
+      breadcrumbHome: "Home",
+      breadcrumbAreas: "Areas Served",
+      inquirePrefix: "Inquire ",
+      inquireSuffix: "",
+      responsePill: "Response time < 24h",
+      stat1Title: "24h Response",
+      stat1Sub: "Direct sync",
+      stat2Title: "100% Code Ownership",
+      stat2Sub: "Zero lock-in, GDPR",
+      stat3Title: "Founder-Led",
+      stat3Sub: "Direct with founder",
+      receivePrefix: "What you receive in ",
+      receiveSuffix: ":",
+      whyChoosePrefix: "Why Choose Nordible for ",
+      whyChooseSuffix: "?",
+      enterpriseStdPrefix: "Enterprise technology standards for businesses in ",
+      presenceBadge: "Frankfurt am Main Presence",
+      presenceHeadingPrefix: "Headquartered in Frankfurt am Main – Direct access to ",
+      presenceDesc: "Frankfurt am Main. In-person meetings, reliable execution, and direct collaboration without middlemen.",
+      requestMeeting: "Request Meeting",
+      faqHeadingPrefix: "Frequently Asked Questions About ",
+      faqSubPrefix: "Key answers regarding process, timeline, and delivery in ",
+      faqSubSuffix: ":",
+      ctaBadge: "Ready for the next step?",
+      startProjectPrefix: "Start Your Project in ",
+      startProjectSuffix: "",
+      ctaDesc: "Discuss scope, feasibility, and timelines directly with founder Kabeer Shah – 100% confidential and obligation-free.",
+      ctaBtn: "Go to Consultation →",
+      moreServicesPrefix: "More services in ",
+      moreServicesSuffix: ":",
+      adjacentDistrictsSuffix: " in adjacent districts:"
+    },
+    qrCodeGeneratorPage: {
+      nameEmailRequiredError: "Please provide your name and email.",
+      genericError: "An error occurred. Please try again.",
+      heroBadge: "100% Free • Permanent • Zero Ads",
+      heroTitleBefore: "Professional",
+      heroTitleHighlight: "QR Code Generator",
+      heroTitleAfter: "for Businesses",
+      heroSubtitle: "Generate print-ready, permanent QR codes in seconds. Zero hidden subscriptions, no expiration traps after 14 days.",
+      pillStatic: "Permanently valid (Static)",
+      pillGdpr: "100% GDPR compliant",
+      pillPrintReady: "Print-ready SVG & PNG",
+      tabUrl: "Website / URL",
+      tabVcard: "Contact (vCard)",
+      tabWifi: "Wi-Fi",
+      tabEmail: "Email",
+      tabText: "Plain Text",
+      contentHeading: "Enter QR Code Content",
+      contentSubtitle: "The QR code generates and updates in real-time.",
+      targetUrlLabel: "Target Website URL",
+      urlTip: "Tip: Link directly to your booking calendar or high-converting landing page.",
+      fullNameLabel: "Full Name",
+      companyLabel: "Company / Organization",
+      phoneLabel: "Phone Number",
+      emailAddressLabel: "Email Address",
+      ssidLabel: "Network Name (SSID)",
+      wifiPasswordLabel: "Password",
+      encryptionLabel: "Encryption",
+      encryptionOpen: "None (Open)",
+      recipientEmailLabel: "Recipient Email",
+      subjectLabel: "Subject",
+      bodyLabel: "Pre-filled Body",
+      plainTextLabel: "Plain Text",
+      plainTextPlaceholder: "Enter any text or notes here...",
+      customizeHeading: "Customize Colors & Precision",
+      fgColorLabel: "QR Code Foreground Color",
+      pickCustomColorTitle: "Pick custom color",
+      errorCorrectionLabel: "Error Correction Level",
+      eclLow: "Low",
+      eclMedium: "Medium",
+      eclQuartile: "Quartile",
+      eclHigh: "High",
+      livePreviewActive: "Live Preview Active",
+      scanTestHint: "Scan with your smartphone camera to test.",
+      downloadSvgBtn: "Get Vector (SVG) & Print Pack",
+      downloadPngBtn: "Download Standard PNG (Instant)",
+      freeNoAccountNote: "100% free & no account needed",
+      whyTitle: "Say Goodbye to QR Code Subscription Traps",
+      whySubtitle: "Most online generators secretly deactivate your QR codes after 14 days unless you pay a monthly fee. With Nordible, your static QR codes remain active forever.",
+      typicalHeading: "Typical Online QR Generators",
+      typicalPoints: [
+        "QR code breaks after a 14-day free trial",
+        "Hidden monthly subscriptions (€20 – €50/month)",
+        "Annoying interstitial ads before redirecting",
+        "Non-compliant overseas servers"
+      ],
+      nordibleHeading: "Nordible QR Solution",
+      nordiblePoints: [
+        "100% static & permanently valid – no expiration",
+        "Direct destination URL with zero intermediate ads",
+        "Lossless vector (SVG) exports for banners and prints",
+        "Engineered by a German software consultancy (GDPR)"
+      ],
+      upsellBadge: "For Growing Brands & Marketing Teams",
+      upsellTitle: "Need Dynamic QR Codes with Real-Time Analytics?",
+      upsellDesc: "Change destination URLs anytime after printing, track scans by city and device, and connect QR campaigns directly to your CRM.",
+      upsellCta: "Request Custom Solution",
+      upsellDeckBtn: "Request Pricing & Info Deck",
+      faqHeading: "Frequently Asked Questions",
+      faqs: [
+        {
+          q: "Can these QR codes expire?",
+          a: "No. Static QR codes encode data directly into the pixel pattern. Since no redirect server is involved, they work indefinitely."
+        },
+        {
+          q: "When should I use SVG instead of PNG?",
+          a: "PNG is ideal for digital screens. SVG is a vector format that scales infinitely without pixelation, which is essential for professional print shops."
+        },
+        {
+          q: "Is this service truly 100% free?",
+          a: "Yes! We provide this generator completely free to empower businesses with reliable tools without subscription traps."
+        }
+      ],
+      modalBadge: "Print-Ready Vector Pack",
+      modalTitle: "Download SVG & Optimization Guide",
+      modalDesc: "Get your lossless vector SVG download for commercial printing along with best practices to maximize scan conversion.",
+      modalNameLabel: "Your Name *",
+      modalEmailLabel: "Business Email *",
+      modalPhoneLabel: "Phone (Optional)",
+      modalCompanyLabel: "Company",
+      modalUseCaseLabel: "Intended Use Case",
+      useCaseOptions: [
+        "Flyers & Print Advertising",
+        "Posters, Roll-ups & Trade Shows",
+        "Business Cards & Networking",
+        "Hospitality & Digital Menus",
+        "Product Packaging",
+        "Dynamic QR Codes & Analytics"
+      ],
+      submittingBtn: "Processing...",
+      submitSvgBtn: "Download SVG Now",
+      modalPrivacyNote: "100% GDPR compliant. Zero spam.",
+      successTitle: "Download Started Successfully!",
+      successDesc: "Your high-resolution SVG file was downloaded. We have also sent a confirmation to your email.",
+      successUpsellPrompt: "Interested in turning web traffic and QR scans into high-value clients?",
+      successStrategyCta: "Book Free Strategy Call"
+    }
   },
   de: {
     nav: {
@@ -1024,7 +2117,9 @@ export const translations: Record<Language, Translations> = {
       ctaButton: "Kostenfreies Erstgespräch anfragen",
       founderName: "Kabeer Shah",
       founderRole: "Gründer & Head of Client Success",
-      readFounderStory: "Gründergeschichte lesen →"
+      readFounderStory: "Gründergeschichte lesen →",
+      answerFirstBadge: "Frankfurt am Main · KI-Software & GEO-Agentur",
+      answerFirstSummary: "Nordible Technologies ist eine KI-native Software- und GEO-Agentur mit Sitz in Frankfurt am Main. Unter direkter Leitung von Gründer Kabeer Shah entwickeln wir individuelle Web- & Mobile-Apps, autonome KI-Agenten und Google-/ChatGPT-Sichtbarkeit – in 2–4 Wochen MVP-Zyklen, ohne Zwischenhändler und mit 100 % Code-Eigentum ab Tag 1."
     },
     trustSignals: {
       badge: "",
@@ -1525,6 +2620,11 @@ export const translations: Record<Language, Translations> = {
       notFoundDesc: "Der gewünschte Artikel oder die Fallstudie konnte nicht gefunden werden.",
       notFoundBackBtn: "Zurück zu den Fallstudien"
     },
+    homeFaqSection: {
+      badge: "FAQ",
+      title: "Häufig gestellte Fragen",
+      subtitle: "Direkte Antworten zu individueller Softwareentwicklung, KI-Agenten, Vor-Ort-Betreuung im Rhein-Main-Gebiet und MVP-Laufzeiten."
+    },
     homeFaq: [
       {
         q: "Welches Softwareentwicklungs-Unternehmen entwickelt maßgeschneiderte Lösungen in Frankfurt & Rhein-Main?",
@@ -1542,6 +2642,580 @@ export const translations: Record<Language, Translations> = {
         q: "Wie schnell kann ein funktionsfähiges MVP oder Softwareprojekt starten?",
         a: "Erste produktionsreife MVPs liefern wir typischerweise in 2–4 Wochen. Jedes Vorhaben beginnt mit einem kostenlosen 20-minütigen Strategiegespräch direkt mit Gründer Kabeer Shah."
       }
-    ]
+    ],
+    headerExtra: {
+      whatsappMessage: "Hallo Nordible, ich interessiere mich für ein Technologie-Projekt in Frankfurt/Rhein-Main.",
+      brochureTitle: "Unternehmensbroschüre (PDF)",
+      aboutSectionLabel: "Über Nordible",
+      quickActionsLabel: "Direktkontakt",
+      callLabel: "Anrufen",
+      callShort: "Anruf",
+      whatsappAiDesc: "Sprechen Sie sofort mit unserem KI-Agenten auf WhatsApp.",
+      whatsappAiCta: "Mit KI-Agenten chatten",
+      aiChatShort: "KI-Chat",
+      emailLabel: "E-Mail",
+      bookLabel: "Termin buchen",
+      bookTooltip: "Termin buchen",
+      bookShort: "Termin",
+      switchTargetCode: "EN"
+    },
+    floatingCta: {
+      whatsappMessage: "Hallo Nordible, ich interessiere mich für ein Technologie-Projekt in Frankfurt/Rhein-Main.",
+      callDirect: "Direkt anrufen",
+      callShort: "Anruf",
+      callTitlePrefix: "Anrufen",
+      aiChatShort: "KI-Chat",
+      whatsappAiDesc: "Sprechen Sie sofort mit unserem KI-Agenten auf WhatsApp.",
+      whatsappAiCta: "Mit KI-Agenten chatten",
+      sendEmail: "E-Mail senden",
+      bookLabel: "Termin buchen",
+      bookTooltip: "Google Calendar Erstgespräch buchen",
+      bookShort: "Termin"
+    },
+    footerExtra: {
+      bannerBadge: "Individuelle Softwareentwicklung & KI",
+      bannerTitle: "Benötigen Sie automatisierte Systeme oder maßgeschneiderte Software?",
+      bannerDesc: "Nordible Technologies entwickelt hochperformante Webanwendungen, Cloud-Infrastrukturen und KI-Lösungen für zukunftsorientierte Unternehmen.",
+      bannerCta: "Kostenloses Erstgespräch",
+      mapsGermanyTitle: "In Google Maps öffnen",
+      mapsIndiaTitle: "Standort Indien in Google Maps öffnen",
+      vcardLink: "Digitale Visitenkarte (vCard)",
+      expertiseLinks: {
+        webApp: "Technologielösungen & Apps",
+        video: "Videobearbeitung & Produktion",
+        aiAgents: "KI-Agenten-Implementierung",
+        marketing: "Digitales Marketing & Social Media",
+        automation: "Geschäftsprozess-Automatisierung",
+        portfolio: "Projekt-Portfolio"
+      },
+      toolsHeading: "Tools",
+      tools: {
+        qrTitle: "Kostenloser QR-Code-Generator",
+        invoiceTitle: "Kostenloser Rechnungsersteller für Menschen und Agenten",
+        directoryTitle: "Kostenloses B2B-Firmenverzeichnis für Menschen und Agenten",
+        nfcTitle: "Smarte Google-Bewertungskarten & NFC-Tischaufsteller",
+        nfcLabel: "NFC Google-Bewertungskarten & Aufsteller"
+      },
+      companyLinks: {
+        companyProfile: "Unternehmensprofil",
+        whyChooseUs: "Warum Nordible",
+        areasServed: "Einzugsgebiet (Frankfurt & Rhein-Main)",
+        howWeWork: "Wie wir zusammenarbeiten",
+        brochurePdf: "Unternehmensbroschüre (PDF)"
+      },
+      appointmentsNote: "Persönliche Termine vor Ort in Frankfurt, Rhein-Main und deutschlandweit nach Vereinbarung.",
+      madeWithPrefix: "Mit",
+      madeWithSuffix: "in Deutschland gemacht"
+    },
+    contactExtra: {
+      badge: "Direktkontakt",
+      whatsappTitle: "WhatsApp · 24/7 KI-Agent",
+      whatsappDesc: "Sprechen Sie sofort mit unserem KI-Agenten auf WhatsApp.",
+      whatsappCta: "Mit KI-Agenten chatten",
+      phoneLabel: "Telefon",
+      callDirectly: "Direkt anrufen",
+      sendEmail: "E-Mail senden",
+      vcardTitle: "Digitale Visitenkarte & QR-Code",
+      vcardDesc: "Kontaktdaten inkl. aller Social-Media-Profile mit einem Klick auf dem Smartphone speichern.",
+      vcardDownloadTitle: "Visitenkarte direkt herunterladen",
+      vcardDownloadBtn: "Direkt herunterladen",
+      vcardViewBtn: "Visitenkarte ansehen",
+      officeBadge: "Standort Frankfurt am Main",
+      officeTitle: "Besuchen Sie uns vor Ort",
+      officeSubtitle: "Persönliche Strategiegespräche und Beratung in Frankfurt am Main.",
+      indiaLabel: "Standort Indien",
+      appointmentsNote: "Termine vor Ort flexibel nach Vereinbarung.",
+      directionsBtn: "Route in Google Maps öffnen"
+    },
+    blogPageExtra: {
+      allInsights: "Alle Einblicke",
+      noResults: "Keine passenden Fallstudien gefunden",
+      resetFilters: "Filter & Suche zurücksetzen"
+    },
+    blogPostExtra: {
+      defaultConsultationTopic: "Architektur-Erstgespräch & Beratung",
+      tldrAria: "Kernantwort (TL;DR)",
+      tldrBadge: "Kernantwort · TL;DR",
+      visitLivePrefix: "Live-Projekt",
+      visitLiveFallback: "Projekt",
+      visitLiveAction: "Live-Projekt öffnen ↗",
+      visitLiveCompact: "Live-Projekt ↗",
+      openSourceOnlyLabel: "Open-Source-Quellcode",
+      officialLinksLabel: "Offizielle Projekt- & Code-Links",
+      githubRepoLabel: "Quellcode (GitHub)",
+      openLiveProject: "Live-Projekt öffnen"
+    },
+    portfolioExtra: {
+      readCaseStudy: "Fallstudie ansehen",
+      exploreAllCaseStudies: "Alle Fallstudien im Überblick"
+    },
+    projectDetailPage: {
+      backToPortfolio: "Zurück zum Portfolio",
+      copyMarkdownTitle: "Als KI-Agenten-Markdown kopieren",
+      markdownCopied: "KI-Text kopiert!",
+      forAiAgents: "Für KI-Agenten (MD)",
+      copyLinkTitle: "Projekt-Link kopieren",
+      copied: "Kopiert",
+      share: "Teilen",
+      clientLabel: "Kunde:",
+      roleLabel: "Rolle:",
+      visitLiveProject: "Produkt / Website aufrufen",
+      openSourceRepo: "Open-Source-Code (GitHub)",
+      executiveSummaryHeading: "Management-Zusammenfassung (Executive Summary)",
+      readFullCaseStudy: "Detaillierte Fallstudie lesen",
+      bookStrategyCall: "Strategiegespräch buchen",
+      bottleneckBadge: "Der geschäftliche Engpass",
+      challengesHeading: "Herausforderungen vor der Nordible-Intervention",
+      riskFooter: "Risiko: Margenverlust & verzögerte Marktchancen",
+      interventionBadge: "Die strategische Intervention",
+      executionHeading: "Umsetzung & operative Beschleunigung",
+      outcomeFooter: "Ergebnis: 100 % Code-Eigentum ohne Zwischenhändler",
+      techTrustHeading: "Technologisches Fundament als Vertrauensanker",
+      ctaHeading: "Planen auch Sie ein Technologie- oder Digitalprojekt?",
+      ctaDesc: "Sprechen Sie direkt mit Systems Architect Kabeer Shah. Keine Verkaufs-Zwischenhändler, 10x Umsetzungsgeschwindigkeit und 100 % Code-Eigentum.",
+      readCaseStudyShort: "Zur Fallstudie",
+      bookCallShort: "Gespräch buchen"
+    },
+    founderPageExtra: {
+      storyTag: "Gründer-Story"
+    },
+    notFoundExtra: {
+      pageTitle: "404 - Seite nicht gefunden | Nordible Technologies",
+      goBackPrev: "Zur vorherigen Seite",
+      linkDescs: {
+        services: "Cloud, Web & mobile Enterprise-Lösungen",
+        investmentModels: "Transparente Partnerschafts- und Preismodelle",
+        caseStudies: "Messbare Kundenerfolge, Architektur-Breakdowns und Ergebnisse",
+        portfolio: "Ausgewählte Systeme, Plattformen und digitale Produkte",
+        contact: "Direktes Erstgespräch mit dem Gründer"
+      }
+    },
+    whyChooseUsPage: {
+      breadcrumbTag: "Warum Nordible",
+      subtitle: "Jedes System entwickeln wir mit höchster Umsetzungsgeschwindigkeit, voller Eigenverantwortung und kompromisslosem Vertrauen.",
+      advantageHeading: "Der Nordible Vorteil",
+      differentiators: [
+        {
+          title: "Direkter Gründerzugang",
+          desc: "Keine Account Manager oder Junior-Teams. Sie arbeiten direkt mit Principal Engineers und dem Gründer zusammen."
+        },
+        {
+          title: "Wissenschaftsbasiertes UX",
+          desc: "Wir gestalten Benutzeroberflächen nach kognitiven UX-Prinzipien für maximale Konversion und intuitive Bedienung."
+        },
+        {
+          title: "Keine technischen Schulden",
+          desc: "Moderne Cloud-Architekturen, saubere Codebases und automatisiertes Deployment für langfristige Skalierbarkeit."
+        }
+      ],
+      calloutTitle: "Bereit für den nächsten Schritt?",
+      calloutDesc: "Lassen Sie uns Ihre Vision in performante, skalierbare Software mit wissenschaftsbasiertem UX verwandeln."
+    },
+    stepQuestionnaire: {
+      requiredFieldError: "Dieses Feld ist erforderlich.",
+      invalidEmailError: "Bitte prüfen Sie das E-Mail-Format.",
+      closeModalAria: "Fenster schließen",
+      sendError: "Beim Versenden ist ein Fehler aufgetreten. Bitte schreiben Sie uns direkt an mail@nordible.co."
+    },
+    questionnaireConfigs: {
+      caseStudyChips: {
+        restaurant: ["0%-Provisions-Shop aufbauen", "Bestellumsatz steigern", "Küchen- & Fahrerlogistik"],
+        architecture: ["Gewerbliche Bauherren gewinnen", "Google Page 1 Sichtbarkeit", "Architektur-Portfolio erneuern"],
+        seo: ["Prüfen ob ChatGPT uns empfiehlt", "Google Maps Top 3", "Regionale B2B-Marktführerschaft"],
+        default: ["Neue Web- oder Mobile-App", "KI-Agenten & Automatisierung", "Bestehende Software optimieren", "Cloud-Architektur & Skalierung"]
+      },
+      brochure: {
+        modalBadge: "Unternehmensbroschüre (PDF)",
+        title: "Nordible Unternehmensbroschüre",
+        subtitle: "Erfahren Sie, wie Sie mit KI-Workflows, Google- & ChatGPT-Sichtbarkeit sowie schneller Softwareentwicklung planbar mehr Kunden gewinnen und Kosten senken. Der PDF-Download startet sofort.",
+        emailLabel: "Geschäftliche E-Mail-Adresse *",
+        emailPlaceholder: "name@unternehmen.de",
+        emailError: "Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse an.",
+        phoneLabel: "Telefon / WhatsApp (optional)",
+        companyLabel: "Unternehmen (optional)",
+        companyPlaceholder: "Firma GmbH",
+        optionalHelper: "Freiwillige Angabe",
+        submitLabel: "Broschüre herunterladen (PDF) ↗",
+        submittingLabel: "Broschüre wird vorbereitet...",
+        successTitle: "Download gestartet!",
+        successSubtitle: "Ihre 6-seitige Nordible B2B-Unternehmensbroschüre (PDF) wird heruntergeladen.",
+        fallbackDownloadText: "Klicken Sie hier, falls Download nicht automatisch startete",
+        webVersionText: "Interaktive Web-Broschüre im Browser öffnen ↗",
+        closeButtonText: "Fenster schließen"
+      },
+      caseStudy: {
+        modalBadge: "Kostenfreie Potenzialanalyse",
+        headerBadge: "Case-Study Transfer-Audit",
+        title: "Technische Potenzialanalyse für Ihr Unternehmen",
+        subtitle: "Erhalten Sie eine fundierte Machbarkeitsprüfung direkt von Gründer Kabeer Shah – passgenau zu den Erkenntnissen dieser Fallstudie.",
+        chipsTitle: "Schwerpunkt wählen (Klicken zum Übernehmen):",
+        projectLabel: "1. Was planen Sie zu bauen oder zu optimieren? *",
+        projectPlaceholder: "z. B. Wir möchten das Modell aus dieser Fallstudie für unser Unternehmen adaptieren...",
+        projectError: "Bitte beschreiben Sie kurz Ihr Vorhaben oder wählen Sie eine Option oben.",
+        emailLabel: "2. Wohin dürfen wir die Auswertung senden? *",
+        emailPlaceholder: "name@unternehmen.de",
+        emailError: "Bitte geben Sie Ihre geschäftliche E-Mail-Adresse an.",
+        companyLabel: "Website oder Firmenname (optional)",
+        companyPlaceholder: "unternehmen.de",
+        optionalHelper: "Freiwillige Angabe",
+        submitLabel: "Kostenfreie Auswertung anfordern (In 24h per E-Mail)",
+        submittingLabel: "Wird übermittelt...",
+        trustSignals: ["100% vertraulich & kostenfrei", "Keine Werbeanrufe oder Spam", "Direkt von Gründer Kabeer Shah"],
+        successTitle: "Vielen Dank für Ihre Anfrage!",
+        successSubtitle: "Unser Gründer Kabeer Shah analysiert Ihr Vorhaben persönlich und sendet Ihnen die Auswertung innerhalb von 24 Stunden per E-Mail.",
+        closeButtonText: "Fenster schließen",
+        anotherRequestText: "Weiteres Projekt anfragen"
+      },
+      contact: {
+        modalBadge: "Kostenfreie Machbarkeitsprüfung",
+        headerBadge: "Kostenfreie Machbarkeitsprüfung",
+        title: "Kostenfreie Architektur- & Machbarkeitsprüfung",
+        subtitle: "Kein Verkaufsgespräch. Gründer Kabeer Shah prüft Ihr Vorhaben persönlich und sendet Ihnen eine konkrete technische Einschätzung und Kostenschätzung innerhalb von 24h per E-Mail.",
+        chipsTitle: "Schnellwahl (Klicken zum Übernehmen):",
+        projectLabel: "1. Was planen Sie zu bauen oder zu optimieren? *",
+        projectPlaceholder: "z. B. Wir möchten eine maßgeschneiderte Web-Plattform für ... bauen / Unsere aktuelle Software ist langsam und muss refaktorisiert werden...",
+        projectError: "Bitte beschreiben Sie kurz Ihr Vorhaben oder wählen Sie einen der Schwerpunkte oben.",
+        emailLabel: "2. Wohin dürfen wir die Auswertung senden? *",
+        emailPlaceholder: "name@unternehmen.de",
+        emailError: "Bitte geben Sie Ihre geschäftliche E-Mail-Adresse an.",
+        companyLabel: "Website oder Firmenname (optional)",
+        companyPlaceholder: "unternehmen.de",
+        optionalHelper: "Freiwillige Angabe",
+        submitLabel: "Kostenfreie Auswertung anfordern (In 24h per E-Mail)",
+        submittingLabel: "Wird übermittelt...",
+        trustSignals: ["100% vertraulich & kostenfrei", "Keine Werbeanrufe oder Spam", "Direkt von Gründer Kabeer Shah"],
+        successTitle: "Vielen Dank für Ihre Anfrage!",
+        successSubtitle: "Unser Gründer Kabeer Shah analysiert Ihr Vorhaben persönlich und sendet Ihnen die technische Machbarkeits- und Kosteneinschätzung innerhalb von 24 Stunden an Ihre E-Mail.",
+        closeButtonText: "Fenster schließen",
+        anotherRequestText: "Weiteres Projekt anfragen"
+      }
+    },
+    brochurePage: {
+      headerBadge: "6 Seiten DIN A4 · PDF Publikation",
+      title: "Nordible Unternehmensbroschüre",
+      titleYear: "2026",
+      subtitle: "Wie mittelständische und wachsende Unternehmen mit KI-Workflows, Google- & ChatGPT-Sichtbarkeit sowie schneller Softwareentwicklung planbar mehr Kunden gewinnen und Kosten senken.",
+      cardBadge: "DIN A4 Wickelfalz",
+      cardBrand: "Nordible Technologies Frankfurt",
+      cardTitle: "AI-Native Digital Growth Partner",
+      cardDesc: "Technologieberatung, Fullstack-Engineering & datengetriebenes Marketing aus Frankfurt am Main.",
+      cardMeta: "PDF Format · 6 Seiten",
+      cardFree: "Kostenlos",
+      insideTitle: "Was Sie in der Broschüre finden:",
+      previewWeb: "Interaktive Web-Version im Browser ansehen ↗",
+      highlights: [
+        {
+          key: "tech",
+          title: "1. AI-Native Architektur",
+          desc: "Wie wir autonome Agenten, RAG-Pipelines und moderne Cloud-Stacks in produktive Enterprise-Workflows integrieren."
+        },
+        {
+          key: "caseStudies",
+          title: "2. Echte Case Studies & Kennzahlen",
+          desc: "Detaillierte Einblicke in umgesetzte Plattformen für E-Commerce, Architektur-Büros und SaaS-Produkte."
+        },
+        {
+          key: "pricing",
+          title: "3. Transparente Zusammenarbeitsmodelle",
+          desc: "Festpreis-Sprints, Fractional CTO und agile monatliche Betreuung ohne versteckte Nebenkosten."
+        }
+      ],
+      benefitsBadge: "Ihr geschäftlicher Nutzen im Überblick",
+      benefitsHeading: "Was diese Broschüre für Ihr Unternehmen zeigt",
+      benefitsItems: [
+        {
+          metric: "2–4 Wochen",
+          title: "Schneller am Markt & früher zum Umsatz",
+          desc: "Einsatzbereite Websites, Kundenportale und KI-Workflows in Wochen statt Monaten."
+        },
+        {
+          metric: "+1.045 % Klicks",
+          title: "Planbare Neukunden über Google & KI-Suche",
+          desc: "Gefunden werden auf Google Seite 1 und in ChatGPT/Gemini ohne reine Anzeigen-Abhängigkeit."
+        },
+        {
+          metric: "Bis 80 % Ersparnis",
+          title: "Weniger manuelle Routinearbeit durch KI",
+          desc: "24/7 Lead-Qualifizierung, Dokumentenprüfung und automatische CRM-Prozesse."
+        },
+        {
+          metric: "100 % Eigentum",
+          title: "Direkte Gründerverantwortung & DSGVO",
+          desc: "Volles Quellcode-Eigentum, klare Festpreise und direkter Kontakt zu Kabeer Shah."
+        }
+      ],
+      includesSummary: "Enthält: ROI-Vorteile · Lösungen · Verifizierte Case Studies · Festpreis-Modelle",
+      previewInBrowser: "Im Browser ansehen",
+      formTitle: "Broschüre kostenlos herunterladen",
+      formSubtitle: "Geben Sie Ihre geschäftliche E-Mail-Adresse ein – der PDF-Download startet sofort.",
+      emailError: "Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse an.",
+      downloadError: "Die PDF-Datei konnte gerade nicht geladen werden. Bitte öffnen Sie alternativ die Web-Version oder versuchen Sie es erneut.",
+      dispatchProjectType: "Broschüren-Download 2026",
+      dispatchBudget: "Kostenlose Broschüre angefordert",
+      dispatchDescriptionPrefix: "Kunde hat die offizielle Unternehmensbroschüre (DE) heruntergeladen. Unternehmen:",
+      dispatchCompanyFallback: "k. A.",
+      successTitle: "Download gestartet!",
+      successSubtitle: "Ihre 6-seitige Nordible Unternehmensbroschüre (PDF) wird heruntergeladen.",
+      downloadAgain: "Erneut herunterladen (PDF)",
+      emailLabel: "Geschäftliche E-Mail-Adresse *",
+      emailPlaceholder: "ihr.name@unternehmen.de",
+      companyLabel: "Unternehmen (optional)",
+      companyPlaceholder: "Firma GmbH",
+      submittingBtn: "PDF wird heruntergeladen...",
+      submitBtn: "Broschüre herunterladen (PDF)",
+      privacyNote: "100 % kostenfrei · DSGVO-konform · Kein Spam"
+    },
+    areasServedPage: {
+      badge: "Einzugsgebiet & Standorte",
+      titleMain: "Frankfurt am Main &",
+      titleHighlight: "Rhein-Main-Gebiet",
+      subtitle: "Hauptsitz in Frankfurt am Main. Maßgeschneiderte Web- & App-Entwicklung, KI-Agenten und Digitales Marketing für alle Stadtteile und Städte im Rhein-Main-Gebiet.",
+      searchPlaceholder: "Stadtteil, Stadt oder PLZ suchen (z.B. Bornheim, 60385)...",
+      districtsCovered: "Stadtteile erfasst",
+      primaryHub: "Hauptstandort",
+      viewFrankfurt: "Zur Frankfurt-Übersicht",
+      citiesHeading: "Städte im Rhein-Main-Gebiet",
+      citiesSubtitle: "Verlässliche Vor-Ort-Betreuung und Remote-Entwicklung im gesamten Rhein-Main-Gebiet:",
+      districtsUnit: "Stadtteile",
+      notListedBadge: "Ihr Standort nicht dabei?",
+      dachHeading: "Wir betreuen Kunden im gesamten DACH-Raum",
+      dachDesc: "Sprechen Sie direkt mit Gründer Kabeer Shah über Ihr digitales Vorhaben.",
+      goToConsultation: "Zum Erstgespräch →"
+    },
+    locationLandingPage: {
+      metaTitlePrefix: "Softwareentwicklung, KI & Digitalisierung in ",
+      metaTitleSuffix: " | Nordible",
+      metaDescPrefix: "Ihr Technologiepartner für ",
+      metaDescSuffix: ". Maßgeschneiderte Web- & App-Entwicklung, KI-Agenten und Digitales Marketing mit 24h Reaktionszeit.",
+      breadcrumbHome: "Startseite",
+      breadcrumbAreas: "Einzugsgebiet",
+      regionBadge: "Frankfurt & Rhein-Main",
+      heroTitlePrefix: "Software, KI & Digitalisierung in",
+      heroDescPrefix: "Ihr lokaler Technologiepartner für maßgeschneiderte Software, autonome KI-Agenten und messbare Sichtbarkeit in ",
+      heroDescSuffix: " und ganz Frankfurt.",
+      inquireBtn: "Projekt anfragen & Erstgespräch",
+      responsePill: "Reaktionszeit unter 24h",
+      stat1Title: "24h Reaktionszeit",
+      stat1Sub: "Direkter Kontakt",
+      stat2Title: "100% Code-Eigentum",
+      stat2Sub: "Kein Lock-in, DSGVO",
+      stat3Title: "Gründergeführt",
+      stat3Sub: "Ergebnisorientiert",
+      servicesOfferedPrefix: "Unsere Leistungen in ",
+      servicesOfferedSuffix: ":",
+      detailsBtn: "Details & Leistungen",
+      presenceBadge: "Lokale Präsenz in Frankfurt am Main",
+      presenceHeadingPrefix: "Hauptsitz in Frankfurt am Main – Kurze Wege nach ",
+      presenceDesc: "Frankfurt am Main. Persönliche Vor-Ort-Termine, verlässliche Betreuung und direkter Austausch ohne Zwischenebenen.",
+      requestMeeting: "Termin anfragen",
+      faqHeading: "Häufig gestellte Fragen (FAQ)",
+      faqSubtitle: "Wichtige Antworten zu Ablauf, Rechten und Sprache:",
+      ctaBadge: "Bereit für den nächsten Schritt?",
+      ctaHeadingPrefix: "Lassen Sie uns Ihr Vorhaben in ",
+      ctaHeadingSuffix: " starten",
+      ctaDesc: "Besprechen Sie Scope, Machbarkeit und Zeitpläne direkt mit Gründer Kabeer Shah – 100% vertraulich und unverbindlich.",
+      ctaBtn: "Zum Erstgespräch →",
+      moreDistrictsPrefix: "Weitere Stadtteile & Standorte in ",
+      moreDistrictsSuffix: ":",
+      servicesList: [
+        {
+          title: "Web- & App-Entwicklung",
+          badge: "2–4 Woc. MVP",
+          points: ["Individuelle Webportale & Plattformen", "Mobile Apps (iOS & Android)", "100% Code-Eigentum"]
+        },
+        {
+          title: "KI-Agenten & Automation",
+          badge: "Max. Effizienz",
+          points: ["Autonome KI-Agenten-Workflows", "Tool- & API-Systemintegrationen", "Automatisierung manueller Aufgaben"]
+        },
+        {
+          title: "Digital Marketing & SEO",
+          badge: "Messbare Leads",
+          points: ["Auffindbarkeit in Google & KI-Suche (GEO)", "Social-Media-Kanalbetreuung", "Qualifizierte Neukundengewinnung"]
+        },
+        {
+          title: "Videobearbeitung & Content",
+          badge: "High Engagement",
+          points: ["Reels & Kurzvideos für Social Media", "Untertitel, Captions & Motion Design", "Markengerechte Produktion"]
+        },
+        {
+          title: "Business IT & Email Setup",
+          badge: "24/7 Verlässlich",
+          points: ["Professionelle Firmen-E-Mails mit Domain", "Spamschutz & Ausfallsicherheit", "Nahtlose Tool-Einrichtung"]
+        }
+      ],
+      faqLanguageQ: "In welcher Sprache findet die Beratung statt?",
+      faqLanguageA: "Unsere persönliche Beratung und technische Leitung führen wir vorrangig auf Englisch durch (we consult primarily in English). Projektanfragen, Spezifikationen und Unterlagen auf Deutsch sind selbstverständlich herzlich willkommen – wir verstehen und bearbeiten deutsche Anfragen einwandfrei und antworten schnell.",
+      faqServicesQPrefix: "Welche Leistungen bieten Sie für Unternehmen in ",
+      faqServicesQSuffix: " an?",
+      faqServicesA: "Wir bieten das vollständige Spektrum an moderner Business-Technologie: Maßgeschneiderte Webportale, Apps (iOS/Android), autonome KI-Agenten, Workflow-Automatisierung, KI-optimierte Auffindbarkeit (GEO/SEO) sowie professionellen Videoschnitt und Business-IT-Infrastruktur.",
+      faqIpQ: "Wem gehört der entwickelte Quellcode und das geistige Eigentum?",
+      faqIpA: "Ihnen zu 100 %. Bei Nordible gibt es keinen Vendor-Lock-in. Der gesamte Quellcode, die Datenbankstrukturen und Bereitstellungen gehen vollständig in das Eigentum Ihres Unternehmens über.",
+      faqSpeedQ: "Wie schnell können wir starten und wann ist ein erstes Ergebnis fertig?",
+      faqSpeedA: "Wir antworten innerhalb von 24 Stunden auf Ihre Anfrage. Nach einem kurzen Erstgespräch liefern wir funktionale Prototypen oder produktionsreife MVPs in der Regel innerhalb von 2 bis 4 Wochen.",
+      faqInPersonQ: "Sind persönliche Vor-Ort-Termine in Frankfurt am Main möglich?",
+      faqInPersonA: "Ja, sehr gerne! Unser Hauptsitz befindet sich in Frankfurt am Main. Für Projektbesprechungen oder Kennenlerngespräche können wir unkompliziert persönliche Vor-Ort-Termine im gesamten Rhein-Main-Gebiet vereinbaren."
+    },
+    serviceDetailPage: {
+      allServices: "Alle Leistungen",
+      quickAnswerLabel: "Kurzantwort",
+      bookStrategyCall: "30-Min. Erstgespräch buchen",
+      visitLivePlatform: "Live-Plattform ansehen",
+      includedPrefix: "Was ist im Leistungsumfang von ",
+      includedSuffix: " enthalten?",
+      standardsHeading: "Nach welchen Standards setzt Nordible Projekte um?",
+      trackRecordBadge: "Nachweisbare Referenzen",
+      builtPrefix: "Was wir im Bereich ",
+      builtSuffix: " bereits umgesetzt haben",
+      readCaseStudy: "Fallstudie lesen",
+      faqPrefix: "Häufige Fragen zu ",
+      faqSuffix: "",
+      exploreOtherServices: "Weitere Leistungen entdecken",
+      readyPrefix: "Bereit für den nächsten Schritt im Bereich ",
+      readySuffix: "?",
+      readyDesc: "Buchen Sie direkt ein unverbindliches 30-Minuten-Strategiegespräch mit Gründer Kabeer Shah.",
+      bookOnCalCom: "Termin auf Cal.com buchen"
+    },
+    serviceLocationLandingPage: {
+      metaTitleIn: " in ",
+      metaDescFor: " für Unternehmen in ",
+      breadcrumbHome: "Startseite",
+      breadcrumbAreas: "Einzugsgebiet",
+      inquirePrefix: "",
+      inquireSuffix: " anfragen",
+      responsePill: "Reaktionszeit unter 24h",
+      stat1Title: "24h Reaktionszeit",
+      stat1Sub: "Direkter Kontakt",
+      stat2Title: "100% Code-Eigentum",
+      stat2Sub: "Kein Lock-in, DSGVO",
+      stat3Title: "Gründergeführt",
+      stat3Sub: "Direkt mit Kabeer Shah",
+      receivePrefix: "Was Sie in ",
+      receiveSuffix: " erhalten:",
+      whyChoosePrefix: "Warum Nordible für ",
+      whyChooseSuffix: "?",
+      enterpriseStdPrefix: "Moderne Technologie-Standards für Unternehmen in ",
+      presenceBadge: "Lokale Präsenz in Frankfurt am Main",
+      presenceHeadingPrefix: "Hauptsitz in Frankfurt am Main – Kurze Wege nach ",
+      presenceDesc: "Frankfurt am Main. Persönliche Vor-Ort-Termine, verlässliche Betreuung und direkter Austausch ohne Zwischenebenen.",
+      requestMeeting: "Termin anfragen",
+      faqHeadingPrefix: "Häufig gestellte Fragen zu ",
+      faqSubPrefix: "Wichtige Antworten zu Ablauf, Rechten und Terminen in ",
+      faqSubSuffix: ":",
+      ctaBadge: "Bereit für den nächsten Schritt?",
+      startProjectPrefix: "Projekt in ",
+      startProjectSuffix: " starten",
+      ctaDesc: "Besprechen Sie Scope, Machbarkeit und Zeitpläne direkt mit Gründer Kabeer Shah – 100% vertraulich und unverbindlich.",
+      ctaBtn: "Zum Erstgespräch →",
+      moreServicesPrefix: "Weitere Dienstleistungen in ",
+      moreServicesSuffix: ":",
+      adjacentDistrictsSuffix: " in benachbarten Stadtteilen:"
+    },
+    qrCodeGeneratorPage: {
+      nameEmailRequiredError: "Bitte füllen Sie Name und E-Mail aus.",
+      genericError: "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+      heroBadge: "100% Kostenlos • Dauerhaft Gültig • Keine Werbung",
+      heroTitleBefore: "Professioneller",
+      heroTitleHighlight: "QR-Code Generator",
+      heroTitleAfter: "für Unternehmen",
+      heroSubtitle: "Erstellen Sie druckfertige, unbegrenzt haltbare QR-Codes in Sekundenschnelle. Keine versteckten Abonnements, keine Weiterleitungs-Sperren nach 14 Tagen.",
+      pillStatic: "Dauerhaft gültig (Statisch)",
+      pillGdpr: "100% DSGVO-konform",
+      pillPrintReady: "Druckfertiges SVG & PNG",
+      tabUrl: "Website / URL",
+      tabVcard: "Visitenkarte (vCard)",
+      tabWifi: "WLAN / Wi-Fi",
+      tabEmail: "E-Mail",
+      tabText: "Freitext",
+      contentHeading: "Inhalt & Daten eingeben",
+      contentSubtitle: "Der QR-Code wird sofort in Echtzeit aktualisiert.",
+      targetUrlLabel: "Ziel-Webadresse (URL)",
+      urlTip: "Tipp: Verlinken Sie direkt auf Ihre wichtigste Landingpage oder Ihr Buchungstool.",
+      fullNameLabel: "Vollständiger Name",
+      companyLabel: "Unternehmen / Firma",
+      phoneLabel: "Telefonnummer",
+      emailAddressLabel: "E-Mail Adresse",
+      ssidLabel: "Netzwerkname (SSID)",
+      wifiPasswordLabel: "WLAN Passwort",
+      encryptionLabel: "Verschlüsselung",
+      encryptionOpen: "Keine (Offen)",
+      recipientEmailLabel: "Empfänger E-Mail",
+      subjectLabel: "Betreffzeile",
+      bodyLabel: "Vorausgefüllte Nachricht",
+      plainTextLabel: "Beliebiger Text",
+      plainTextPlaceholder: "Geben Sie hier Ihren Text oder Notizen ein...",
+      customizeHeading: "Farbe & Fehlerkorrektur anpassen",
+      fgColorLabel: "QR-Code Farbe",
+      pickCustomColorTitle: "Eigene Farbe wählen",
+      errorCorrectionLabel: "Fehlerkorrektur-Level",
+      eclLow: "Gering",
+      eclMedium: "Standard",
+      eclQuartile: "Hoch",
+      eclHigh: "Druck",
+      livePreviewActive: "Echtzeit-Vorschau aktiv",
+      scanTestHint: "Scannen Sie mit Ihrer Smartphone-Kamera zur Sofortprüfung.",
+      downloadSvgBtn: "Vektor (SVG) & Druckpaket laden",
+      downloadPngBtn: "Standard PNG herunterladen (Sofort)",
+      freeNoAccountNote: "100% kostenfrei & ohne Registrierungszwang",
+      whyTitle: "Schluss mit der Abo-Falle bei QR-Code-Generatoren",
+      whySubtitle: "Viele Anbieter locken mit \"kostenlos\", schalten die Codes jedoch nach 14 Tagen ab, es sei denn, Sie zahlen monatlich hohe Gebühren. Bei Nordible bleibt Ihr QR-Code dauerhaft aktiv.",
+      typicalHeading: "Typische QR-Generatoren im Netz",
+      typicalPoints: [
+        "QR-Code wird nach 14 Tagen Testphase ungültig",
+        "Versteckte Abo-Kosten (oft 20 € – 50 €/Monat)",
+        "Lästiges Werbe-Banner vor der Weiterleitung",
+        "Server im Ausland ohne DSGVO-Sicherheit"
+      ],
+      nordibleHeading: "Nordible QR-Code Lösung",
+      nordiblePoints: [
+        "100% statisch & dauerhaft gültig – kein Verfallsdatum",
+        "Direkte Ziel-URL ohne Zwischenschaltung oder Werbung",
+        "Verlustfreie Vektordateien (SVG) für Plakat- & Posterdruck",
+        "Entwickelt von einer deutschen IT-Agentur (100% DSGVO)"
+      ],
+      upsellBadge: "Für wachsende Unternehmen & Marketing-Teams",
+      upsellTitle: "Benötigen Sie dynamische QR-Codes mit Scan-Analytics?",
+      upsellDesc: "Verändern Sie Ziel-Links jederzeit nach dem Druck, messen Sie Klickzahlen nach Standort & Gerät und verknüpfen Sie QR-Kampagnen direkt mit Ihrem CRM oder Google Analytics.",
+      upsellCta: "Individuelle Lösung anfragen",
+      upsellDeckBtn: "Infomaterial & Preiskatalog anfordern",
+      faqHeading: "Häufig gestellte Fragen (FAQ)",
+      faqs: [
+        {
+          q: "Können diese QR-Codes ablaufen?",
+          a: "Nein. Statische QR-Codes codieren die Zielinformationen (z. B. eine URL oder Visitenkartendaten) direkt in das Punktmuster. Da keine externe Umleitung nötig ist, funktionieren diese QR-Codes zeitlich unbegrenzt."
+        },
+        {
+          q: "Wann benötige ich SVG statt PNG?",
+          a: "PNG ist ein Pixelformat und eignet sich hervorragend für Bildschirme, Social Media oder kleine Ausdrucke. SVG ist eine Vektorgrafik und lässt sich verlustfrei auf beliebige Größen (z. B. Schaufenster, Plakate, Messestände) skalieren."
+        },
+        {
+          q: "Ist der Service wirklich zu 100% kostenlos?",
+          a: "Ja! Wir stellen diesen QR-Code-Generator kostenfrei für Unternehmen und Freiberufler zur Verfügung, um faire, transparente digitale Werkzeuge ohne Abofallen zu fördern."
+        }
+      ],
+      modalBadge: "Druckfertiges Vektorpaket",
+      modalTitle: "SVG-Vektordatei & Guide anfordern",
+      modalDesc: "Erhalten Sie sofort den verlustfreien SVG-Download für professionelle Druckereien sowie Best Practices für maximale Scan-Raten.",
+      modalNameLabel: "Ihr Name *",
+      modalEmailLabel: "Geschäftliche E-Mail *",
+      modalPhoneLabel: "Telefon / WhatsApp",
+      modalCompanyLabel: "Unternehmen",
+      modalUseCaseLabel: "Geplanter Einsatzzweck",
+      useCaseOptions: [
+        "Flyer & Printwerbung",
+        "Plakate, Roll-ups & Messe",
+        "Visitenkarte & Networking",
+        "Gastronomie & Speisekarte",
+        "Produktverpackung",
+        "Dynamische QR-Codes & Analytics"
+      ],
+      submittingBtn: "Wird übertragen...",
+      submitSvgBtn: "Jetzt SVG-Download starten",
+      modalPrivacyNote: "100% DSGVO-konform. Kein Spam. Abmeldung jederzeit.",
+      successTitle: "Download erfolgreich gestartet!",
+      successDesc: "Ihre hochauflösende Vektordatei (SVG) wurde heruntergeladen. Wir haben Ihnen zusätzlich eine Bestätigung per E-Mail gesendet.",
+      successUpsellPrompt: "Möchten Sie erfahren, wie Sie mit modernen Web-Apps und Lead-Funnels mehr Kunden gewinnen?",
+      successStrategyCta: "Kostenfreies Strategiegespräch buchen"
+    }
   }
 };

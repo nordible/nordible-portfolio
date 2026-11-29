@@ -23,6 +23,8 @@ import ServiceLocationLandingPage from '@/components/ServiceLocationLandingPage'
 import ServiceDetailPage from '@/components/ServiceDetailPage';
 import ProjectDetailPage from '@/components/ProjectDetailPage';
 import { getAllProjects, getProject } from '@/data/portfolioProjects';
+import { buildServiceSchemaGraph } from '@/lib/serviceSchema';
+import { buildArticleSchemaGraph } from '@/lib/articleSchema';
 
 export function generateStaticParams() {
   const slugs: Array<{ slug: string[] }> = [
@@ -112,14 +114,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
   }
 
-  if (slug.length === 2 && (slug[0] === 'case-studies' || slug[0] === 'fallstudien')) {
+  if (slug.length === 2 && (slug[0] === 'blog' || slug[0] === 'case-studies' || slug[0] === 'fallstudien')) {
     const article = articlesBySlug[slug[1]]?.en || articlesBySlug[slug[1]]?.de;
     if (article) {
+      const canonicalPath =
+        slug[0] === 'blog' ? `/en/blog/${slug[1]}` : `/en/case-studies/${slug[1]}`;
       return {
         title: `${article.title} | Nordible Technologies`,
-        description: article.introParagraphs?.[0],
+        description: article.tldr || article.introParagraphs?.[0],
         alternates: {
-          canonical: `/en/case-studies/${slug[1]}`,
+          canonical: canonicalPath,
         },
       };
     }
@@ -191,10 +195,19 @@ export default async function EnPage({ params }: { params: Promise<{ slug: strin
   if (slug.length === 2 && slug[0] === 'services') {
     const srv = getService(slug[1]);
     if (srv) {
+      const serviceGraph = buildServiceSchemaGraph(srv, 'en');
       return (
-        <RouteClientWrapper>
-          <ServiceDetailPage slug={srv.slug} />
-        </RouteClientWrapper>
+        <>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(serviceGraph).replace(/</g, '\\u003c'),
+            }}
+          />
+          <RouteClientWrapper>
+            <ServiceDetailPage slug={srv.slug} lang="en" />
+          </RouteClientWrapper>
+        </>
       );
     }
     notFound();
@@ -202,10 +215,24 @@ export default async function EnPage({ params }: { params: Promise<{ slug: strin
 
   if (slug.length === 2 && slug[0] === 'blog') {
     const articleSlug = slug[1];
+    const article = articlesBySlug[articleSlug]?.en || articlesBySlug[articleSlug]?.de;
+    const articleGraph = article
+      ? buildArticleSchemaGraph(article, 'en', `/en/blog/${articleSlug}`)
+      : null;
     return (
-      <RouteClientWrapper>
-        <BlogPost slug={articleSlug} />
-      </RouteClientWrapper>
+      <>
+        {articleGraph && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(articleGraph).replace(/</g, '\\u003c'),
+            }}
+          />
+        )}
+        <RouteClientWrapper>
+          <BlogPost slug={articleSlug} />
+        </RouteClientWrapper>
+      </>
     );
   }
 
@@ -223,10 +250,24 @@ export default async function EnPage({ params }: { params: Promise<{ slug: strin
 
   if (slug.length === 2 && (slug[0] === 'case-studies' || slug[0] === 'fallstudien')) {
     const articleSlug = slug[1];
+    const article = articlesBySlug[articleSlug]?.en || articlesBySlug[articleSlug]?.de;
+    const articleGraph = article
+      ? buildArticleSchemaGraph(article, 'en', `/en/case-studies/${articleSlug}`)
+      : null;
     return (
-      <RouteClientWrapper>
-        <BlogPost slug={articleSlug} />
-      </RouteClientWrapper>
+      <>
+        {articleGraph && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(articleGraph).replace(/</g, '\\u003c'),
+            }}
+          />
+        )}
+        <RouteClientWrapper>
+          <BlogPost slug={articleSlug} />
+        </RouteClientWrapper>
+      </>
     );
   }
 
