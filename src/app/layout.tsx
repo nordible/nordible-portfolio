@@ -53,7 +53,14 @@ export const metadata: Metadata = {
     url: 'https://nordible.co/',
     title: 'Nordible Technologies | Technology Solutions, AI Agents & Digital Marketing',
     description: 'AI-native business technology partner in Frankfurt am Main. Tailored technology solutions, AI agents, video editing, and social media management.',
-    images: [{ url: 'https://nordible.co/images/og-image.png' }],
+    images: [
+      {
+        url: 'https://nordible.co/images/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Nordible Technologies | Technology Solutions, AI Agents & Digital Marketing',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
