@@ -5,6 +5,7 @@ import FounderPage from '@/components/FounderPage';
 import InvestmentModelsPage from '@/components/InvestmentModelsPage';
 import CompanyProfilePage from '@/components/CompanyProfilePage';
 import WhyChooseUsPage from '@/components/WhyChooseUsPage';
+import FaqPage from '@/components/FaqPage';
 import BlogPage from '@/components/BlogPage';
 import BlogPost from '@/components/BlogPost';
 import BrochurePage from '@/components/BrochurePage';
@@ -32,6 +33,7 @@ export function generateStaticParams() {
     { slug: ['investment-models'] },
     { slug: ['company-profile'] },
     { slug: ['why-choose-us'] },
+    { slug: ['faq'] },
     { slug: ['blog'] },
     { slug: ['standorte'] },
     { slug: ['qr-code-generator'] },
@@ -86,6 +88,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (path === 'brochure') {
     title = 'Nordible Corporate Monograph 2026 | Free B2B Download';
     description = 'Download the official Nordible Technologies corporate monograph: Enterprise architectures, AI pipelines, case studies, and transparent engagement models.';
+  } else if (path === 'faq') {
+    title = 'Frequently Asked Questions (FAQ) | Nordible Technologies';
+    description = 'Clear answers on data-driven customer acquisition, AI search visibility, ROI tracking, pricing, and getting started in 30 days.';
   }
 
   if (slug.length === 2 && slug[0] === 'services') {
@@ -172,6 +177,7 @@ export default async function EnPage({ params }: { params: Promise<{ slug: strin
   if (path === 'investment-models') return <RouteClientWrapper><InvestmentModelsPage /></RouteClientWrapper>;
   if (path === 'company-profile') return <RouteClientWrapper><CompanyProfilePage /></RouteClientWrapper>;
   if (path === 'why-choose-us') return <RouteClientWrapper><WhyChooseUsPage /></RouteClientWrapper>;
+  if (path === 'faq') return <RouteClientWrapper><FaqPage lang="en" /></RouteClientWrapper>;
   if (path === 'blog') return <RouteClientWrapper><BlogPage /></RouteClientWrapper>;
   if (path === 'standorte') return (
     <RouteClientWrapper>

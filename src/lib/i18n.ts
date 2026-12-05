@@ -335,6 +335,8 @@ export interface Translations {
     badge: string;
     title: string;
     subtitle: string;
+    pageSubtitle: string;
+    viewAllLabel: string;
   };
   homeFaq: Array<{ q: string; a: string }>;
   headerExtra: {
@@ -1423,24 +1425,50 @@ export const translations: Record<Language, Translations> = {
     homeFaqSection: {
       badge: "FAQ",
       title: "Frequently Asked Questions",
-      subtitle: "Direct answers on custom software, AI workflows, regional support in Rhine-Main, and MVP timelines."
+      subtitle: "The top 3 questions prospects ask before partnering with us for data-driven customer growth.",
+      pageSubtitle: "Clear, direct answers on how we help businesses win more customers through data-driven visibility, conversion systems, AI agents, and measurable ROI.",
+      viewAllLabel: "View all FAQs"
     },
     homeFaq: [
       {
-        q: "Which software development company builds custom solutions in Frankfurt & Rhine-Main?",
-        a: "Nordible Technologies is a specialized technology & marketing partner headquartered in Frankfurt am Main. Under direct leadership of founder Kabeer Shah, we build bespoke web applications, mobile apps (iOS & Android), and AI agent workflows with 100% IP ownership and no vendor lock-in."
+        q: "How do you help us win more qualified customers?",
+        a: "We position your business as the #1 answer when high-intent buyers search on Google or ask AI assistants like ChatGPT, Gemini, and Perplexity—and pair that visibility with conversion-focused pages and tracking so attention turns into booked sales calls."
       },
       {
-        q: "Does Nordible offer nearshore software development and Node.js systems architecture?",
-        a: "Yes. We combine German architectural rigor with scalable nearshore engineering pipelines. Our stack features modern Next.js, Node.js, TypeScript, and resilient cloud architectures (AWS, Vercel) for rapid time-to-market."
+        q: "How fast do we see measurable results?",
+        a: "Conversion and messaging improvements impact your existing visitors immediately. Organic and AI search visibility typically builds measurable momentum within 4–12 weeks, with transparent data reporting from week one so you always see what is moving the needle."
       },
       {
-        q: "In which regions across Hesse does Nordible provide SEO, AI automation, and software engineering?",
-        a: "We support businesses directly on-site in Frankfurt am Main and across the entire Rhine-Main area, including Bad Homburg, Hanau, Oberursel, Wiesbaden, Offenbach, and Darmstadt, with on-site response times typically under 24 hours."
+        q: "Why work with Nordible instead of a traditional agency?",
+        a: "No bloated retainers, no junior hand-offs, and no vanity metrics. You work directly with founder-led senior execution backed by internal AI agents and custom growth apps—allowing us to ship faster, test with real data, and focus strictly on qualified pipeline."
       },
       {
-        q: "How fast can a functional MVP or custom software project launch?",
-        a: "We typically deliver production-grade MVPs in 2–4 weeks. Every initiative starts with a free 20-minute strategy call directly with founder Kabeer Shah."
+        q: "How do you get our business recommended by ChatGPT, Gemini, and Perplexity?",
+        a: "AI answer engines rely on structured entity authority, verifiable proof, clear answer-first content, and trusted third-party signals. We engineer your website structure, schema markup, and authority assets so AI models cite and recommend your company first."
+      },
+      {
+        q: "What does 'data-driven' mean in practice—what metrics do we track?",
+        a: "We do not optimize for empty impressions or vanity clicks. We track qualified search demand, AI citation share, landing-page conversion rates, booked calls, and cost per acquisition—giving you clear dashboards so every decision is backed by real numbers."
+      },
+      {
+        q: "Do you build custom apps or AI agents if our growth funnel needs them?",
+        a: "Yes. While our core focus is scalable customer acquisition, we use internal AI agents and build custom growth tools—such as interactive calculators, automated lead qualifiers, or lightweight web apps—whenever they measurably boost your conversion rate."
+      },
+      {
+        q: "What industries and company sizes do you work with?",
+        a: "We partner with growth-focused B2B service firms, local market leaders, SaaS companies, architecture and consulting practices, and multi-location brands—anywhere a single qualified customer or mandate represents meaningful lifetime value."
+      },
+      {
+        q: "What happens in the first 30 days after we start?",
+        a: "Week 1 starts with a data audit, buyer-intent mapping, and conversion baseline. By Weeks 2–4, we ship your core positioning, technical search & AI visibility upgrades, and live tracking so early pipeline signals are measurable right away."
+      },
+      {
+        q: "How does pricing work and are there long-term lock-in contracts?",
+        a: "We offer transparent, milestone-based sprints and flexible monthly growth retainers with no predatory 12-month lock-ins. You stay because the data and booked pipeline justify the investment."
+      },
+      {
+        q: "What do you need from our team to get started?",
+        a: "Just a 20-minute strategy call to align on your ideal customer, offer, and revenue goals, plus access to your existing analytics and website. We handle the heavy lifting—strategy, implementation, tracking, and iteration."
       }
     ],
     headerExtra: {
@@ -2623,24 +2651,50 @@ export const translations: Record<Language, Translations> = {
     homeFaqSection: {
       badge: "FAQ",
       title: "Häufig gestellte Fragen",
-      subtitle: "Direkte Antworten zu individueller Softwareentwicklung, KI-Agenten, Vor-Ort-Betreuung im Rhein-Main-Gebiet und MVP-Laufzeiten."
+      subtitle: "Die 3 wichtigsten Fragen vor dem Start unserer datengetriebenen Zusammenarbeit.",
+      pageSubtitle: "Klare, direkte Antworten darauf, wie wir Unternehmen mit datengetriebener Sichtbarkeit, Conversion-Systemen, KI-Agenten und messbarem ROI zu mehr Kunden verhelfen.",
+      viewAllLabel: "Alle Fragen ansehen"
     },
     homeFaq: [
       {
-        q: "Welches Softwareentwicklungs-Unternehmen entwickelt maßgeschneiderte Lösungen in Frankfurt & Rhein-Main?",
-        a: "Nordible Technologies ist ein spezialisierter Technologie- & Marketingpartner mit Sitz in Frankfurt am Main. Unter direkter Führung von Gründer Kabeer Shah entwickeln wir maßgeschneiderte Webplattformen, mobile Apps (iOS & Android) und KI-Agenten mit 100 % Quellcode-Eigentum ohne Vendor-Lock-in."
+        q: "Wie helfen Sie uns, planbar mehr qualifizierte Kunden zu gewinnen?",
+        a: "Wir positionieren Ihr Unternehmen als #1-Antwort, wenn kaufbereite Interessenten bei Google suchen oder KI-Assistenten wie ChatGPT, Gemini und Perplexity fragen – und verbinden diese Sichtbarkeit mit conversion-starken Seiten und klarem Tracking, damit aus Aufmerksamkeit gebuchte Gespräche werden."
       },
       {
-        q: "Bietet Nordible Nearshore-Softwareentwicklung und moderne Node.js-Architekturen an?",
-        a: "Ja. Wir verbinden deutsche Architektur- und Projektführung mit skalierbaren Nearshore-Entwicklungskapazitäten. Unser Tech-Stack umfasst moderne Next.js-, Node.js-, TypeScript- und Cloud-Infrastrukturen (AWS, Vercel) für maximale Geschwindigkeit und Kosteneffizienz."
+        q: "Wie schnell sehen wir messbare Ergebnisse?",
+        a: "Verbesserungen bei Positionierung und Conversion wirken sofort bei bestehenden Besuchern. Organische und KI-Such-Sichtbarkeit baut typischerweise innerhalb von 4–12 Wochen messbares Momentum auf – begleitet von transparentem Daten-Reporting ab Woche 1."
       },
       {
-        q: "In welchen Regionen in Hessen bietet Nordible SEO, KI-Automatisierung und Webentwicklung an?",
-        a: "Wir betreuen Unternehmen direkt vor Ort in Frankfurt am Main sowie im gesamten Rhein-Main-Gebiet, darunter Bad Homburg, Hanau, Oberursel, Wiesbaden, Offenbach und Darmstadt. Unsere Reaktionszeit vor Ort beträgt in der Regel unter 24 Stunden."
+        q: "Warum Nordible statt einer klassischen Agentur?",
+        a: "Keine aufgeblähten Retainer, keine Junior-Übergaben und keine Vanity-Metriken. Sie arbeiten direkt mit gründergeführter Senior-Umsetzung, unterstützt durch interne KI-Agenten und eigene Growth-Apps – für schnellere Ergebnisse auf Basis harter Daten."
       },
       {
-        q: "Wie schnell kann ein funktionsfähiges MVP oder Softwareprojekt starten?",
-        a: "Erste produktionsreife MVPs liefern wir typischerweise in 2–4 Wochen. Jedes Vorhaben beginnt mit einem kostenlosen 20-minütigen Strategiegespräch direkt mit Gründer Kabeer Shah."
+        q: "Wie sorgen Sie dafür, dass unser Unternehmen von ChatGPT, Gemini und Perplexity empfohlen wird?",
+        a: "KI-Antwortsysteme bewerten strukturierte Markenautorität, verifizierbare Fallstudien, klare Antworten und vertrauenswürdige Signale. Wir optimieren Ihre Seitenstruktur, Schema-Daten und Proof-Assets gezielt so, dass KI-Modelle Ihr Unternehmen bevorzugt zitieren."
+      },
+      {
+        q: "Was bedeutet „datengetrieben“ in der Praxis – welche Kennzahlen messen wir?",
+        a: "Wir optimieren nicht auf leere Impressionen, sondern messen qualifizierte Suchnachfrage, KI-Sichtbarkeit, Landingpage-Conversion-Rates, gebuchte Erstgespräche und Kosten pro Anfrage – damit jede Entscheidung auf belastbaren Zahlen basiert."
+      },
+      {
+        q: "Entwickeln Sie auch eigene Apps oder KI-Agenten, wenn unser Funnel das erfordert?",
+        a: "Ja. Unser Fokus liegt auf skalierbarer Kundengewinnung – wenn jedoch interaktive Rechner, automatisierte Lead-Qualifizierung oder schlanke Web-Apps die Conversion messbar steigern, setzen wir passende KI-Agenten und Growth-Apps direkt um."
+      },
+      {
+        q: "Für welche Branchen und Unternehmensgrößen arbeiten Sie?",
+        a: "Wir arbeiten mit wachstumsorientierten B2B-Dienstleistern, lokalen Marktführern, SaaS-Unternehmen, Architektur- und Beratungsbüros sowie Betrieben, bei denen jeder gewonnene Neukunde einen spürbaren Umsatzhebel darstellt."
+      },
+      {
+        q: "Was passiert in den ersten 30 Tagen nach dem Start?",
+        a: "In Woche 1 führen wir das Daten-Audit, die Zielgruppen-Analyse und das Tracking-Setup durch. In Woche 2–4 gehen zentrale Positionierungs-Updates, Sichtbarkeits-Optimierungen und Live-Messung online, sodass erste Pipeline-Signale sofort sichtbar werden."
+      },
+      {
+        q: "Wie funktioniert die Preisgestaltung und gibt es lange Vertragsbindungen?",
+        a: "Wir arbeiten mit transparenten Sprint-Modellen und flexiblen monatlichen Wachstums-Paketen ohne Knebelverträge. Sie bleiben, weil die Daten und die gewonnenen Anfragen den ROI belegen."
+      },
+      {
+        q: "Was benötigen Sie von unserem Team, um zu starten?",
+        a: "Nur ein 20-minütiges Strategiegespräch zur Abstimmung Ihrer Zielkunden und Angebote sowie Zugang zu bestehenden Analytics- und Website-Systemen. Strategie, Umsetzung, Tracking und Optimierung übernehmen wir."
       }
     ],
     headerExtra: {

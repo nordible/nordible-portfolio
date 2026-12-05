@@ -1,14 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ChevronDown, HelpCircle } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations, type Language } from '@/lib/i18n';
 
 export default function HomeFaq({ lang }: { lang?: Language }) {
-  const { language } = useLanguage();
+  const { language, getPath } = useLanguage();
   const activeLang = lang ?? language;
   const content = translations[activeLang];
+  const topFaqs = content.homeFaq.slice(0, 3);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -35,7 +37,7 @@ export default function HomeFaq({ lang }: { lang?: Language }) {
         </div>
 
         <div className="space-y-3">
-          {content.homeFaq.map((item, idx) => {
+          {topFaqs.map((item, idx) => {
             const isOpen = openIndex === idx;
 
             return (
@@ -76,6 +78,18 @@ export default function HomeFaq({ lang }: { lang?: Language }) {
             );
           })}
         </div>
+
+        {content.homeFaq.length > 3 && (
+          <div className="mt-8 text-center">
+            <Link
+              to={getPath('/faq')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-nordible-bg dark:bg-gray-800 border border-nordible-border dark:border-gray-700 text-xs sm:text-sm font-bold text-nordible-dark dark:text-white hover:border-nordible-blue hover:text-nordible-blue dark:hover:text-blue-400 transition-colors"
+            >
+              <span>{content.homeFaqSection.viewAllLabel} ({content.homeFaq.length})</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
