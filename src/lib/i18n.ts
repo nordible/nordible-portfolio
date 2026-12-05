@@ -1,3 +1,5 @@
+// TODO: Split translations into separate files per language (e.g. src/lib/locales/de.ts, src/lib/locales/en.ts) instead of one single file.
+
 export const SUPPORTED_LANGUAGES = [
   { code: 'de', label: 'Deutsch', shortLabel: 'DE' },
   { code: 'en', label: 'English', shortLabel: 'EN' }

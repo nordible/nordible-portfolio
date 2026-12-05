@@ -28,6 +28,10 @@
 - [ ] Enter `https://nordible.co/privacy` into the **Privacy Policy URL** field in the TikTok Developer Portal.
 - [ ] Verify that scopes requested match strictly: `user.info.basic`, `video.upload`, `video.publish`.
 
+### 5. Internationalization (i18n) Refactor
+- [ ] **Split `src/lib/i18n.ts` into Separate Translation Files per Language:**
+  - Extract each language into its own dedicated file (e.g., `src/lib/locales/de.ts`, `src/lib/locales/en.ts`, plus a shared `types.ts` and index barrel) instead of keeping all languages in one monolithic file.
+
 ---
 
 # 📜 Document 1: Terms of Service
