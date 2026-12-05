@@ -845,7 +845,7 @@ export const translations: Record<Language, Translations> = {
         "Think 10 steps ahead"
       ],
       titlePart1: "Win More Customers. ",
-      titleHighlight: "Cut Costs. Scale Faster.",
+      titleHighlight: "Data-Driven Growth That Scales.",
       capabilities: "We combine custom web & app engineering, AI agents, business system automation, SEO & social marketing, video production, and secure business email infrastructure to drive predictable revenue and lower operating costs for your business.",
       readCaseStudy: "See how it works",
       resultLinks: [
@@ -918,8 +918,8 @@ export const translations: Record<Language, Translations> = {
       founderName: "Kabeer Shah",
       founderRole: "Founder & Head of Client Success",
       readFounderStory: "Read founder's story →",
-      answerFirstBadge: "Frankfurt am Main · AI-Native Software & GEO Agency",
-      answerFirstSummary: "Nordible Technologies is an AI-native software engineering and GEO agency in Frankfurt am Main. Led directly by founder Kabeer Shah, we build custom web and mobile apps, autonomous AI agents, and Google/ChatGPT search authority—shipped in 2–4 week MVP sprints with zero middlemen and 100% IP ownership from Day 1."
+      answerFirstBadge: "Data-Driven Growth Partner",
+      answerFirstSummary: "We help ambitious businesses get discovered first by ready-to-buy customers, turn attention into booked calls, and measure every euro of ROI—backed by data-driven tracking, custom growth apps, and AI agents built to scale."
     },
     trustSignals: {
       badge: "",
@@ -2045,7 +2045,7 @@ export const translations: Record<Language, Translations> = {
         "10 Schritte vorausdenken"
       ],
       titlePart1: "Mehr Kunden gewinnen. ",
-      titleHighlight: "Kosten senken. Schneller wachsen.",
+      titleHighlight: "Datengetriebenes Wachstum, das skaliert.",
       capabilities: "Wir verbinden individuelle Web- & App-Entwicklung, KI-Agenten, Geschäftsprozess- & Systemautomatisierung, SEO & Performance-Marketing, Videoproduktion und sichere Business-E-Mail-Infrastruktur – für planbaren Umsatz und geringere Betriebskosten in Ihrem Unternehmen.",
       readCaseStudy: "So funktioniert es",
       resultLinks: [
@@ -2118,8 +2118,8 @@ export const translations: Record<Language, Translations> = {
       founderName: "Kabeer Shah",
       founderRole: "Gründer & Head of Client Success",
       readFounderStory: "Gründergeschichte lesen →",
-      answerFirstBadge: "Frankfurt am Main · KI-Software & GEO-Agentur",
-      answerFirstSummary: "Nordible Technologies ist eine KI-native Software- und GEO-Agentur mit Sitz in Frankfurt am Main. Unter direkter Leitung von Gründer Kabeer Shah entwickeln wir individuelle Web- & Mobile-Apps, autonome KI-Agenten und Google-/ChatGPT-Sichtbarkeit – in 2–4 Wochen MVP-Zyklen, ohne Zwischenhändler und mit 100 % Code-Eigentum ab Tag 1."
+      answerFirstBadge: "Partner für datengetriebenes Wachstum",
+      answerFirstSummary: "Wir helfen wachsenden Unternehmen, von kaufbereiten Kunden zuerst gefunden zu werden, Aufmerksamkeit in gebuchte Gespräche zu verwandeln und jeden Euro messbar zu skalieren – gestützt auf datengetriebene Analyse, eigene Growth-Apps und KI-Agenten."
     },
     trustSignals: {
       badge: "",
