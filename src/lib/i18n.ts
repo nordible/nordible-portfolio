@@ -848,7 +848,7 @@ export const translations: Record<Language, Translations> = {
       ],
       titlePart1: "Win More Customers. ",
       titleHighlight: "Data-Driven Growth That Scales.",
-      capabilities: "We combine custom web & app engineering, AI agents, business system automation, SEO & social marketing, video production, and secure business email infrastructure to drive predictable revenue and lower operating costs for your business.",
+      capabilities: "We turn high-intent buyer searches into booked sales calls through data-driven positioning, conversion-focused content, and internal AI agents & growth apps built to measure and scale your ROI.",
       readCaseStudy: "See how it works",
       resultLinks: [
         {
@@ -2074,7 +2074,7 @@ export const translations: Record<Language, Translations> = {
       ],
       titlePart1: "Mehr Kunden gewinnen. ",
       titleHighlight: "Datengetriebenes Wachstum, das skaliert.",
-      capabilities: "Wir verbinden individuelle Web- & App-Entwicklung, KI-Agenten, Geschäftsprozess- & Systemautomatisierung, SEO & Performance-Marketing, Videoproduktion und sichere Business-E-Mail-Infrastruktur – für planbaren Umsatz und geringere Betriebskosten in Ihrem Unternehmen.",
+      capabilities: "Wir verwandeln kaufbereite Suchanfragen in gebuchte Gespräche – durch datengetriebene Positionierung, conversion-starke Inhalte sowie eigene KI-Agenten und Growth-Apps für messbares Wachstum.",
       readCaseStudy: "So funktioniert es",
       resultLinks: [
         {
