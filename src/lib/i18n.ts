@@ -388,6 +388,7 @@ export interface Translations {
     };
     toolsHeading: string;
     tools: {
+      emailTitle: string;
       qrTitle: string;
       invoiceTitle: string;
       directoryTitle: string;
@@ -1520,6 +1521,7 @@ export const translations: Record<Language, Translations> = {
       },
       toolsHeading: "Tools",
       tools: {
+        emailTitle: "EMAIL by Nordible.Co — Business Email Hosting",
         qrTitle: "Free QR Code Generator",
         invoiceTitle: "Free Invoice Generator for Humans and Agents",
         directoryTitle: "Free B2B Directory for Humans and Agents",
@@ -2746,6 +2748,7 @@ export const translations: Record<Language, Translations> = {
       },
       toolsHeading: "Tools",
       tools: {
+        emailTitle: "EMAIL by Nordible.Co — Business-E-Mail-Hosting",
         qrTitle: "Kostenloser QR-Code-Generator",
         invoiceTitle: "Kostenloser Rechnungsersteller für Menschen und Agenten",
         directoryTitle: "Kostenloses B2B-Firmenverzeichnis für Menschen und Agenten",

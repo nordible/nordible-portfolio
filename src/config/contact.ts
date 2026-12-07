@@ -1,5 +1,9 @@
 export const contactConfig = {
   websiteUrl: 'https://nordible.co',
+  products: {
+    emailHostingUrl: 'https://email.nordible.co/',
+    emailHostingName: 'EMAIL by Nordible.Co',
+  },
   cardUrl: 'https://nordible.co/card',
   vcardDownloadUrl: '/api/vcard',
   brochurePdfUrl: '/nordible-corporate-brochure.pdf',

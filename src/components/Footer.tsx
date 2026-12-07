@@ -171,6 +171,18 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2.5 text-xs font-medium">
                 <li>
+                  <a 
+                    href={contactConfig.products.emailHostingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={fe.tools.emailTitle}
+                    className="text-blue-100/90 hover:text-white transition-colors text-left inline-flex items-center gap-2 group"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-blue-400 group-hover:text-white transition-colors shrink-0" />
+                    <span>{fe.tools.emailTitle}</span>
+                  </a>
+                </li>
+                <li>
                   <Link 
                     to={getPath('/qr-code-generator')} 
                     title={fe.tools.qrTitle}

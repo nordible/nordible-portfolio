@@ -78,6 +78,13 @@ const jsonLd = {
   image: 'https://nordible.co/images/og-image.png',
   '@id': 'https://nordible.co',
   url: 'https://nordible.co',
+  owns: [
+    {
+      '@type': 'SoftwareApplication',
+      name: contactConfig.products.emailHostingName,
+      url: contactConfig.products.emailHostingUrl,
+    },
+  ],
   telephone: '+4915211065739',
   email: 'mail@nordible.co',
   founder: {
@@ -233,6 +240,7 @@ const jsonLd = {
         itemOffered: {
           '@type': 'Service',
           name: 'Business Email & Setup',
+          url: contactConfig.products.emailHostingUrl,
           description: 'Sichere geschäftliche E-Mail-Infrastruktur (ihrname@ihrunternehmen.de) mit eigener Domain und Spam-Schutz.',
         },
       },
